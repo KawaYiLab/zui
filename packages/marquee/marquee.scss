@@ -1,0 +1,84 @@
+.z-marquee {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  pointer-events: none;
+  container-type: size;
+  &.is-fixed {
+    position: fixed;
+    z-index: -1;
+  }
+  &__bands {
+    --z-marquee-u: max(min(100cqw / 1920, 100cqh / 1080), 0.45px);
+    position: absolute;
+    left: calc(var(--z-marquee-u) * -100);
+    top: calc(var(--z-marquee-u) * -100);
+    width: calc(100% + var(--z-marquee-u) * 200);
+    height: calc(100% + var(--z-marquee-u) * 200);
+    transform: rotate(-15deg);
+  }
+  &__band {
+    position: absolute;
+    background-repeat: repeat-x;
+    background-position: 0 0;
+    will-change: transform;
+    animation: z_marquee_scroll var(--duration) linear infinite;
+    &--big-top,
+    &--big-bottom {
+      --period: calc(var(--z-marquee-u) * 6054);
+      --duration: 201.8s;
+      height: calc(var(--z-marquee-u) * 990);
+      background-size: var(--period) 100%;
+    }
+    &--big-top {
+      left: calc(var(--z-marquee-u) * -1960);
+      bottom: calc(var(--z-marquee-u) * 905);
+      width: calc(100% + var(--z-marquee-u) * (1960 + 400) + var(--period));
+      background-image: z-asset('marquee/bg-band-big-top.webp');
+    }
+    &--small {
+      --period: calc(var(--z-marquee-u) * 4530);
+      --duration: 151s;
+      left: calc(var(--z-marquee-u) * -144);
+      bottom: calc(var(--z-marquee-u) * 393);
+      width: calc(100% + var(--z-marquee-u) * (144 + 400) + var(--period));
+      height: calc(var(--z-marquee-u) * 372);
+      background-size: var(--period) 100%;
+      background-image: z-asset('marquee/bg-band-small.webp');
+    }
+    &--big-bottom {
+      left: calc(var(--z-marquee-u) * -3040);
+      bottom: calc(var(--z-marquee-u) * -745);
+      width: calc(100% + var(--z-marquee-u) * (3040 + 400) + var(--period));
+      background-image: z-asset('marquee/bg-band-big-bottom.webp');
+    }
+  }
+  &__lines {
+    position: absolute;
+    inset: 0;
+    background: z-asset('marquee/bg-oblique-line.png') left bottom / 12px 10px repeat;
+  }
+  &__vignette {
+    position: absolute;
+    inset: 0;
+    background: z-asset('marquee/bg-vignette.png') center / 100% 100% no-repeat;
+  }
+  &.is-paused &__band {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &__band {
+      animation: none;
+    }
+  }
+}
+
+@keyframes z_marquee_scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-1 * var(--period)));
+  }
+}

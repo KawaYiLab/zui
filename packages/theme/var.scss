@@ -1,0 +1,606 @@
+@use 'sass:math';
+@use 'sass:color';
+@use 'sass:list';
+@use 'sass:map';
+
+$--color-black: #000;
+$--color-white: #fff;
+
+$--color-primary: #008bff;
+$--color-success: #00cc0d;
+$--color-danger: #c01c00;
+$--color-warning: #ffc300;
+$--color-info: #ccc;
+
+$--color-ether: #fe427e;
+$--color-fire: #ff5522;
+$--color-electric: #2eb6ff;
+$--color-ice: #98eff0;
+$--color-physical: #f0d12a;
+
+$--gradient-green: #91bc00;
+$--gradient-yellow: #ffea00;
+
+$--animate-color-duration: 800ms;
+$--animate-color-bezier: linear;
+$--animate-size-duration: 700ms;
+$--animate-size-bezier: linear;
+$--animate-flash-duration: 0.05s;
+$--animate-flash-bezier: linear;
+$--animate-flash-count: 4;
+
+$--round-border-radius: 9999px;
+
+$--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$--ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+$--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+$--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$--duration-fast: 120ms;
+$--duration-base: 200ms;
+$--duration-slow: 320ms;
+
+$--focus-ring-color: $--gradient-yellow;
+$--focus-ring-width: 2px;
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin focus-ring($offset: 2px) {
+  outline: $--focus-ring-width solid $--focus-ring-color;
+  outline-offset: $offset;
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin touch-friendly {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@mixin chessboard-background {
+  $color: rgba(255, 255, 255, 0.06);
+  background-image: linear-gradient(45deg, $color 25%, transparent 0 75%, $color 0),
+                    linear-gradient(45deg, $color 25%, transparent 0 75%, $color 0);
+  background-position: 0 0, 3px 3px;
+  background-size: 6px 6px;
+  background-repeat: repeat;
+}
+
+@mixin grid-pattern-background {
+  $color: rgba(0, 0, 0, 0.2);
+  $color-rate: 12%;
+  $blank-rate: calc(100% - $color-rate);
+  $angle: 65deg;
+  $angle-reverse: calc(180deg - $angle);
+  background-image: linear-gradient($angle, $color $color-rate, transparent 0 $blank-rate, $color 0),
+                    linear-gradient($angle, $color $color-rate, transparent 0 $blank-rate, $color 0),
+                    linear-gradient($angle-reverse, $color $color-rate, transparent 0 $blank-rate, $color 0),
+                    linear-gradient($angle-reverse, $color $color-rate, transparent 0 $blank-rate, $color 0);
+  background-position: 0 0, 4px 7px;
+  background-size: 8px 14px;
+  background-repeat: repeat;
+}
+
+@mixin linear-pattern-background {
+  background-image: repeating-linear-gradient(40deg, transparent 0 5px, rgba(255, 255, 255, 0.07) 5px 10px);
+}
+
+@mixin button-border($color, $layered: true, $reflective: true) {
+  $border: ();
+  @if $reflective {
+    $border: inset 0 1px 2px rgba(255, 255, 255, 0.2), inset 0 0 0 3px $color;
+  } @else {
+    $border: inset 0 0 0 3px $color,;
+  }
+  @if $layered {
+    $border: append($border, inset 0 0 0 4px $--color-black);
+  } @else {
+    $border: append($border, inset 0 0 0 4px transparent);
+  }
+  box-shadow: $border;
+}
+
+$--button-border-color: #333;
+$--button-plain-background: rgba(255, 255, 255, 0.6);
+$--button-disabled-color: #2e2e2e;
+$--button-disabled-background: #737373;
+$--button-hollow-disabled-color: #666;
+$--button-padding-x-step: 6px;
+$--button-padding-y-step: 2px;
+$--button-font-size-step: 2px;
+$--button-icon-size-step: 4px;
+$--button-icon-margin-step: 1px;
+$--button-padding-x: 28px;
+$--button-padding-y: 12px;
+$--button-font-size: 14px;
+$--button-icon-size: 22px;
+$--button-icon-margin: 8px;
+$--button-extra-padding-x: calc($--button-padding-x + 5 * $--button-padding-x-step);
+$--button-extra-padding-y: calc($--button-padding-y + 2 * $--button-padding-y-step);
+$--button-extra-font-size: calc($--button-font-size + 2 * $--button-font-size-step);
+$--button-extra-icon-size: calc($--button-icon-size + 2 * $--button-icon-size-step);
+$--button-extra-icon-margin: calc($--button-icon-margin + 2 * $--button-icon-margin-step);
+$--button-large-padding-x: calc($--button-padding-x + 3 * $--button-padding-x-step);
+$--button-large-padding-y: calc($--button-padding-y + $--button-padding-y-step);
+$--button-large-font-size: calc($--button-font-size + $--button-font-size-step);
+$--button-large-icon-size: calc($--button-icon-size + $--button-icon-size-step);
+$--button-large-icon-margin: calc($--button-icon-margin + $--button-icon-margin-step);
+$--button-small-padding-x: calc($--button-padding-x - $--button-padding-x-step);
+$--button-small-padding-y: calc($--button-padding-y - $--button-padding-y-step);
+$--button-small-font-size: calc($--button-font-size - $--button-font-size-step);
+$--button-small-icon-size: calc($--button-icon-size - $--button-icon-size-step);
+$--button-small-icon-margin: calc($--button-icon-margin - $--button-icon-margin-step);
+$--button-mini-padding-x: calc($--button-padding-x - 2 * $--button-padding-x-step);
+$--button-mini-padding-y: calc($--button-padding-y - 2 * $--button-padding-y-step);
+$--button-mini-font-size: calc($--button-font-size - $--button-font-size-step);
+$--button-mini-icon-size: calc($--button-icon-size - 2 * $--button-icon-size-step);
+$--button-mini-icon-margin: calc($--button-icon-margin - $--button-icon-margin-step);
+
+$--link-font-size: 14px;
+$--link-disabled-color: #666;
+
+$--collapse-content-color: #c6c6c6;
+$--collapse-disabled-header-color: #666;
+$--collapse-plain-header-background: #222;
+
+$--menu-icon-size: 18px;
+$--menu-item-border-width: 3px;
+$--menu-item-disabled-color: #666;
+$--menu-item-active-color: #808080;
+$--menu-sub-color: #c2c2c2;
+
+$--tag-font-size: 14px;
+$--tag-padding: 16px;
+$--tag-height: 30px;
+$--tag-background: #1c1c1c;
+$--tag-border-color: #222;
+$--tag-padding-step: 6px;
+$--tag-height-step: 4px;
+$--tag-font-size-step: 2px;
+$--tag-extra-padding: calc($--tag-padding + 2 * $--tag-padding-step);
+$--tag-extra-height: calc($--tag-height + 2 * $--tag-height-step);
+$--tag-extra-font-size: calc($--tag-font-size + 2 * $--tag-font-size-step);
+$--tag-large-padding: calc($--tag-padding + $--tag-padding-step);
+$--tag-large-height: calc($--tag-height + $--tag-height-step);
+$--tag-large-font-size: calc($--tag-font-size + $--tag-font-size-step);
+$--tag-small-padding: calc($--tag-padding - $--tag-padding-step);
+$--tag-small-height: calc($--tag-height - $--tag-height-step);
+$--tag-small-font-size: calc($--tag-font-size - $--tag-font-size-step);
+$--tag-mini-padding: calc($--tag-padding - $--tag-padding-step);
+$--tag-mini-height: calc($--tag-height - 2 * $--tag-height-step);
+$--tag-mini-font-size: calc($--tag-font-size - $--tag-font-size-step);
+
+$--badge-background: #1c1c1c;
+$--badge-border-color: #222;
+
+$--radio-font-size: 14px;
+$--radio-input-size: 18px;
+$--radio-icon-size: 20px;
+$--radio-disabled-color: #666;
+$--radio-size-step: 2px;
+$--radio-extra-font-size: calc($--radio-font-size + 2 * $--radio-size-step);
+$--radio-extra-input-size: calc($--radio-input-size + 2 * $--radio-size-step);
+$--radio-extra-icon-size: calc($--radio-icon-size + 2 * $--radio-size-step);
+$--radio-large-font-size: calc($--radio-font-size + $--radio-size-step);
+$--radio-large-input-size: calc($--radio-input-size + $--radio-size-step);
+$--radio-large-icon-size: calc($--radio-icon-size + $--radio-size-step);
+$--radio-small-font-size: calc($--radio-font-size - $--radio-size-step);
+$--radio-small-input-size: calc($--radio-input-size - $--radio-size-step);
+$--radio-small-icon-size: calc($--radio-icon-size - $--radio-size-step);
+$--radio-mini-font-size: calc($--radio-font-size - $--radio-size-step);
+$--radio-mini-input-size: calc($--radio-input-size - 2 * $--radio-size-step);
+$--radio-mini-icon-size: calc($--radio-icon-size - 2 * $--radio-size-step);
+
+$--input-font-size: $--button-font-size;
+$--input-height: calc($--button-font-size + 2 * $--button-padding-y);
+$--input-border: 3px solid #323232;
+$--input-background: #1c1c1c;
+$--input-placeholder: #565656;
+$--input-disabled-background: #2e2e2e;
+$--input-disabled-color: #808080;
+$--input-padding: 16px;
+$--input-height-step: 2px;
+$--input-font-size-step: 2px;
+$--input-padding-step: 2px;
+$--input-extra-height: calc($--button-extra-font-size + 2 * $--button-extra-padding-y);
+$--input-large-height: calc($--button-large-font-size + 2 * $--button-large-padding-y);
+$--input-small-height: calc($--button-small-font-size + 2 * $--button-small-padding-y);
+$--input-mini-height: calc($--button-mini-font-size + 2 * $--button-mini-padding-y);
+$--input-extra-padding: calc($--input-padding + 2 * $--input-padding-step);
+$--input-large-padding: calc($--input-padding + $--input-padding-step);
+$--input-small-padding: calc($--input-padding - $--input-padding-step);
+$--input-mini-padding: calc($--input-padding - 2 * $--input-padding-step);
+$--input-extra-font-size: $--button-extra-font-size;
+$--input-large-font-size: $--button-large-font-size;
+$--input-small-font-size: $--button-small-font-size;
+$--input-mini-font-size: $--button-mini-font-size;
+
+@function z-srgb-to-linear($v) {
+  $c: math.div($v, 255);
+  @if $c <= 0.04045 { @return math.div($c, 12.92); }
+  @return math.pow(math.div($c + 0.055, 1.055), 2.4);
+}
+@function z-linear-to-srgb($l) {
+  $l: math.clamp(0, $l, 1);
+  @if $l <= 0.0031308 { @return $l * 12.92 * 255; }
+  @return (1.055 * math.pow($l, math.div(1, 2.4)) - 0.055) * 255;
+}
+@function z-rgb-channels($c) {
+  @return (color.channel($c, 'red', $space: rgb), color.channel($c, 'green', $space: rgb), color.channel($c, 'blue', $space: rgb));
+}
+@function z-over($fg, $alpha, $bg: #000) {
+  $f: z-rgb-channels($fg);
+  $b: z-rgb-channels($bg);
+  $o: ();
+  @for $i from 1 through 3 {
+    $l: $alpha * z-srgb-to-linear(list.nth($f, $i)) + (1 - $alpha) * z-srgb-to-linear(list.nth($b, $i));
+    $o: list.append($o, math.round(z-linear-to-srgb($l)));
+  }
+  @return rgb(list.nth($o, 1), list.nth($o, 2), list.nth($o, 3));
+}
+@function z-lin-mix($a, $b, $t) {
+  @return z-over($b, $t, $a);
+}
+@function z-black-alpha($a, $bg: #404040) {
+  $b: list.nth(z-rgb-channels($bg), 1);
+  @if $b <= 0 { @error 'z-black-alpha: $bg must be lighter than black'; }
+  @return 1 - math.div(z-linear-to-srgb((1 - $a) * z-srgb-to-linear($b)), $b);
+}
+@function z-white-alpha($a, $bg) {
+  $b: list.nth(z-rgb-channels($bg), 1);
+  $o: z-linear-to-srgb($a + (1 - $a) * z-srgb-to-linear($b));
+  @return math.div($o - $b, 255 - $b);
+}
+@function z-smoothstep($t) {
+  $t: math.clamp(0, $t, 1);
+  @return $t * $t * (3 - 2 * $t);
+}
+
+$--z-black: #000;
+$--z-white: #fff;
+$--z-ring: #313131;
+$--z-hatch-raw-alpha: math.div(10, 255) * math.div(38, 255);
+$--z-ring-hl: z-over(#fff, math.div(10, 255), $--z-ring);
+$--z-hatch: z-over(#fff, $--z-hatch-raw-alpha, #000);
+$--z-hatch-alpha: 0.0688;
+$--z-hatch-cell: 3px;
+
+$--z-light-a: #ffde00;
+$--z-light-b: #91bc00;
+$--z-light-static: z-lin-mix($--z-light-a, $--z-light-b, 0.5);
+$--z-on-light: #000;
+
+$--z-text: #fff;
+$--z-text-disabled: #666;
+$--z-text-pressed: #808080;
+$--z-text-dim: #4d4d4d;
+$--z-text-dim-2: #404040;
+$--z-text-tree: #c2c2c2;
+$--z-title: #c5c5c5;
+$--z-placeholder: #383838;
+$--z-field-fill: #1a1a1a;
+$--z-row: #202020;
+$--z-row-ring: z-over(#fff, math.div(5, 255), $--z-row);
+$--z-separator: z-over(rgb(50, 50, 50), 0.298, #000);
+$--z-separator-alpha: rgba(50, 50, 50, 0.48);
+$--z-panel: #323232;
+$--z-panel-black: rgba(0, 0, 0, z-black-alpha(0.824));
+$--z-track: #222222;
+$--z-track-fill: #a4a4a4;
+$--z-scrollbar-ring: #313031;
+$--z-scrollbar-fg: #808080;
+$--z-switch-off: #313131;
+$--z-switch-on: #54ad00;
+$--z-tick: #00cc0e;
+$--z-tips: #ffdb00;
+$--z-count: #fedf4c;
+$--z-error-text: #ad3e31;
+$--z-error-bg: #801200;
+$--z-lock-fill: #131313;
+$--z-lock-text: #8e8e8e;
+$--z-selection: #0862e1;
+
+$--z-tint-hover: 0.961;
+$--z-tint-pressed: 0.784;
+$--z-dim-overlay: 0.733;
+$--z-dim-knob: 0.573;
+
+$--z-close-red: #c01c00;
+$--z-close-line: rgb(255, 86, 45);
+$--z-close-hatch: rgb(255, 168, 95);
+
+$--z-sizes: (mini: 30px, small: 34px, default: 40px, large: 46px, extra: 52px);
+$--z-families: (
+  btn78:    (h: 78,  edge: 3, hl: 2, ring: 4),
+  btn60:    (h: 60,  edge: 3, hl: 2, ring: 4),
+  btn108:   (h: 108, edge: 6, hl: 2, ring: 4),
+  seg64:    (h: 64,  edge: 3, hl: 2, ring: 4),
+  dd78:     (h: 78,  edge: 2, hl: 2, ring: 4),
+  field108: (h: 108, edge: 6, hl: 0, ring: 6),
+  disc66:   (h: 66,  edge: 3, hl: 1.67, ring: 3.33),
+);
+$--z-button-family: (mini: btn60, small: btn60, default: btn78, large: btn78, extra: btn108);
+
+@function z-k($family, $height) {
+  @if not map.has-key($--z-families, $family) { @error 'z-k: unknown family #{$family}'; }
+  @return math.div(math.div($height, 1px), map.get($--z-families, $family, h));
+}
+@function z-u($n, $family, $height) {
+  @return $n * z-k($family, $height) * 1px;
+}
+@function z-snap($x, $step: 1px) {
+  @return math.ceil(math.div($x, $step) - 0.5 - 0.0001) * $step;
+}
+@function z-size($name) {
+  @return map.get($--z-sizes, $name);
+}
+@function z-button-family($size) {
+  @return map.get($--z-button-family, $size);
+}
+@function z-div($a, $b) {
+  @return math.div($a, $b);
+}
+
+@function z-ring-stops($family, $height, $step: 1px) {
+  $f: map.get($--z-families, $family);
+  $k: z-k($family, $height);
+  $e: map.get($f, edge) * $k * 1px;
+  $l: map.get($f, hl) * $k * 1px;
+  $r: map.get($f, ring) * $k * 1px;
+  $b1: math.max(1px, z-snap($e, $step));
+  $b2: $b1;
+  @if map.get($f, hl) > 0 { $b2: $b1 + math.max($step, z-snap($e + $l, $step) - $b1); }
+  $b3: $b2 + math.max($step, z-snap($e + $l + $r, $step) - $b2);
+  @return ($b1, $b2, $b3);
+}
+@function z-ring-shadow($family, $height, $step: 1px, $ring: $--z-ring, $hl: $--z-ring-hl, $edge: $--z-black, $hl-mode: top, $border: 1px) {
+  $s: z-ring-stops($family, $height, $step);
+  $e: list.nth($s, 1) - $border;
+  $h: list.nth($s, 2) - $border;
+  $r: list.nth($s, 3) - $border;
+  $out: ();
+  @if $e > 0 { $out: list.append($out, inset 0 0 0 $e $edge, $separator: comma); }
+  @if $h > $e and $hl-mode == top { $out: list.append($out, inset 0 $h 0 0 $hl, $separator: comma); }
+  @if $h > $e and $hl-mode == ring { $out: list.append($out, inset 0 0 0 $h $hl, $separator: comma); }
+  $out: list.append($out, inset 0 0 0 $r $ring, $separator: comma);
+  @return $out;
+}
+@mixin z-dpr2 {
+  @media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
+    @content;
+  }
+}
+@function z-shadow-list($s) {
+  @if $s == () or $s == null { @return (); }
+  @if list.separator($s) == comma { @return $s; }
+  @return list.append((), $s, $separator: comma);
+}
+@function z-shadow-join($before, $mid, $after) {
+  @return list.join(list.join(z-shadow-list($before), z-shadow-list($mid), comma), z-shadow-list($after), comma);
+}
+@mixin z-ring($family, $height, $ring: $--z-ring, $hl: $--z-ring-hl, $edge: $--z-black, $hl-mode: top, $border: 1px, $before: (), $after: ()) {
+  box-shadow: z-shadow-join($before, z-ring-shadow($family, $height, 1px, $ring, $hl, $edge, $hl-mode, $border), $after);
+  @include z-dpr2 {
+    box-shadow: z-shadow-join($before, z-ring-shadow($family, $height, 0.5px, $ring, $hl, $edge, $hl-mode, $border), $after);
+  }
+}
+
+@function z-hatch-image($light: $--z-hatch, $dark: transparent) {
+  @return repeating-conic-gradient($light 0 25%, $dark 0 50%);
+}
+@mixin z-hatch($light: $--z-hatch, $dark: transparent, $cell: $--z-hatch-cell) {
+  background-image: z-hatch-image($light, $dark);
+  background-size: ($cell * 2) ($cell * 2);
+}
+@function z-hatch-on($face) {
+  @return z-over(#fff, $--z-hatch-raw-alpha, $face);
+}
+@function z-hatch-cell($family, $height, $step: 1px) {
+  @return math.max($step, z-snap(z-u(3, $family, $height), $step));
+}
+@mixin z-hatch-size($family, $height) {
+  $c1: z-hatch-cell($family, $height, 1px);
+  $c2: z-hatch-cell($family, $height, 0.5px);
+  background-size: ($c1 * 2) ($c1 * 2);
+  @if $c2 != $c1 {
+    @include z-dpr2 {
+      background-size: ($c2 * 2) ($c2 * 2);
+    }
+  }
+}
+
+@mixin z-surface($family, $height, $hatch: true, $face: $--z-black, $ring: $--z-ring, $hl: $--z-ring-hl, $hl-mode: top, $border: 1px, $before: (), $after: ()) {
+  background-color: $face;
+  @if $hatch {
+    background-image: z-hatch-image(z-hatch-on($face));
+    @include z-hatch-size($family, $height);
+  }
+  @include z-ring($family, $height, $ring, $hl, $--z-black, $hl-mode, $border, $before, $after);
+}
+
+$--z-types: (
+  primary: $--color-primary,
+  success: $--color-success,
+  warning: $--color-warning,
+  danger: $--color-danger,
+  info: $--color-info,
+  ether: $--color-ether,
+  fire: $--color-fire,
+  electric: $--color-electric,
+  ice: $--color-ice,
+  physical: $--color-physical,
+);
+$--z-close-types: (danger, fire);
+@function z-type-recipe($t, $close: false) {
+  @if map.has-key($--z-types, $t) {
+    $close: list.index($--z-close-types, $t) != null;
+    $t: map.get($--z-types, $t);
+  }
+  $line: $--z-close-line;
+  $tint: $--z-close-hatch;
+  @if not $close {
+    $line: z-lin-mix($t, #fff, 0.5);
+    $tint: $line;
+  }
+  $ha: 0.2 * math.div(38, 255);
+  @return (
+    face: $t,
+    ring: $t,
+    l1: z-over($line, 0.5098, $t),
+    l2: z-over($line, 0.431, $t),
+    hatch-light: z-over($tint, $ha, $t),
+    hatch-dark: z-over(#000, $ha, $t),
+    gap: $--z-black,
+    text: $--z-black,
+  );
+}
+@function z-type-color($t, $key) {
+  @return map.get(z-type-recipe($t), $key);
+}
+@function z-ring-coloured-stops($family, $height, $step: 1px) {
+  $f: map.get($--z-families, $family);
+  $k: z-k($family, $height);
+  $u: (map.get($f, edge), 2, map.get($f, ring), 3, 2);
+  $acc: 0;
+  $out: ();
+  $prev: 0px;
+  @for $i from 1 through 5 {
+    $acc: $acc + list.nth($u, $i);
+    $b: math.max($prev + $step, z-snap($acc * $k * 1px, $step));
+    @if $i == 1 { $b: math.max(1px, $b); }
+    $out: list.append($out, $b);
+    $prev: $b;
+  }
+  @return $out;
+}
+@function z-ring-coloured-shadow($family, $height, $t, $step: 1px, $hl-mode: top, $border: 1px) {
+  $r: z-type-recipe($t);
+  $s: z-ring-coloured-stops($family, $height, $step);
+  $out: ();
+  $e: list.nth($s, 1) - $border;
+  @if $e > 0 { $out: list.append($out, inset 0 0 0 $e $--z-black, $separator: comma); }
+  @if $hl-mode == top {
+    $out: list.append($out, inset 0 (list.nth($s, 2) - $border) 0 0 map.get($r, l1), $separator: comma);
+  } @else if $hl-mode == ring {
+    $out: list.append($out, inset 0 0 0 (list.nth($s, 2) - $border) map.get($r, l1), $separator: comma);
+  }
+  $out: list.append($out, inset 0 0 0 (list.nth($s, 3) - $border) map.get($r, ring), $separator: comma);
+  $out: list.append($out, inset 0 0 0 (list.nth($s, 4) - $border) map.get($r, gap), $separator: comma);
+  @if $hl-mode == top {
+    $out: list.append($out, inset 0 (list.nth($s, 5) - $border) 0 0 map.get($r, l2), $separator: comma);
+  } @else if $hl-mode == ring {
+    $out: list.append($out, inset 0 0 0 (list.nth($s, 5) - $border) map.get($r, l2), $separator: comma);
+  }
+  @return $out;
+}
+@mixin z-surface-coloured($family, $height, $t, $hatch: true, $hl-mode: top, $border: 1px, $before: (), $after: ()) {
+  $r: z-type-recipe($t);
+  background-color: map.get($r, face);
+  @if $hatch {
+    background-image: z-hatch-image(map.get($r, hatch-light), map.get($r, hatch-dark));
+    @include z-hatch-size($family, $height);
+  }
+  box-shadow: z-shadow-join($before, z-ring-coloured-shadow($family, $height, $t, 1px, $hl-mode, $border), $after);
+  @include z-dpr2 {
+    box-shadow: z-shadow-join($before, z-ring-coloured-shadow($family, $height, $t, 0.5px, $hl-mode, $border), $after);
+  }
+}
+
+$--z-light-leg: 750ms;
+$--z-light-animation: z_light $--z-light-leg linear infinite alternate;
+$--z-light: var(--z-light, #{$--z-light-static});
+@mixin z-light($props: background-color) {
+  @each $p in $props {
+    #{$p}: $--z-light;
+  }
+  animation: $--z-light-animation;
+}
+
+$--z-ease-pulse-grow: cubic-bezier(0.333, 0, 0.667, 0.029);
+$--z-ease-pulse-return: cubic-bezier(0.333, 0.925, 0.667, 1);
+$--z-pulse-duration: 300ms;
+$--z-pulse-animation: z_pulse $--z-pulse-duration linear 1;
+$--z-press-scale-animation: z_press_scale 700ms linear infinite;
+$--z-pulse: calc(var(--z-pulse, 0) * var(--z-pulse-px, 0px));
+@function z-pulse-px($grow, $family, $height) {
+  @return math.max(1px, z-snap(math.div($grow, 2) * z-k($family, $height) * 1px));
+}
+@mixin z-light-overlay($inset: -1px, $pulse: true) {
+  position: absolute;
+  @if $pulse { inset: calc(#{$inset} - #{$--z-pulse}); } @else { inset: $inset; }
+  border-radius: inherit;
+  pointer-events: none;
+  @include z-light(background-color);
+}
+@function z-light-halo($width, $gap: 0px) {
+  @if $gap > 0px {
+    @return (0 0 0 $gap $--z-black, 0 0 0 calc(#{$gap + $width} + #{$--z-pulse}) $--z-light);
+  }
+  @return z-shadow-list(0 0 0 calc(#{$width} + #{$--z-pulse}) $--z-light);
+}
+@mixin z-light-ring($width, $gap: 0px, $before: (), $after: ()) {
+  box-shadow: z-shadow-join($before, z-light-halo($width, $gap), $after);
+  animation: $--z-light-animation;
+}
+$--z-field-focus: $--z-light;
+
+$--z-release-duration: 133ms;
+$--z-release-animation: z_light_release $--z-release-duration linear 1 forwards;
+$--z-release-text-animation: z_light_release_text $--z-release-duration linear 1 forwards;
+
+$--z-focus-width: 3px;
+@mixin z-focus-light($width: $--z-focus-width, $offset: 0px, $also: null) {
+  outline: $width solid $--z-light;
+  outline-offset: $offset;
+  @if $also { animation: $--z-light-animation, $also; } @else { animation: $--z-light-animation; }
+}
+@mixin z-focus-on-light($width: 2px) {
+  outline: $width solid $--z-on-light;
+  outline-offset: -$width;
+}
+@mixin z-focus-forced-colors($width: $--z-focus-width, $offset: 0px) {
+  outline: $width solid transparent;
+  outline-offset: $offset;
+}
+
+$--z-frame: 16.667ms;
+$--z-ease-unity: cubic-bezier(0.333, 0, 0.667, 1);
+$--z-tint-fade: 100ms;
+$--z-fade-duration: 167ms;
+$--z-state-duration: 0ms;
+
+$--z-label-ratio: 0.41;
+@function z-label-size($height, $ratio: $--z-label-ratio) {
+  @return math.round(math.div($height, 1px) * $ratio) * 1px;
+}
+@mixin z-control-text {
+  font-family: inherit;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+$--z-asset-root: 'zenless-ui/theme/assets/';
+$--z-font-impact: 'Z Impact', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+@function z-asset($path) {
+  @return url('#{$--z-asset-root}#{$path}');
+}
+@mixin z-mask-forced-colors($color: CanvasText) {
+  @media (forced-colors: active) {
+    background-color: $color;
+  }
+}
+@mixin z-icon-mask($name) {
+  -webkit-mask: z-asset('icons/#{$name}.png') center / contain no-repeat;
+  mask: z-asset('icons/#{$name}.png') center / contain no-repeat;
+  background-color: currentColor;
+  @include z-mask-forced-colors;
+}

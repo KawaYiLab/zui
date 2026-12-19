@@ -1,0 +1,128 @@
+$sl-h: 24px;
+@function sl-u($n) {
+  @return z-div($n * $sl-h, 56);
+}
+$sl-rail: 10px;
+$sl-pad-y: z-div($sl-h - $sl-rail, 2);
+$sl-cap: z-div($sl-rail, 2);
+
+.z-slider {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  padding: $sl-pad-y z-div($sl-h, 2);
+
+  &__rail {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: $sl-rail;
+    position: relative;
+    cursor: pointer;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: (-$sl-pad-y) (-$sl-cap);
+    }
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0 (-$sl-cap);
+      border-radius: $--round-border-radius;
+      background: $--z-track;
+      pointer-events: none;
+    }
+    @include touch-friendly;
+    touch-action: pan-y;
+  }
+
+  &__track {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    left: -$sl-cap;
+    width: calc(var(--z-slider-ratio, 0) * (100% + #{$sl-rail}));
+    border-radius: $--round-border-radius;
+    background: $--z-track-fill;
+    pointer-events: none;
+  }
+
+  & &__handle {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: 50%;
+    width: $sl-h;
+    height: $sl-h;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: $--z-black;
+    cursor: grab;
+    outline: none;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: sl-u(6);
+      border-radius: 50%;
+      background: z-asset('knob.png') 0 0 / 100% 100% no-repeat;
+      pointer-events: none;
+      transition: filter $--z-tint-fade linear;
+      @include reduced-motion {
+        transition: none;
+      }
+    }
+    &:focus-visible {
+      @include z-focus-light;
+    }
+  }
+
+  &:not(.is-disabled) {
+    @include hover {
+      .z-slider__handle::before {
+        filter: brightness($--z-tint-hover);
+      }
+    }
+  }
+  &:not(.is-disabled) .z-slider__handle:focus::before {
+    filter: brightness($--z-tint-hover);
+  }
+  &.is-pressed:not(.is-disabled),
+  &.is-dragging:not(.is-disabled) {
+    .z-slider__handle {
+      cursor: grabbing;
+      &::before {
+        filter: brightness($--z-tint-pressed);
+      }
+    }
+  }
+  &.is-disabled {
+    .z-slider__rail,
+    .z-slider__handle {
+      cursor: not-allowed;
+    }
+    .z-slider__handle::before {
+      filter: brightness($--z-dim-knob);
+    }
+  }
+
+  &__value {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: sl-u(78);
+    height: $sl-rail;
+    margin-right: z-div($sl-h, 2);
+    padding: 0 sl-u(8);
+    border-radius: $--round-border-radius;
+    background: #2b2b2b;
+    color: $--z-text;
+    font-size: sl-u(32);
+    font-style: normal;
+    @include z-control-text;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-shadow: -1px 0 $--z-black, 1px 0 $--z-black, 0 -1px $--z-black, 0 1px $--z-black;
+  }
+}

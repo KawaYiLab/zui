@@ -1,0 +1,180 @@
+.z-tooltip {
+  position: relative;
+  display: inline-block;
+  >.z-tooltip__layer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity $--z-fade-duration $--z-ease-unity;
+    >.z-tooltip__arrow,
+    >.z-tooltip__popper {
+      pointer-events: none;
+    }
+  }
+  &:not(.is-visible):not(.is-disabled) {
+    @include hover {
+      >.z-tooltip__layer {
+        opacity: 1;
+        transition-delay: 150ms;
+        >.z-tooltip__arrow,
+        >.z-tooltip__popper {
+          pointer-events: auto;
+        }
+      }
+    }
+  }
+  &.is-visible>.z-tooltip__layer {
+    opacity: 1;
+    transition-delay: 0s;
+    >.z-tooltip__arrow,
+    >.z-tooltip__popper {
+      pointer-events: auto;
+    }
+  }
+
+  &__arrow {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 19px;
+    height: 9px;
+    transform: translate(-50%, -100%);
+    background-color: $--z-tips;
+    -webkit-mask: z-asset('icons/arrow03.png') center / 100% 100% no-repeat;
+    mask: z-asset('icons/arrow03.png') center / 100% 100% no-repeat;
+    forced-color-adjust: none;
+  }
+  &__popper {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: -7px;
+    transform: translate(-50%, -100%);
+    display: flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 9.5px;
+    background: $--z-tips;
+    color: $--z-black;
+    font-size: 14px;
+    font-style: normal;
+    line-height: 18px;
+    letter-spacing: 0;
+    white-space: pre;
+  }
+
+  &.at-top-left>.z-tooltip__layer>.z-tooltip__popper {
+    left: 0;
+    transform: translate(0, -100%);
+  }
+  &.at-top-right>.z-tooltip__layer>.z-tooltip__popper {
+    left: auto;
+    right: 0;
+    transform: translate(0, -100%);
+  }
+
+  &.at-bottom-left,
+  &.at-bottom,
+  &.at-bottom-right {
+    >.z-tooltip__layer>.z-tooltip__arrow {
+      top: auto;
+      bottom: 0;
+      transform: translate(-50%, 100%) rotate(180deg);
+    }
+    >.z-tooltip__layer>.z-tooltip__popper {
+      top: auto;
+      bottom: -7px;
+      transform: translate(-50%, 100%);
+    }
+  }
+  &.at-bottom-left>.z-tooltip__layer>.z-tooltip__popper {
+    left: 0;
+    transform: translate(0, 100%);
+  }
+  &.at-bottom-right>.z-tooltip__layer>.z-tooltip__popper {
+    left: auto;
+    right: 0;
+    transform: translate(0, 100%);
+  }
+
+  &.at-left-top,
+  &.at-left,
+  &.at-left-bottom {
+    >.z-tooltip__layer>.z-tooltip__arrow {
+      left: -14px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+    }
+    >.z-tooltip__layer>.z-tooltip__popper {
+      left: -7px;
+      top: 50%;
+      transform: translate(-100%, -50%);
+    }
+  }
+  &.at-left-top>.z-tooltip__layer>.z-tooltip__popper {
+    top: 0;
+    transform: translate(-100%, 0);
+  }
+  &.at-left-bottom>.z-tooltip__layer>.z-tooltip__popper {
+    top: auto;
+    bottom: 0;
+    transform: translate(-100%, 0);
+  }
+  &.at-right-top,
+  &.at-right,
+  &.at-right-bottom {
+    >.z-tooltip__layer>.z-tooltip__arrow {
+      left: auto;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+    }
+    >.z-tooltip__layer>.z-tooltip__popper {
+      left: auto;
+      right: -7px;
+      top: 50%;
+      transform: translate(100%, -50%);
+    }
+  }
+  &.at-right-top>.z-tooltip__layer>.z-tooltip__popper {
+    top: 0;
+    transform: translate(100%, 0);
+  }
+  &.at-right-bottom>.z-tooltip__layer>.z-tooltip__popper {
+    top: auto;
+    bottom: 0;
+    transform: translate(100%, 0);
+  }
+
+  &.at-top-left,
+  &.at-bottom-left {
+    >.z-tooltip__layer>.z-tooltip__arrow {
+      left: 19px;
+    }
+  }
+  &.at-top-right,
+  &.at-bottom-right {
+    >.z-tooltip__layer>.z-tooltip__arrow {
+      left: calc(100% - 19px);
+    }
+  }
+  &.at-left-top,
+  &.at-right-top {
+    >.z-tooltip__layer>.z-tooltip__arrow {
+      top: 14px;
+    }
+  }
+  &.at-left-bottom,
+  &.at-right-bottom {
+    >.z-tooltip__layer>.z-tooltip__arrow {
+      top: calc(100% - 14px);
+    }
+  }
+  &+.z-tooltip {
+    margin-left: 10px;
+  }
+}

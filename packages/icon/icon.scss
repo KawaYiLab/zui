@@ -1,0 +1,64 @@
+.z-icon {
+  &--primary {
+    color: $--color-primary;
+  }
+  &--success {
+    color: $--color-success;
+  }
+  &--danger {
+    color: $--color-danger;
+  }
+  &--warning {
+    color: $--color-warning;
+  }
+  &--info {
+    color: $--color-info;
+  }
+  &--ether {
+    color: $--color-ether;
+  }
+  &--fire {
+    color: $--color-fire;
+  }
+  &--electric {
+    color: $--color-electric;
+  }
+  &--ice {
+    color: $--color-ice;
+  }
+  &--physical {
+    color: $--color-physical;
+  }
+}
+$z-icon-game: (
+  close: 'icons/close.png',
+  caret-bottom: 'icons/arrow01.png',
+  caret-top: 'icons/arrow01.png',
+  arrow-flat-bottom: 'icons/arrow03.png',
+  arrow-flat-top: 'icons/arrow03.png',
+  plus: 'button/icons/plus.png',
+  minus: 'button/icons/minus.png',
+  search: 'button/icons/search.png',
+  info: 'button/icons/info.png',
+  help: 'button/icons/help.png',
+  back: 'button/icons/back.png',
+);
+@each $name, $file in $z-icon-game {
+  .z-icon-g-#{$name} {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    background-color: currentColor;
+    -webkit-mask: z-asset($file) center / contain no-repeat;
+    mask: z-asset($file) center / contain no-repeat;
+    @include z-mask-forced-colors;
+    &::before {
+      content: none;
+    }
+  }
+}
+.z-icon-g-caret-top,
+.z-icon-g-arrow-flat-top {
+  transform: rotate(180deg);
+}

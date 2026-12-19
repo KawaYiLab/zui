@@ -1,0 +1,162 @@
+$message-max-width: calc(100vw - 32px);
+
+@keyframes z_ani_msg_opacity {
+  from { opacity: 0; }
+}
+@keyframes z_ani_msg_opacity_reverse {
+  from { opacity: 1; }
+}
+@keyframes z_ani_msg_light {
+  0% { opacity: 0; }
+  9.3% { opacity: 1; }
+  27.3% { opacity: 0; }
+  45.4% { opacity: 1; }
+  63.9% { opacity: 0; }
+  82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes z_ani_msg_light_out {
+  0% { opacity: 0; }
+  9.3% { opacity: 1; }
+  27.3% { opacity: 0; }
+  45.4% { opacity: 1; }
+  63.9% { opacity: 0; }
+  82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes z_ani_msg_light_bump {
+  0% { opacity: 0; }
+  9.3% { opacity: 1; }
+  27.3% { opacity: 0; }
+  45.4% { opacity: 1; }
+  63.9% { opacity: 0; }
+  82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes z_ani_msg_loop {
+  to { transform: translateX(calc(-1 * var(--z-message-loop-distance))); }
+}
+@keyframes z_ani_msg_size_reverse {
+  0%, 60% { opacity: 1; animation-timing-function: $--z-ease-unity; }
+  95.2%, 100% { opacity: 0; }
+}
+
+.z-message {
+  position: fixed;
+  top: 23px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  --z-message-index: 0;
+  transform: translate(-50%, calc(var(--z-message-index) * 44px));
+  transition: transform $--duration-slow $--ease-out;
+  max-width: $message-max-width;
+  height: 34px;
+  padding: 0 18px;
+  z-index: 1000;
+  border-radius: 17px;
+  background: $--color-black;
+  color: $--color-white;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-size: z-label-size(34px, 0.52);
+  line-height: 34px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  animation: z_ani_msg_opacity 17ms linear;
+  &.has-icon {
+    padding-left: 39px;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: $--color-white;
+    opacity: 0;
+    pointer-events: none;
+    animation: z_ani_msg_light 183ms step-end;
+  }
+  &--error {
+    background: $--z-error-bg;
+  }
+  &--bottom {
+    top: auto;
+    bottom: 23px;
+    transform: translate(-50%, calc(var(--z-message-index) * -44px));
+  }
+  &.is-bump::after {
+    animation: z_ani_msg_light_bump 183ms step-end;
+  }
+  &__icon {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    width: 27px;
+    height: 27px;
+    margin-top: -13.5px;
+    -webkit-mask: z-asset('button/icons/info.png') center / contain no-repeat;
+    mask: z-asset('button/icons/info.png') center / contain no-repeat;
+    background-color: currentColor;
+    animation: z_ani_msg_opacity 167ms $--z-ease-unity 333ms both;
+    &--warning {
+      background-color: $--z-light-a;
+    }
+  }
+  &__content {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0 -0.3em 0 -0.1em;
+    padding: 0 0.3em 0 0.1em;
+    animation: z_ani_msg_opacity 167ms $--z-ease-unity 333ms both;
+    &.is-loop {
+      margin: 0 -15px 0 -8px;
+      padding: 0 15px 0 8px;
+      text-overflow: clip;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 11px, #000 calc(100% - 17px), transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 11px, #000 calc(100% - 17px), transparent);
+      .z-message__track {
+        display: inline-block;
+        animation: z_ani_msg_loop var(--z-message-loop-duration) linear var(--z-message-loop-delay) infinite;
+      }
+    }
+  }
+  &__text.is-clone {
+    display: none;
+    margin-left: var(--z-message-loop-gap);
+  }
+  .z-message__content.is-loop .z-message__text.is-clone {
+    display: inline;
+  }
+  &.hidden {
+    opacity: 0;
+    animation: z_ani_msg_size_reverse 333ms linear;
+    &::after {
+      animation: z_ani_msg_light_out 183ms step-end;
+    }
+    .z-message__content,
+    .z-message__icon {
+      opacity: 0;
+      animation: z_ani_msg_opacity_reverse 100ms $--z-ease-unity;
+    }
+  }
+  @include reduced-motion {
+    transition: none;
+    &::after,
+    &.is-bump::after,
+    &.hidden::after {
+      animation: none;
+    }
+    .z-message__content,
+    .z-message__icon {
+      animation: z_ani_msg_opacity 167ms $--z-ease-unity;
+    }
+    .z-message__content.is-loop .z-message__track {
+      animation: none;
+    }
+    .z-message__text.is-clone {
+      display: none;
+    }
+  }
+}

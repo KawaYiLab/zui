@@ -1,0 +1,35 @@
+$zp-tiles: (
+  stripes: (file: 'display/backdrop-line.png', size: 12px 10px, color: rgba(0, 0, 0, z-black-alpha(0.392))),
+  rhombus: (file: 'display/band-dots.png', size: 8px 8px, color: rgba(0, 0, 0, z-black-alpha(0.545))),
+  dots: (file: 'display/dots-dialog-frame-mask.png', size: 22px 20px, color: rgba(0, 0, 0, z-black-alpha(0.35))),
+);
+
+.z-pattern {
+  &--stripes,
+  &--squares,
+  &--rhombus,
+  &--dots {
+    position: relative;
+    isolation: isolate;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+  }
+  @each $name, $t in $zp-tiles {
+    &--#{$name}::before {
+      background-color: var(--z-pattern-color, #{map-get($t, color)});
+      -webkit-mask: z-asset(map-get($t, file)) 0 0 / map-get($t, size) repeat;
+      mask: z-asset(map-get($t, file)) 0 0 / map-get($t, size) repeat;
+    }
+  }
+  &--squares::before {
+    background-color: var(--z-pattern-color, rgba(255, 255, 255, $--z-hatch-alpha));
+    -webkit-mask: z-hatch-image(#000) 0 0 / #{$--z-hatch-cell * 2} #{$--z-hatch-cell * 2} repeat;
+    mask: z-hatch-image(#000) 0 0 / #{$--z-hatch-cell * 2} #{$--z-hatch-cell * 2} repeat;
+  }
+}

@@ -1,0 +1,293 @@
+$z-input-band-duration: z-div($--z-pulse-duration, 2);
+$z-input-on: 'min(1, var(--z-input-grow) * 1000)';
+
+@mixin z-input-ring-vars($h, $step) {
+  $s: z-ring-stops(field108, $h, $step);
+  $b1: nth($s, 1);
+  $b3: nth($s, 3);
+  $out: max($step, z-snap(z-u(2, field108, $h), $step));
+  --z-input-rim: #{$b1 - 1px};
+  --z-input-ring: #{$b3 - $b1};
+  --z-input-band: #{$b1 + $out};
+}
+$z-input-disc: (30px: 18px, 34px: 20px, 40px: 24px, 46px: 28px, 52px: 32px);
+$z-input-disc-icon: (30px: 6px, 34px: 6px, 40px: 8px, 46px: 10px, 52px: 10px);
+
+@mixin z-input-vars($h) {
+  @include z-input-ring-vars($h, 1px);
+  @include z-dpr2 { @include z-input-ring-vars($h, 0.5px); }
+  --z-textarea-radius: #{round(z-u(54, field108, $h))};
+}
+@mixin z-input-children($h, $textarea: '&.z-textarea > .z-textarea__inner') {
+  $u: z-u(1, field108, $h);
+  $d: map-get($z-input-disc, $h);
+  $i: map-get($z-input-disc-icon, $h);
+  > .z-input__inner {
+    height: $h - 2px;
+    padding: 0 (round(50 * $u * 100 - 100) * 0.01);
+  }
+  > .z-input__prepend {
+    padding-left: round(50 * $u * 100 - 100) * 0.01;
+    padding-right: round(6 * $u);
+    min-width: round(190 * $u - 1px);
+    &::after {
+      width: round(6 * $u * 2) * 0.5;
+      height: round(40 * $u);
+      border-radius: round(6 * $u * 2) * 0.25;
+    }
+  }
+  > .z-input__prepend + .z-input__inner {
+    padding-left: round(38 * $u * 100) * 0.01;
+  }
+  > .z-input__prefix {
+    padding-left: round(32 * $u * 100 - 100) * 0.01;
+    margin-right: round(-12 * $u * 100 + 100) * 0.01;
+  }
+  > .z-input__suffix {
+    padding-right: round(32 * $u * 100 - 100) * 0.01;
+    margin-left: round(-12 * $u * 100 + 100) * 0.01;
+  }
+  > .z-input__prefix > i[class*='z-icon-'],
+  > .z-input__suffix > i[class*='z-icon-']:not(.z-input__clear) {
+    font-size: round(40 * $u);
+  }
+  .z-input__clear {
+    width: $d;
+    height: $d;
+    margin-right: z-div($h - $d, 2) - round(32 * $u * 100) * 0.01;
+    --z-pulse-px: #{z-pulse-px(12, disc66, $d)};
+    @include z-surface(disc66, $d, $hl-mode: ring);
+    &::after { inset: z-div($d - $i, 2); }
+  }
+  #{$textarea} {
+    padding: (round(32.5 * $u * 100 - 100) * 0.01) (round(50 * $u * 100 - 100) * 0.01);
+  }
+}
+
+.z-input {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  font-size: $--input-font-size;
+  position: relative;
+  border: 1px solid $--z-black;
+  border-radius: $--round-border-radius;
+  background: $--z-field-fill;
+  cursor: text;
+  @include z-input-vars(40px);
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: $--round-border-radius;
+    pointer-events: none;
+    --z-input-grow: 0;
+    --z-input-tint: 0;
+    transition: --z-input-tint $--z-tint-fade linear, --z-input-grow $z-input-band-duration $--z-ease-pulse-grow;
+  }
+  &::before {
+    --z-input-under: calc(var(--z-input-ring) * (1 + var(--z-input-tint)) / 2);
+    inset: calc(var(--z-input-rim) + var(--z-input-under));
+    box-shadow:
+      0 0 0 calc(var(--z-input-grow) * (var(--z-input-band) + var(--z-input-under))) $--z-field-focus,
+      0 0 0 calc(#{$z-input-on} * (var(--z-input-rim) + 1px + var(--z-input-under))) $--z-black;
+  }
+  &::after {
+    inset: var(--z-input-rim);
+    box-shadow:
+      0 0 0 calc((1 - #{$z-input-on}) * (var(--z-input-rim) + 1px)) $--z-black,
+      inset 0 0 0 var(--z-input-ring) $--z-ring;
+    @supports (color: color-mix(in srgb-linear, red 50%, blue)) {
+      box-shadow:
+        0 0 0 calc((1 - #{$z-input-on}) * (var(--z-input-rim) + 1px)) $--z-black,
+        inset 0 0 0 var(--z-input-ring) color-mix(in srgb-linear, #{$--z-field-focus} calc(var(--z-input-tint) * 100%), #{$--z-ring});
+    }
+  }
+  &.is-focused:not(.is-readonly):not(.is-disabled) {
+    @include z-focus-forced-colors;
+    &::before,
+    &::after {
+      --z-input-grow: 1;
+      transition: --z-input-tint $--z-tint-fade linear, --z-input-grow $z-input-band-duration $--z-ease-pulse-return;
+      animation: $--z-light-animation;
+    }
+  }
+  &.is-pressed:not(.is-readonly):not(.is-disabled)::before,
+  &.is-pressed:not(.is-readonly):not(.is-disabled)::after {
+    --z-input-tint: 1;
+    animation: $--z-light-animation;
+  }
+  @include reduced-motion {
+    &::before,
+    &::after,
+    &.is-focused:not(.is-readonly):not(.is-disabled)::before,
+    &.is-focused:not(.is-readonly):not(.is-disabled)::after {
+      transition: --z-input-tint $--z-tint-fade linear;
+    }
+  }
+  &.is-disabled {
+    background: $--z-lock-fill;
+    cursor: not-allowed;
+    .z-input__inner,
+    .z-textarea__inner {
+      cursor: not-allowed;
+      color: $--z-text-dim;
+      &::placeholder {
+        color: $--z-placeholder;
+      }
+    }
+  }
+  &--extra {
+    font-size: $--input-extra-font-size;
+    @include z-input-vars(52px);
+    @include z-input-children(52px);
+  }
+  &--large {
+    font-size: $--input-large-font-size;
+    @include z-input-vars(46px);
+    @include z-input-children(46px);
+  }
+  &--small {
+    font-size: $--input-small-font-size;
+    @include z-input-vars(34px);
+    @include z-input-children(34px);
+  }
+  &--mini {
+    font-size: $--input-mini-font-size;
+    @include z-input-vars(30px);
+    @include z-input-children(30px);
+  }
+  &__inner {
+    flex: 1;
+    width: 0;
+    line-height: normal;
+    box-sizing: border-box;
+    appearance: none;
+    outline: none;
+    background: transparent;
+    color: $--z-text;
+    border: 0;
+    border-radius: $--round-border-radius;
+    font-size: inherit;
+    font-style: normal;
+    &::placeholder {
+      color: $--z-placeholder;
+    }
+    &::selection {
+      background: $--z-selection;
+      color: $--z-text;
+    }
+  }
+  &__prepend,
+  &__append {
+    z-index: 1;
+  }
+  &__prepend {
+    position: relative;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    color: $--z-text;
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: $--z-panel;
+    }
+  }
+  &__prefix,
+  &__suffix {
+    color: $--z-placeholder;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+  }
+  &__clear {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    border: 1px solid $--z-black;
+    border-radius: 50%;
+    color: $--z-text;
+    font-size: 0;
+    cursor: pointer;
+    @include touch-friendly;
+    &::before {
+      content: '';
+      opacity: 0;
+      @include z-light-overlay;
+      animation: none;
+    }
+    &::after {
+      content: '';
+      position: absolute;
+      -webkit-mask: var(--z-input-clear-icon) center / contain no-repeat;
+      mask: var(--z-input-clear-icon) center / contain no-repeat;
+      background-color: currentColor;
+      @include z-mask-forced-colors;
+    }
+    &.z-icon-error { --z-input-clear-icon: #{z-asset('icons/close.png')}; }
+    &.z-icon-visible { --z-input-clear-icon: #{z-asset('input/eye.png')}; }
+    &.z-icon-invisible { --z-input-clear-icon: #{z-asset('input/eye-off.png')}; }
+    &:active {
+      color: $--z-on-light;
+      &::before {
+        opacity: 1;
+        animation: $--z-light-animation, $--z-pulse-animation;
+      }
+    }
+    &:focus { outline: none; }
+    &:focus-visible { @include z-focus-light; }
+  }
+}
+
+:where(.z-input) {
+  @include z-input-children(40px, '&:where(.z-textarea) > .z-textarea__inner');
+}
+
+@supports (-webkit-touch-callout: none) {
+  .z-input__inner,
+  .z-textarea__inner {
+    font-size: max(16px, 1em);
+  }
+}
+
+.z-textarea {
+  border-radius: var(--z-textarea-radius);
+  overflow: visible;
+  &::after {
+    border-radius: calc(var(--z-textarea-radius) - var(--z-input-rim) - 1px);
+  }
+  &::before {
+    border-radius: calc(var(--z-textarea-radius) - var(--z-input-rim) - 1px - var(--z-input-under));
+  }
+  &__inner {
+    background: transparent;
+    appearance: none;
+    outline: none;
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    color: $--z-text;
+    resize: none;
+    font-size: inherit;
+    font-style: normal;
+    line-height: 1.35;
+    min-height: inherit;
+    max-height: inherit;
+    border: 0;
+    border-radius: inherit;
+    &::placeholder {
+      color: $--z-placeholder;
+    }
+    &::selection {
+      background: $--z-selection;
+      color: $--z-text;
+    }
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}

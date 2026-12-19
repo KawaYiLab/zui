@@ -1,0 +1,50 @@
+.z-dropdown-item {
+  height: var(--z-dd-item-h, 40px);
+  padding: 0 30px;
+  border-radius: $--round-border-radius;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: $--z-text;
+  font-size: var(--z-dd-font, 18px);
+  cursor: pointer;
+  @include z-control-text;
+  &:not(:last-of-type) {
+    margin-bottom: var(--z-dd-gap, 4px);
+  }
+  outline: none;
+  @include touch-friendly;
+  &:focus-visible {
+    @include z-focus-light($offset: -$--z-focus-width);
+  }
+  &:active:not(.is-disabled):not(.is-active):not(.selected) {
+    color: $--z-text-pressed;
+  }
+  &.is-active,
+  &.selected {
+    color: $--z-on-light;
+    @include z-light;
+    &:focus-visible {
+      @include z-focus-on-light;
+    }
+  }
+  &.is-disabled {
+    cursor: not-allowed;
+    color: $--z-text-dim;
+  }
+  &.is-disabled.is-active,
+  &.is-disabled.selected {
+    color: $--z-on-light;
+  }
+  @media (forced-colors: active) {
+    &.is-disabled {
+      color: GrayText;
+    }
+    &.is-active,
+    &.selected {
+      forced-color-adjust: none;
+      color: $--z-on-light;
+    }
+  }
+}
