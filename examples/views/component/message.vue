@@ -29,7 +29,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useMessage } from 'zenless-ui'
+import { useMessage } from 'zui'
 import { $t } from '@/locale'
 
 const message = useMessage()
@@ -50,7 +50,7 @@ const codes = computed(() => ({
   general: `<z-button @click="openMessage">${$t('component.message.show')}</z-button>
 
 <script>
-import { useMessage } from 'zenless-ui'
+import { useMessage } from 'zui'
 
 const message = useMessage()
 const openMessage = () => {
@@ -62,7 +62,7 @@ const openMessage = () => {
 <z-button @click="errorMessage">${$t('component.message.error')}</z-button>
 
 <script>
-import { useMessage } from 'zenless-ui'
+import { useMessage } from 'zui'
 
 const message = useMessage()
 const successMessage = () => {
@@ -75,7 +75,7 @@ const errorMessage = () => {
   message.error('${$t('component.message.error-text')}')
 }
 <\/script>`,
-  usage: `import { useMessage } from 'zenless-ui'
+  usage: `import { useMessage } from 'zui'
 
 const message = useMessage()`
 }))

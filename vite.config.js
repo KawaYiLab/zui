@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [vue()],
   resolve: {
     alias: {
-      'zenless-ui': r('./packages'),
+      'zui': r('./packages'),
       '@src': r('./src'),
       '@': r('./examples')
     }
@@ -18,7 +18,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@import 'zenless-ui/theme/var.scss';\n`,
+        additionalData: `@import 'zui/theme/var.scss';\n`,
         silenceDeprecations: ['import', 'global-builtin']
       }
     }

@@ -102,8 +102,8 @@ import { ref, watch, computed, nextTick, onMounted, onBeforeUnmount, onUnmounted
 import { generateId } from '@src/utils'
 import { translate } from '@src/utils/locale'
 import { lockScroll, unlockScroll } from './scroll-lock'
-import { useZenless } from 'zenless-ui/index'
-import { zhCn } from 'zenless-ui/locale/index'
+import { useZenless } from 'zui/index'
+import { zhCn } from 'zui/locale/index'
 
 defineOptions({
   name: 'ZModal',

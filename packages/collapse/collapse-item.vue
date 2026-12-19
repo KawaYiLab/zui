@@ -48,7 +48,7 @@
 import { computed, inject } from 'vue'
 import { collapseContextKey } from './constants'
 import { generateId } from '@src/utils'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 
 defineOptions({
   name: 'ZCollapseItem'

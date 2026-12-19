@@ -24,7 +24,7 @@
 <script setup>
 import { computed } from 'vue'
 import { zenlessColors } from '../constants'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 
 defineOptions({
   name: 'ZProgress'

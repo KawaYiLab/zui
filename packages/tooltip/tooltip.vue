@@ -23,7 +23,7 @@
 
 <script setup>
 import { ref, onMounted, onUpdated } from 'vue'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 import { generateId } from '@src/utils'
 import { tooltipPlacements } from './constants'
 

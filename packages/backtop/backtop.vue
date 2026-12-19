@@ -18,7 +18,7 @@
 
 <script setup>
 import { ref, watch } from 'vue'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 import { translate } from '@src/utils/locale'
 
 defineOptions({

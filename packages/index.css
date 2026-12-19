@@ -1,6 +1,6 @@
-@import 'zenless-ui/theme/reset.scss';
-@import 'zenless-ui/theme/icon.css';
-@import 'zenless-ui/theme/animation.scss';
+@import 'zui/theme/reset.scss';
+@import 'zui/theme/icon.css';
+@import 'zui/theme/animation.scss';
 
 .is-bold {
   font-weight: bold;

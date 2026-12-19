@@ -108,7 +108,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { useZenless, locale } from 'zenless-ui'
+import { useZenless, locale } from 'zui'
 import * as i18n from '@/locale'
 import logo from '@/assets/interknot-logo.png'
 

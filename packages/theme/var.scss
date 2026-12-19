@@ -588,7 +588,7 @@ $--z-label-ratio: 0.41;
   line-height: 1;
 }
 
-$--z-asset-root: 'zenless-ui/theme/assets/';
+$--z-asset-root: 'zui/theme/assets/';
 $--z-font-impact: 'Z Impact', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 @function z-asset($path) {
   @return url('#{$--z-asset-root}#{$path}');

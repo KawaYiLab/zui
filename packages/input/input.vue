@@ -108,7 +108,7 @@
 
 <script setup>
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 import { zenlessSizes } from '../constants'
 import calcTextareaHeight from '@src/utils/textarea-height'
 import { isValidValue } from '@src/utils/index'

@@ -9,7 +9,7 @@
 
 <script setup>
 import { provide } from 'vue'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 import { formLabelPositions, formContextKey } from './constants'
 
 defineOptions({

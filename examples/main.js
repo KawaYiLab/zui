@@ -1,6 +1,6 @@
 import { createApp } from 'vue'
-import ZenlessUI from 'zenless-ui/index'
-import 'zenless-ui/index.css'
+import ZenlessUI from 'zui/index'
+import 'zui/index.css'
 import 'prismjs/themes/prism-tomorrow.css'
 import SourceCode from '@/components/source-code.vue'
 import AttributeTable from '@/components/attribute-table.vue'

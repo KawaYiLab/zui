@@ -27,7 +27,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 import { generateId } from '@src/utils'
 
 defineOptions({

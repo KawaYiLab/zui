@@ -47,7 +47,7 @@
 <script setup>
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { zenlessSizes, zenlessColors } from '../constants'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 
 const buttonRef = ref(null)
 const buttonActiveRef = ref(null)

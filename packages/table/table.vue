@@ -44,8 +44,8 @@
 
 <script setup>
 import { shallowRef, useSlots, computed, watchEffect, onBeforeUpdate, Fragment, Comment } from 'vue'
-import { useZenless } from 'zenless-ui/index'
-import { zhCn } from 'zenless-ui/locale/index'
+import { useZenless } from 'zui/index'
+import { zhCn } from 'zui/locale/index'
 import Cell from './cell'
 
 defineOptions({

@@ -24,7 +24,7 @@
 </template>
 
 <script setup>
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 
 defineOptions({
   name: 'ZLink'

@@ -38,7 +38,7 @@
 import { ref, provide, computed, nextTick } from 'vue'
 import { generateId } from '@src/utils'
 import { tabsContextKey, tabsPlacements } from './constants'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 import TabItem from './tab-item'
 
 defineOptions({

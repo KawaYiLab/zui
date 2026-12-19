@@ -27,7 +27,7 @@
 import { inject, computed } from 'vue'
 import { menuContextKey } from './constants'
 import { generateId } from '@src/utils'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 
 defineOptions({
   name: 'ZMenuItem'

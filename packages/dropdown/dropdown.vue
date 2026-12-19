@@ -35,8 +35,8 @@
 
 <script setup>
 import { ref, computed, watch, provide, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { useZenless } from 'zenless-ui/index'
-import { zenlessSizes } from 'zenless-ui/constants'
+import { useZenless } from 'zui/index'
+import { zenlessSizes } from 'zui/constants'
 import { dropdownTriggers, dropdownContextKey } from './constants'
 import { registerDropdown, closeAllDropdownsExcept, getClippingAncestor } from './manager'
 import { generateId } from '@src/utils'

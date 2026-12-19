@@ -31,7 +31,7 @@
 <script setup>
 import { inject, computed, useSlots, provide, ref } from 'vue'
 import { generateId } from '@src/utils'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 import { formContextKey, formItemContextKey } from './constants'
 
 defineOptions({

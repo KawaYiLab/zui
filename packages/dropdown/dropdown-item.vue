@@ -21,7 +21,7 @@
 
 <script setup>
 import { computed, inject } from 'vue'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 import { dropdownContextKey } from './constants'
 import { generateId } from '@src/utils'
 

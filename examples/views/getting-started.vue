@@ -5,11 +5,6 @@
     <div class="component-header">{{ $t('getting-started.install') }}</div>
     <div class="component-content" v-html="$t('getting-started.install-desc')"></div>
     <source-code class="component-codeblock" :code="codes.install" lang="bash"></source-code>
-    <div class="component-content" v-html="$t('getting-started.deps-desc')"></div>
-    <source-code class="component-codeblock" :code="codes.deps" lang="bash"></source-code>
-    <div class="component-header">{{ $t('getting-started.vite') }}</div>
-    <div class="component-content" v-html="$t('getting-started.vite-desc')"></div>
-    <source-code class="component-codeblock" :code="codes.vite" lang="js"></source-code>
     <div class="component-content" v-html="$t('getting-started.css-desc')"></div>
     <source-code class="component-codeblock" :code="codes.css" lang="css"></source-code>
     <div class="component-header">{{ $t('getting-started.import') }}</div>
@@ -30,56 +25,32 @@
 
 <script setup>
 const codes = {
-  install: `git submodule add https://github.com/KawaYiLab/zui.git zui`,
-  deps: `npm i throttle-debounce
-npm i -D sass`,
-  vite: `// vite.config.js
-import { fileURLToPath } from 'node:url'
-import vue from '@vitejs/plugin-vue'
-
-const r = (p) => fileURLToPath(new URL(p, import.meta.url))
-
-export default {
-  plugins: [vue()],
-  resolve: {
-    alias: {
-      'zenless-ui': r('./zui/packages'),
-      '@src': r('./zui/src')
-    }
-  },
-  css: {
-    preprocessorOptions: {
-      scss: {
-        additionalData: \`@import 'zenless-ui/theme/var.scss';\\n\`,
-        silenceDeprecations: ['import', 'global-builtin']
-      }
-    }
-  }
-}`,
+  install: `npm i @kawayilab/zui`,
   css: `*, *::before, *::after {
   box-sizing: border-box;
 }`,
   import: `import { createApp } from 'vue'
-import ZenlessUI from 'zenless-ui'
+import Zui from '@kawayilab/zui'
+import '@kawayilab/zui/style.css'
 import App from './App.vue'
 
 const app = createApp(App)
 
-app.use(ZenlessUI)
+app.use(Zui)
 app.mount('#app')`,
-  globals: `app.use(ZenlessUI, {
+  globals: `app.use(Zui, {
   isBold: false,
   isItalic: true
 })`,
-  setGlobals: `import { useZenless } from 'zenless-ui'
+  setGlobals: `import { useZenless } from '@kawayilab/zui'
 
 const zenless = useZenless()
 
 zenless.isBold = true
 zenless.isItalic = true`,
-  i18n: `import ZenlessUI, { locale } from 'zenless-ui'
+  i18n: `import Zui, { locale } from '@kawayilab/zui'
 
-app.use(ZenlessUI, {
+app.use(Zui, {
   locale: locale.zhCn
 })`
 }

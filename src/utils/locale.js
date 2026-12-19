@@ -1,4 +1,4 @@
-import { zhCn } from 'zenless-ui/locale/index'
+import { zhCn } from 'zui/locale/index'
 
 const pick = (data, path) => path.split('.').reduce((acc, key) => (acc == null ? acc : acc[key]), data)
 

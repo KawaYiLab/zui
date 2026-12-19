@@ -51,7 +51,7 @@ import { computed, inject, onBeforeUnmount, onMounted, ref, watch, watchEffect }
 import { generateId } from '@src/utils'
 import { radioModes, radioShapes, radioGroupContextKey } from './constants'
 import { zenlessSizes } from '../constants'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 
 defineOptions({
   name: 'ZRadio'

@@ -23,8 +23,8 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { prefixNumber } from '@src/utils/index'
-import { useZenless } from 'zenless-ui/index'
-import { zhCn } from 'zenless-ui/locale/index'
+import { useZenless } from 'zui/index'
+import { zhCn } from 'zui/locale/index'
 
 defineOptions({
   name: 'ZPagination'

@@ -1,14 +1,55 @@
 {
-  "name": "zenless-ui",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@kawayilab/zui",
+  "version": "0.1.0",
   "description": "仿绝区零界面的 Vue 3 组件库，fork 自 ChrisChan13/zenless-ui",
   "license": "MIT",
   "type": "module",
+  "homepage": "https://interk.net/zui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KawaYiLab/zui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KawaYiLab/zui/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "ui",
+    "components",
+    "component-library",
+    "zenless-zone-zero",
+    "zzz",
+    "绝区零"
+  ],
+  "main": "./lib/zui.js",
+  "module": "./lib/zui.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./lib/zui.js",
+      "default": "./lib/zui.js"
+    },
+    "./style.css": "./lib/zui.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "types"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "build:lib": "vite build -c vite.lib.config.js",
+    "preview": "vite preview",
+    "prepack": "npm run build:lib"
   },
   "peerDependencies": {
     "vue": "^3.4.0"

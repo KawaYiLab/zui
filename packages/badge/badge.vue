@@ -18,7 +18,7 @@
 
 <script setup>
 import { ref, watch, onMounted, nextTick } from 'vue'
-import { useZenless } from 'zenless-ui/index'
+import { useZenless } from 'zui/index'
 import { zenlessColors } from '../constants'
 
 defineOptions({

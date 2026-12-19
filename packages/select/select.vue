@@ -52,8 +52,8 @@
 import { ref, provide, computed } from 'vue'
 import { zenlessSizes } from '../constants'
 import { selectContextKey } from './constants'
-import { useZenless } from 'zenless-ui/index'
-import { zhCn } from 'zenless-ui/locale/index'
+import { useZenless } from 'zui/index'
+import { zhCn } from 'zui/locale/index'
 
 defineOptions({
   name: 'ZSelect'
