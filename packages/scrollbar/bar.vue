@@ -19,7 +19,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, ref, inject, onBeforeUnmount } from 'vue'
 import { scrollbarContextKey, barContext } from './constants'
 
@@ -33,12 +33,12 @@ const props = defineProps({
   size: String
 })
 
-const laneRef = ref(null)
-const trackRef = ref(null)
+const laneRef = ref<HTMLElement | null>(null)
+const trackRef = ref<HTMLElement | null>(null)
 let grabOffset = 0
 let cursorDown = false
 
-const scrollbar = inject(scrollbarContextKey)
+const scrollbar = inject(scrollbarContextKey)!
 const barCtx = computed(() => {
   return barContext[props.horizontal ? 'horizontal' : 'vertical']
 })
@@ -49,29 +49,31 @@ const cornered = computed(() => (
 const dragging = ref(false)
 
 const laneBox = () => {
-  const rect = laneRef.value.getBoundingClientRect()
+  const rect = laneRef.value?.getBoundingClientRect()
+  if (!rect) return { start: 0, length: 0 }
   const { direction, size } = barCtx.value
   return { start: rect[direction], length: rect[size] }
 }
-const scrollTo = (trackStart) => {
+const scrollTo = (trackStart: number) => {
   const { scroll, scrollSize } = barCtx.value
   const lane = laneBox()
   if (!lane.length) return
   const wrap = scrollbar.wrapRef.value
+  if (!wrap) return
   wrap[scroll] = (trackStart - lane.start) / lane.length * wrap[scrollSize]
 }
-const clickThumbHandler = (e) => {
+const clickThumbHandler = (e: MouseEvent) => {
   if (e.button > 0) return
   const { client, size } = barCtx.value
-  const trackLength = trackRef.value.getBoundingClientRect()[size]
+  const trackLength = trackRef.value?.getBoundingClientRect()[size] ?? 0
   scrollTo(e[client] - trackLength / 2)
 }
-const clickTrackHandler = (e) => {
+const clickTrackHandler = (e: PointerEvent) => {
   if (e.ctrlKey || e.button > 0) return
   e.stopPropagation()
   e.preventDefault()
   const { client, direction } = barCtx.value
-  const target = e.currentTarget
+  const target = e.currentTarget as HTMLElement
   grabOffset = e[client] - target.getBoundingClientRect()[direction]
   cursorDown = true
   dragging.value = true
@@ -81,15 +83,15 @@ const clickTrackHandler = (e) => {
   target.addEventListener('pointercancel', pointerUpHandler)
   document.documentElement.style.userSelect = 'none'
 }
-const pointerMoveHandler = (e) => {
+const pointerMoveHandler = (e: PointerEvent) => {
   if (!cursorDown) return
   scrollTo(e[barCtx.value.client] - grabOffset)
 }
-const pointerUpHandler = (e) => {
+const pointerUpHandler = (e?: PointerEvent) => {
   cursorDown = false
   dragging.value = false
   grabOffset = 0
-  const target = e?.currentTarget || trackRef.value
+  const target = (e?.currentTarget as HTMLElement | null | undefined) || trackRef.value
   target?.removeEventListener('pointermove', pointerMoveHandler)
   target?.removeEventListener('pointerup', pointerUpHandler)
   target?.removeEventListener('pointercancel', pointerUpHandler)

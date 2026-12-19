@@ -26,7 +26,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useZenless } from 'zui/index'
 
@@ -47,11 +47,12 @@ const imageFailed = ref(false)
 watch(() => props.image, () => {
   imageFailed.value = false
 })
-const aspects = { short: '700 / 440', middle: '1', long: '692 / 904' }
+const aspects: Record<string, string> = { short: '700 / 440', middle: '1', long: '692 / 904' }
 const imageAspect = computed(() => {
   const a = props.aspect
   if (a === undefined || a === null || a === '') return undefined
-  if (aspects[a]) return aspects[a]
+  const named = aspects[String(a)]
+  if (named) return named
   return String(a)
 })
 </script>

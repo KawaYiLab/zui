@@ -7,9 +7,11 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { useZenless } from 'zui/index'
-import { patternTypes } from './constants'
+import type { PropType } from 'vue'
+import { oneOf } from '@src/utils'
+import { patternTypes, type PatternType } from './constants'
 
 defineOptions({
   name: 'ZPattern'
@@ -18,8 +20,8 @@ defineOptions({
 const zenless = useZenless()
 defineProps({
   type: {
-    type: String,
-    validator: (v) => patternTypes.includes(v)
+    type: String as PropType<PatternType>,
+    validator: oneOf(patternTypes)
   }
 })
 </script>

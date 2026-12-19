@@ -26,26 +26,26 @@
 }
 @keyframes z_light {
   @for $i from 0 through 8 {
-    #{$i * 12.5%} { --z-light: #{z-lin-mix($--z-light-a, $--z-light-b, z-smoothstep(z-div($i, 8)))}; }
+    #{$i * 12.5%} { --z-light: #{z-lin-mix($z-light-a, $z-light-b, z-smoothstep(z-div($i, 8)))}; }
   }
 }
 @keyframes z_light_release {
-  0%, 12.5% { opacity: 0; animation-timing-function: #{$--z-ease-unity}; }
-  25%, 37.5% { opacity: 1; animation-timing-function: #{$--z-ease-unity}; }
-  50%, 62.5% { opacity: 0; animation-timing-function: #{$--z-ease-unity}; }
-  75%, 87.5% { opacity: 1; animation-timing-function: #{$--z-ease-unity}; }
+  0%, 12.5% { opacity: 0; animation-timing-function: #{$z-ease-unity}; }
+  25%, 37.5% { opacity: 1; animation-timing-function: #{$z-ease-unity}; }
+  50%, 62.5% { opacity: 0; animation-timing-function: #{$z-ease-unity}; }
+  75%, 87.5% { opacity: 1; animation-timing-function: #{$z-ease-unity}; }
   100% { opacity: 0; }
 }
 @keyframes z_light_release_text {
-  0%, 12.5% { color: var(--z-release-rest, #fff); animation-timing-function: #{$--z-ease-unity}; }
-  25%, 37.5% { color: var(--z-release-on, #000); animation-timing-function: #{$--z-ease-unity}; }
-  50%, 62.5% { color: var(--z-release-rest, #fff); animation-timing-function: #{$--z-ease-unity}; }
-  75%, 87.5% { color: var(--z-release-on, #000); animation-timing-function: #{$--z-ease-unity}; }
+  0%, 12.5% { color: var(--z-release-rest, #fff); animation-timing-function: #{$z-ease-unity}; }
+  25%, 37.5% { color: var(--z-release-on, #000); animation-timing-function: #{$z-ease-unity}; }
+  50%, 62.5% { color: var(--z-release-rest, #fff); animation-timing-function: #{$z-ease-unity}; }
+  75%, 87.5% { color: var(--z-release-on, #000); animation-timing-function: #{$z-ease-unity}; }
   100% { color: var(--z-release-rest, #fff); }
 }
 @keyframes z_pulse {
-  0% { --z-pulse: 0; animation-timing-function: #{$--z-ease-pulse-grow}; }
-  50% { --z-pulse: 1; animation-timing-function: #{$--z-ease-pulse-return}; }
+  0% { --z-pulse: 0; animation-timing-function: #{$z-ease-pulse-grow}; }
+  50% { --z-pulse: 1; animation-timing-function: #{$z-ease-pulse-return}; }
   100% { --z-pulse: 0; }
 }
 @keyframes z_fade_in {
@@ -58,20 +58,20 @@
 }
 
 @keyframes z_ani_background {
-  from { background: $--gradient-yellow; }
-  to { background: $--gradient-green; }
+  from { background: $z-gradient-yellow; }
+  to { background: $z-gradient-green; }
 }
 @keyframes z_ani_border_color {
-  from { border-color: $--gradient-yellow; }
-  to { border-color: $--gradient-green; }
+  from { border-color: $z-gradient-yellow; }
+  to { border-color: $z-gradient-green; }
 }
 @keyframes z_ani_color {
-  from { color: $--gradient-yellow; }
-  to { color: $--gradient-green; }
+  from { color: $z-gradient-yellow; }
+  to { color: $z-gradient-green; }
 }
 @keyframes z_ani_outline_color {
-  from { outline-color: $--gradient-yellow; }
-  to { outline-color: $--gradient-green; }
+  from { outline-color: $z-gradient-yellow; }
+  to { outline-color: $z-gradient-green; }
 }
 @keyframes z_press_scale {
   0% {
@@ -132,16 +132,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   @keyframes z_ani_background {
-    from, to { background: $--gradient-yellow; }
+    from, to { background: $z-gradient-yellow; }
   }
   @keyframes z_ani_border_color {
-    from, to { border-color: $--gradient-yellow; }
+    from, to { border-color: $z-gradient-yellow; }
   }
   @keyframes z_ani_color {
-    from, to { color: $--gradient-yellow; }
+    from, to { color: $z-gradient-yellow; }
   }
   @keyframes z_ani_outline_color {
-    from, to { outline-color: $--gradient-yellow; }
+    from, to { outline-color: $z-gradient-yellow; }
   }
   @keyframes z_ani_size {
     from, to { transform: scale(1.1); }
@@ -156,7 +156,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   @keyframes z_light {
-    from, to { --z-light: #{$--z-light-static}; }
+    from, to { --z-light: #{$z-light-static}; }
   }
   @keyframes z_light_release {
     from, to { opacity: 0; }

@@ -1,106 +1,109 @@
-.z-progress {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  --z-progress-fill: #{$--z-text};
-  @each $t, $c in $--z-types {
-    &--#{$t} {
-      --z-progress-fill: #{$c};
-    }
-  }
-  &--circle {
-    width: unset;
-  }
+@layer zui {
 
-  &__rail {
-    flex: 1;
-    height: 10px;
-    position: relative;
-    box-sizing: border-box;
-    border-radius: $--round-border-radius;
-    container-type: size;
-    background: $--color-black;
-    box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.047);
-    &::before {
+  .z-progress {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    --z-progress-fill: var(--z-text);
+    @each $t, $c in $z-types {
+      &--#{$t} {
+        --z-progress-fill: #{$c};
+      }
+    }
+    &--circle {
+      width: unset;
+    }
+
+    &__rail {
+      flex: 1;
+      height: 10px;
+      position: relative;
+      box-sizing: border-box;
+      border-radius: var(--z-round-border-radius);
+      container-type: size;
+      background: var(--z-color-black);
+      box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.047);
+      &::before {
+        content: '';
+        position: absolute;
+        inset: calc(100cqh * 7 / 42) calc(100cqh * 8 / 42);
+        border-radius: var(--z-round-border-radius);
+        background: #141414;
+      }
+    }
+    &__track {
+      position: absolute;
+      top: calc(100cqh * 7 / 42);
+      bottom: calc(100cqh * 7 / 42);
+      left: calc(100cqh * 8 / 42);
+      width: 0;
+      border-radius: var(--z-round-border-radius);
+      background: var(--z-progress-fill);
+      overflow: hidden;
+      transition: width 0.6s var(--z-ease-out);
+      @include reduced-motion {
+        transition: none;
+      }
+    }
+    &.is-arrow &__track::after {
       content: '';
       position: absolute;
-      inset: calc(100cqh * 7 / 42) calc(100cqh * 8 / 42);
-      border-radius: $--round-border-radius;
-      background: #141414;
+      top: 50%;
+      left: calc(100cqh * -39 / 42);
+      right: 0;
+      height: calc(100cqh * 52 / 42);
+      background: rgba(0, 0, 0, 0.267);
+      -webkit-mask: z-asset('display/progress-arrow.png') 0 0 / calc(100cqh * 39 / 42) 100% repeat-x;
+      mask: z-asset('display/progress-arrow.png') 0 0 / calc(100cqh * 39 / 42) 100% repeat-x;
+      transform: translateY(-50%);
+      animation: z_ani_progress_arrow 0.739s linear infinite;
+      @include reduced-motion {
+        animation: none;
+      }
     }
-  }
-  &__track {
-    position: absolute;
-    top: calc(100cqh * 7 / 42);
-    bottom: calc(100cqh * 7 / 42);
-    left: calc(100cqh * 8 / 42);
-    width: 0;
-    border-radius: $--round-border-radius;
-    background: var(--z-progress-fill);
-    overflow: hidden;
-    transition: width 0.6s $--ease-out;
-    @include reduced-motion {
-      transition: none;
+
+    &__circle {
+      --p: var(--z-progress-percent, 0%);
+      --aa: min(0.25%, var(--p), 100% - var(--p));
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 0;
+      box-sizing: border-box;
+      position: relative;
+      color: var(--z-progress-fill);
+      background-image:
+        radial-gradient(closest-side, #{$z-color-black} 77.6%, transparent 78.6%, transparent 89.3%, #{$z-color-black} 90.3%),
+        conic-gradient(
+          #333333 calc(100% - var(--p) - var(--aa)),
+          currentColor calc(100% - var(--p) + var(--aa))
+        );
+      transition: --z-progress-percent 0.6s var(--z-ease-out);
+      @include reduced-motion {
+        transition: none;
+      }
     }
-  }
-  &.is-arrow &__track::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: calc(100cqh * -39 / 42);
-    right: 0;
-    height: calc(100cqh * 52 / 42);
-    background: rgba(0, 0, 0, 0.267);
-    -webkit-mask: z-asset('display/progress-arrow.png') 0 0 / calc(100cqh * 39 / 42) 100% repeat-x;
-    mask: z-asset('display/progress-arrow.png') 0 0 / calc(100cqh * 39 / 42) 100% repeat-x;
-    transform: translateY(-50%);
-    animation: z_ani_progress_arrow 0.739s linear infinite;
-    @include reduced-motion {
-      animation: none;
+    &__content {
+      position: absolute;
+      inset: 11%;
+      color: var(--z-text);
+      background: var(--z-color-black);
+      border-radius: 50%;
+      box-sizing: border-box;
+      border: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-style: normal;
     }
   }
 
-  &__circle {
-    --p: var(--z-progress-percent, 0%);
-    --aa: min(0.25%, var(--p), 100% - var(--p));
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    border: 0;
-    box-sizing: border-box;
-    position: relative;
-    color: var(--z-progress-fill);
-    background-image:
-      radial-gradient(closest-side, #{$--color-black} 77.6%, transparent 78.6%, transparent 89.3%, #{$--color-black} 90.3%),
-      conic-gradient(
-        #333333 calc(100% - var(--p) - var(--aa)),
-        currentColor calc(100% - var(--p) + var(--aa))
-      );
-    transition: --z-progress-percent 0.6s $--ease-out;
-    @include reduced-motion {
-      transition: none;
+  @keyframes z_ani_progress_arrow {
+    from {
+      transform: translate(0, -50%);
     }
-  }
-  &__content {
-    position: absolute;
-    inset: 11%;
-    color: $--z-text;
-    background: $--color-black;
-    border-radius: 50%;
-    box-sizing: border-box;
-    border: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-style: normal;
-  }
-}
-
-@keyframes z_ani_progress_arrow {
-  from {
-    transform: translate(0, -50%);
-  }
-  to {
-    transform: translate(calc(100cqh * 39 / 42), -50%);
+    to {
+      transform: translate(calc(100cqh * 39 / 42), -50%);
+    }
   }
 }

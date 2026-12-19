@@ -15,7 +15,7 @@
         }]"
         role="tab"
         :tabindex="tabStop === item.name ? 0 : -1"
-        :aria-selected="String(modelValue === item.name)"
+        :aria-selected="modelValue === item.name"
         :aria-disabled="item.props.disabled ? 'true' : undefined"
         :aria-controls="`${uid}-panel-${item.name}`"
         @click="handleItemClick(item)"
@@ -34,10 +34,12 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, provide, computed, nextTick } from 'vue'
-import { generateId } from '@src/utils'
-import { tabsContextKey, tabsPlacements } from './constants'
+import { useZId } from '@src/utils'
+import type { PropType } from 'vue'
+import { oneOf } from '@src/utils'
+import { tabsContextKey, tabsPlacements, type TabsPlacement, type TabPanelEntry, type TabName } from './constants'
 import { useZenless } from 'zui/index'
 import TabItem from './tab-item'
 
@@ -48,20 +50,18 @@ defineOptions({
 const zenless = useZenless()
 defineProps({
   placement: {
-    type: String,
-    validator: (v) => tabsPlacements.includes(v)
+    type: String as PropType<TabsPlacement>,
+    validator: oneOf(tabsPlacements)
   }
 })
-const panels = ref([])
-const modelValue = defineModel({
-  type: [String, Number]
-})
+const panels = ref<TabPanelEntry[]>([])
+const modelValue = defineModel<TabName>()
 
 const emit = defineEmits(['change'])
-const uid = `z-tabs-${generateId()}`
-const headerRef = ref(null)
+const uid = useZId('z-tabs')
+const headerRef = ref<HTMLElement | null>(null)
 
-const handleItemClick = (panel) => {
+const handleItemClick = (panel: TabPanelEntry) => {
   if (panel.props.disabled) return
   if (modelValue.value === panel.name) return
   modelValue.value = panel.name
@@ -74,33 +74,34 @@ const tabStop = computed(() => {
   return (active || enabled[0])?.name
 })
 
-const onKeydown = (event) => {
+const onKeydown = (event: KeyboardEvent) => {
   const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End']
   if (!keys.includes(event.key)) return
   const enabled = panels.value.filter((item) => !item.props.disabled)
   if (!enabled.length) return
   event.preventDefault()
   const current = enabled.findIndex((item) => item.name === modelValue.value)
-  let index
+  let index: number
   if (event.key === 'Home') index = 0
   else if (event.key === 'End') index = enabled.length - 1
   else if (event.key === 'ArrowRight') index = (current + 1) % enabled.length
   else index = (current - 1 + enabled.length) % enabled.length
-  handleItemClick(enabled[index])
+  const target = enabled[index]
+  if (target) handleItemClick(target)
   nextTick(() => {
-    headerRef.value?.querySelector('.z-tabs__item[tabindex="0"]')?.focus()
+    headerRef.value?.querySelector<HTMLElement>('.z-tabs__item[tabindex="0"]')?.focus()
   })
 }
-const byDocumentOrder = (a, b) => {
+const byDocumentOrder = (a: TabPanelEntry, b: TabPanelEntry) => {
   const ea = a.getEl()
   const eb = b.getEl()
   if (!ea || !eb || ea === eb) return 0
   return ea.compareDocumentPosition(eb) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
 }
-const addPanelItem = (panel) => {
+const addPanelItem = (panel: TabPanelEntry) => {
   panels.value = [...panels.value.filter((item) => item.uid !== panel.uid), panel].sort(byDocumentOrder)
 }
-const removePanelItem = (panel) => {
+const removePanelItem = (panel: TabPanelEntry) => {
   const index = panels.value.findIndex((item) => item.uid === panel.uid)
   if (index > -1) panels.value.splice(index, 1)
 }

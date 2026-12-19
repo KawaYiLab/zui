@@ -4,7 +4,7 @@
   </component>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import RadioGroup from '../radio-group'
 
 defineOptions({

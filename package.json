@@ -24,10 +24,10 @@
   ],
   "main": "./lib/zui.js",
   "module": "./lib/zui.js",
-  "types": "./types/index.d.ts",
+  "types": "./types/packages/index.d.ts",
   "exports": {
     ".": {
-      "types": "./types/index.d.ts",
+      "types": "./types/packages/index.d.ts",
       "import": "./lib/zui.js",
       "default": "./lib/zui.js"
     },
@@ -49,20 +49,27 @@
     "build": "vite build",
     "build:lib": "vite build -c vite.lib.config.js",
     "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit",
     "prepack": "npm run build:lib"
   },
   "peerDependencies": {
-    "vue": "^3.4.0"
-  },
-  "dependencies": {
-    "throttle-debounce": "^5.0.2"
+    "vue": "^3.5.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.1",
+    "@vitest/browser-playwright": "^4.1.12",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.56.0",
     "prismjs": "^1.30.0",
     "sass": "^1.93.2",
+    "typescript": "^5.9.3",
     "vite": "^7.0.0",
+    "vite-plugin-dts": "^4.5.4",
+    "vitest": "^4.1.12",
+    "vitest-browser-vue": "^2.1.0",
     "vue": "^3.5.0",
-    "vue-router": "^5.0.0"
+    "vue-router": "^5.0.0",
+    "vue-tsc": "^3.1.0"
   }
 }

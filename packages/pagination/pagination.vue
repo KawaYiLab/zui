@@ -20,7 +20,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { prefixNumber } from '@src/utils/index'
 import { useZenless } from 'zui/index'
@@ -44,22 +44,19 @@ const props = defineProps({
   nextText: String,
   minimal: Boolean
 })
-const modelValue = defineModel({
-  type: Number,
-  default: 1
-})
+const modelValue = defineModel<number>({ default: 1 })
 const pageTotal = computed(() => {
   const size = props.pageSize > 0 ? props.pageSize : 10
   const total = Number.isFinite(props.total) && props.total > 0 ? props.total : 0
   return Math.max(1, Math.ceil(total / size))
 })
-const clampPage = (n) => Math.min(pageTotal.value, Math.max(1, Number.isFinite(n) ? Math.round(n) : 1))
+const clampPage = (n: number) => Math.min(pageTotal.value, Math.max(1, Number.isFinite(n) ? Math.round(n) : 1))
 const page = computed(() => clampPage(modelValue.value))
 const currentPage = computed(() => prefixNumber(page.value))
 const pageCount = computed(() => prefixNumber(pageTotal.value))
 const isFirstPage = computed(() => page.value <= 1)
 const isLastPage = computed(() => page.value >= pageTotal.value)
-const localeText = (key) => zenless?.locale?.data?.pagination?.[key] || zhCn.data.pagination?.[key]
+const localeText = (key: 'prev' | 'next' | 'label') => zenless?.locale?.data?.pagination?.[key] || zhCn.data.pagination[key]
 const prevLabel = computed(() => props.prevText || localeText('prev'))
 const nextLabel = computed(() => props.nextText || localeText('next'))
 const navLabel = computed(() => localeText('label') || '分页')
@@ -71,7 +68,7 @@ watch([modelValue, pageTotal], () => {
   if (value > pageTotal.value || value < 1 || !Number.isFinite(value)) modelValue.value = clampPage(value)
 }, { immediate: true })
 
-const direction = ref('next')
+const direction = ref<'next' | 'prev'>('next')
 watch(modelValue, (value, old) => {
   direction.value = value >= old ? 'next' : 'prev'
 })

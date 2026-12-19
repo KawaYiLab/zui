@@ -6,9 +6,10 @@
       'is-bold': zenless.isBold,
       'is-italic': zenless.isItalic
     }]"
+    :id="itemId"
     :role="role"
-    :aria-checked="isListbox || active === undefined ? undefined : String(active)"
-    :aria-selected="isListbox ? String(!!active) : undefined"
+    :aria-checked="isListbox || active === undefined ? undefined : active"
+    :aria-selected="isListbox ? !!active : undefined"
     :aria-disabled="disabled ? 'true' : undefined"
     tabindex="-1"
     @click.stop="handleClick(false)"
@@ -19,11 +20,11 @@
   </div>
 </template>
 
-<script setup>
-import { computed, inject } from 'vue'
+<script setup lang="ts">
+import { computed, inject, type PropType } from 'vue'
 import { useZenless } from 'zui/index'
-import { dropdownContextKey } from './constants'
-import { generateId } from '@src/utils'
+import { dropdownContextKey, type DropdownCommand } from './constants'
+import { generateId, useZId } from '@src/utils'
 
 defineOptions({
   name: 'ZDropdownItem'
@@ -31,22 +32,23 @@ defineOptions({
 
 const zenless = useZenless()
 const props = defineProps({
-  command: [String, Number, Boolean],
+  command: [String, Number, Boolean] as PropType<DropdownCommand>,
   disabled: Boolean,
   active: {
     type: Boolean,
     default: undefined
   }
 })
-const command = computed(() => props.command ?? generateId())
-const dropdown = inject(dropdownContextKey)
+const command = computed<DropdownCommand>(() => props.command ?? generateId())
+const itemId = useZId('z-dropdown-item')
+const dropdown = inject(dropdownContextKey)!
 const isListbox = computed(() => dropdown.popupRole?.value === 'listbox')
 const role = computed(() => {
   if (isListbox.value) return 'option'
   return props.active === undefined ? 'menuitem' : 'menuitemradio'
 })
 
-const handleClick = (viaKeyboard) => {
+const handleClick = (viaKeyboard?: boolean) => {
   if (props.disabled) return
   dropdown.handleItemClick(command.value, viaKeyboard)
 }

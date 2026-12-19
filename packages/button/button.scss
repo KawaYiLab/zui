@@ -1,303 +1,310 @@
-$zb-sizes: (
-  default: (h: 40px, px: 24px, icon: 20px, icon-pad: 51px, circle-pad: 12px),
-  extra:   (h: 52px, px: 31px, icon: 26px, icon-pad: 67px, circle-pad: 16px),
-  large:   (h: 46px, px: 27px, icon: 24px, icon-pad: 60px, circle-pad: 14px),
-  small:   (h: 34px, px: 26px, icon: 17px, icon-pad: 43px, circle-pad: 10px),
-  mini:    (h: 30px, px: 23px, icon: 15px, icon-pad: 39px, circle-pad: 8px),
-);
+@use 'sass:math';
+@use 'sass:map';
+@use 'sass:list';
+@use 'sass:color';
+@layer zui {
 
-@function zb-coloured-shadow($family, $h, $step, $border: 1px) {
-  $list: z-ring-coloured-shadow($family, $h, danger, $step, top, $border);
-  $names: (l1, ring, gap, l2);
-  $n: length($list);
-  $out: ();
-  @for $i from 1 through $n {
-    $s: nth($list, $i);
-    $j: $i - ($n - 4);
-    @if $j >= 1 {
-      $s: set-nth($s, length($s), var(--zb-#{nth($names, $j)}));
-    }
-    $out: append($out, $s, comma);
-  }
-  @return $out;
-}
-@mixin zb-ring($family, $h) {
-  @include z-ring($family, $h, $ring: var(--zb-ring), $hl: var(--zb-hl));
-}
-@mixin zb-ring-coloured($family, $h) {
-  &.z-button--coloured {
-    box-shadow: zb-coloured-shadow($family, $h, 1px);
-    @include z-dpr2 {
-      box-shadow: zb-coloured-shadow($family, $h, 0.5px);
-    }
-  }
-}
-@mixin zb-socket-at($family, $h, $step) {
-  $b1: nth(z-ring-stops($family, $h, $step), 1);
-  left: $b1 - 1px;
-  width: $h - 2 * $b1;
-  height: $h - 2 * $b1;
-  box-shadow: z-ring-shadow($family, $h, $step, $ring: var(--zb-ring), $hl: var(--zb-hl), $border: $b1);
-  @at-root .z-button--coloured#{&} {
-    box-shadow: zb-coloured-shadow($family, $h, $step, $b1);
-  }
-}
-@mixin zb-socket($family, $h) {
-  &::before {
-    @include zb-socket-at($family, $h, 1px);
-    @include z-dpr2 {
-      @include zb-socket-at($family, $h, 0.5px);
-    }
-  }
-}
+  $zb-sizes: (
+    default: (h: 40px, px: 24px, icon: 20px, icon-pad: 51px, circle-pad: 12px),
+    extra:   (h: 52px, px: 31px, icon: 26px, icon-pad: 67px, circle-pad: 16px),
+    large:   (h: 46px, px: 27px, icon: 24px, icon-pad: 60px, circle-pad: 14px),
+    small:   (h: 34px, px: 26px, icon: 17px, icon-pad: 43px, circle-pad: 10px),
+    mini:    (h: 30px, px: 23px, icon: 15px, icon-pad: 39px, circle-pad: 8px),
+  );
 
-.z-button {
-  --zb-ring: #{$--z-ring};
-  --zb-hl: #{$--z-ring-hl};
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  appearance: none;
-  outline: none;
-  user-select: none;
-  margin: 0;
-  @include z-control-text;
-  white-space: nowrap;
-  text-align: center;
-  border: 1px solid $--z-black;
-  border-radius: 6px;
-  position: relative;
-  min-width: 1em;
-  min-height: 1em;
-  box-sizing: content-box;
-  color: $--z-text;
-  --z-release-rest: #{$--z-text};
-  @include touch-friendly;
-  @include z-surface(btn78, 40px, $ring: var(--zb-ring), $hl: var(--zb-hl));
-  &:focus-visible {
-    @include z-focus-light;
-  }
-
-  @each $name, $s in $zb-sizes {
-    $h: map-get($s, h);
-    $font: z-label-size($h);
-    $py: z-div($h - 2px - $font, 2);
-    $fam: z-button-family($name);
-    $sel: '&';
-    @if $name != default { $sel: '&--#{$name}'; }
-    #{$sel} {
-      padding: $py map-get($s, px);
-      font-size: $font;
-      --z-pulse-px: #{z-pulse-px(12, $fam, $h)};
-      @include z-hatch-size($fam, $h);
-      @if $name != default {
-        @include zb-ring($fam, $h);
+  @function zb-coloured-shadow($family, $h, $step, $border: 1px) {
+    $list: z-ring-coloured-shadow($family, $h, danger, $step, top, $border);
+    $names: (l1, ring, gap, l2);
+    $n: list.length($list);
+    $out: ();
+    @for $i from 1 through $n {
+      $s: list.nth($list, $i);
+      $j: $i - ($n - 4);
+      @if $j >= 1 {
+        $s: list.set-nth($s, list.length($s), var(--zb-#{list.nth($names, $j)}));
       }
-      @include zb-ring-coloured($fam, $h);
-      > .z-button__icon {
-        left: z-div($h - 2px - map-get($s, icon), 2);
-        font-size: map-get($s, icon);
+      $out: list.append($out, $s, comma);
+    }
+    @return $out;
+  }
+  @mixin zb-ring($family, $h) {
+    @include z-ring($family, $h, $ring: var(--zb-ring), $hl: var(--zb-hl));
+  }
+  @mixin zb-ring-coloured($family, $h) {
+    &.z-button--coloured {
+      box-shadow: zb-coloured-shadow($family, $h, 1px);
+      @include z-dpr2 {
+        box-shadow: zb-coloured-shadow($family, $h, 0.5px);
       }
-      &.z-button--has-icon {
-        padding-left: map-get($s, icon-pad);
-        &:not(.z-button--circle) {
-          @include zb-socket($fam, $h);
-        }
+    }
+  }
+  @mixin zb-socket-at($family, $h, $step) {
+    $b1: list.nth(z-ring-stops($family, $h, $step), 1);
+    left: $b1 - 1px;
+    width: $h - 2 * $b1;
+    height: $h - 2 * $b1;
+    box-shadow: z-ring-shadow($family, $h, $step, $ring: var(--zb-ring), $hl: var(--zb-hl), $border: $b1);
+    @at-root .z-button--coloured#{&} {
+      box-shadow: zb-coloured-shadow($family, $h, $step, $b1);
+    }
+  }
+  @mixin zb-socket($family, $h) {
+    &::before {
+      @include zb-socket-at($family, $h, 1px);
+      @include z-dpr2 {
+        @include zb-socket-at($family, $h, 0.5px);
       }
     }
   }
 
-  &--circle {
-    border-radius: 50%;
+  .z-button {
+    --zb-ring: var(--z-ring);
+    --zb-hl: var(--z-ring-hl);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    appearance: none;
+    outline: none;
+    user-select: none;
+    margin: 0;
+    @include z-control-text;
+    white-space: nowrap;
+    text-align: center;
+    border: 1px solid var(--z-black);
+    border-radius: 6px;
+    position: relative;
+    min-width: 1em;
+    min-height: 1em;
+    box-sizing: content-box;
+    color: var(--z-text);
+    --z-release-rest: var(--z-text);
+    @include touch-friendly;
+    @include z-surface(btn78, 40px, $ring: var(--zb-ring), $hl: var(--zb-hl));
+    &:focus-visible {
+      @include z-focus-light;
+    }
+
     @each $name, $s in $zb-sizes {
-      $h: map-get($s, h);
-      $pad: map-get($s, circle-pad);
+      $h: map.get($s, h);
+      $font: z-label-size($h);
+      $py: z-div($h - 2px - $font, 2);
+      $fam: z-button-family($name);
       $sel: '&';
-      @if $name != default { $sel: '&.z-button--#{$name}'; }
+      @if $name != default { $sel: '&--#{$name}'; }
       #{$sel} {
-        padding: $pad;
-        font-size: $h - 2px - 2 * $pad;
-        --z-pulse-px: #{z-pulse-px(12, btn78, $h)};
-        @if $name == mini or $name == small or $name == extra {
-          @include zb-ring(btn78, $h);
-          @include zb-ring-coloured(btn78, $h);
-          @include z-hatch-size(btn78, $h);
+        padding: $py map.get($s, px);
+        font-size: $font;
+        --z-pulse-px: #{z-pulse-px(12, $fam, $h)};
+        @include z-hatch-size($fam, $h);
+        @if $name != default {
+          @include zb-ring($fam, $h);
+        }
+        @include zb-ring-coloured($fam, $h);
+        > .z-button__icon {
+          left: z-div($h - 2px - map.get($s, icon), 2);
+          font-size: map.get($s, icon);
         }
         &.z-button--has-icon {
-          padding-left: $pad;
+          padding-left: map.get($s, icon-pad);
+          &:not(.z-button--circle) {
+            @include zb-socket($fam, $h);
+          }
         }
+      }
+    }
+
+    &--circle {
+      border-radius: 50%;
+      @each $name, $s in $zb-sizes {
+        $h: map.get($s, h);
+        $pad: map.get($s, circle-pad);
+        $sel: '&';
+        @if $name != default { $sel: '&.z-button--#{$name}'; }
+        #{$sel} {
+          padding: $pad;
+          font-size: $h - 2px - 2 * $pad;
+          --z-pulse-px: #{z-pulse-px(12, btn78, $h)};
+          @if $name == mini or $name == small or $name == extra {
+            @include zb-ring(btn78, $h);
+            @include zb-ring-coloured(btn78, $h);
+            @include z-hatch-size(btn78, $h);
+          }
+          &.z-button--has-icon {
+            padding-left: $pad;
+          }
+          > .z-button__icon {
+            left: 0;
+            right: 0;
+            margin-inline: auto;
+            font-size: math.round(.64 * $h);
+          }
+        }
+      }
+    }
+
+    &--default {
+      color: var(--z-text);
+    }
+    @each $t, $c in $z-types {
+      &--#{$t} {
+        --zb-ring: #{z-type-color($t, ring)};
+        --zb-hl: #{z-type-color($t, l1)};
+        --zb-l1: #{z-type-color($t, l1)};
+        --zb-l2: #{z-type-color($t, l2)};
+        --zb-gap: #{z-type-color($t, gap)};
+        --z-release-rest: #{z-type-color($t, text)};
+        color: z-type-color($t, text);
+        background-color: z-type-color($t, face);
+        background-image: z-hatch-image(z-type-color($t, hatch-light), z-type-color($t, hatch-dark));
+      }
+      &--hollow#{&}--#{$t} {
+        --z-release-rest: #{$c};
+        color: $c;
+        background-color: var(--z-black);
+        background-image: z-hatch-image(z-hatch-on($z-black));
+      }
+    }
+    &.z-button--plain {
+      --z-release-rest: var(--z-black);
+      color: var(--z-black);
+      $plain-face: color.mix($z-white, $z-black, 60%);
+      background-color: $plain-face;
+      background-image: z-hatch-image(z-hatch-on($plain-face));
+      @each $t, $c in $z-types {
+        $face: color.mix($z-white, $c, 60%);
+        &.z-button--#{$t} {
+          background-color: $face;
+          background-image: z-hatch-image(z-hatch-on($face));
+        }
+      }
+    }
+    &.z-button--circle:not(.z-button--coloured) {
+      background-image: none;
+    }
+    &--round {
+      border-radius: var(--z-round-border-radius);
+    }
+    &--circle.z-button--round {
+      border-radius: 50%;
+    }
+
+    &--highlight:not(.z-button--disabled) {
+      --z-release-rest: #{$z-light};
+      @include z-light(color);
+    }
+
+    &--has-icon::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    &--round.z-button--has-icon::before {
+      border-radius: 50%;
+    }
+    @each $t, $c in $z-types {
+      > .z-button__icon.z-icon--#{$t} {
+        --z-release-rest: #{$c};
+      }
+    }
+
+    &.z-button--disabled {
+      cursor: not-allowed;
+      color: var(--z-text-disabled);
+      > .z-button__icon,
+      > .z-button__content :deep([class*=z-icon-]) {
+        color: var(--z-text-disabled) !important;
+      }
+    }
+    &.z-button--disabled.z-button--coloured,
+    &.z-button--disabled.z-button--hollow:not(.z-button--default) {
+      filter: grayscale(1);
+    }
+    &.z-button--disabled.z-button--coloured {
+      color: var(--z-black);
+      > .z-button__icon,
+      > .z-button__content :deep([class*=z-icon-]) {
+        color: var(--z-black) !important;
+      }
+    }
+    &.z-button--disabled.z-button--plain:not(.z-button--coloured) {
+      color: var(--z-button-disabled-color);
+      > .z-button__icon,
+      > .z-button__content :deep([class*=z-icon-]) {
+        color: var(--z-button-disabled-color) !important;
+      }
+    }
+
+    &--active {
+      z-index: 1;
+      &:not(.is-fading) {
+        &,
+        > .z-button__icon,
+        > .z-button__content :deep([class*=z-icon-]) {
+          color: var(--z-on-light) !important;
+        }
+      }
+      &.is-fading {
+        animation: $z-release-text-animation;
         > .z-button__icon {
+          animation: $z-release-text-animation;
+        }
+      }
+      &.is-fading:focus-visible,
+      &.is-fading.z-button--highlight {
+        animation: $z-light-animation, $z-release-text-animation;
+      }
+      &__bg {
+        z-index: 2;
+        @include z-light-overlay;
+        animation: $z-light-animation, $z-press-scale-animation;
+        &.is-fadeout {
+          opacity: 0;
+          animation: $z-light-animation, $z-release-animation;
+        }
+      }
+      > .z-button__content,
+      > .z-button__icon {
+        z-index: 2;
+      }
+    }
+
+    &__content {
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      letter-spacing: 0;
+      :deep([class*=z-icon-]+*),
+      :deep(*+[class*=z-icon-]) {
+        margin-left: 5px;
+      }
+    }
+    &__icon {
+      z-index: 1;
+      letter-spacing: 0;
+      position: absolute;
+      &.is-loading {
+        animation: z_ani_loading 1s linear infinite;
+      }
+    }
+    &--loading {
+      cursor: progress;
+      &:not(.z-button--has-icon) {
+        > .z-button__content {
+          opacity: 0;
+        }
+        > .z-button__icon.is-loading {
           left: 0;
           right: 0;
           margin-inline: auto;
-          font-size: round(.64 * $h);
         }
       }
     }
-  }
-
-  &--default {
-    color: $--z-text;
-  }
-  @each $t, $c in $--z-types {
-    &--#{$t} {
-      --zb-ring: #{z-type-color($t, ring)};
-      --zb-hl: #{z-type-color($t, l1)};
-      --zb-l1: #{z-type-color($t, l1)};
-      --zb-l2: #{z-type-color($t, l2)};
-      --zb-gap: #{z-type-color($t, gap)};
-      --z-release-rest: #{z-type-color($t, text)};
-      color: z-type-color($t, text);
-      background-color: z-type-color($t, face);
-      background-image: z-hatch-image(z-type-color($t, hatch-light), z-type-color($t, hatch-dark));
+    &+.z-button {
+      margin-left: 10px;
     }
-    &--hollow#{&}--#{$t} {
-      --z-release-rest: #{$c};
-      color: $c;
-      background-color: $--z-black;
-      background-image: z-hatch-image(z-hatch-on($--z-black));
-    }
-  }
-  &.z-button--plain {
-    --z-release-rest: #{$--z-black};
-    color: $--z-black;
-    $plain-face: mix($--z-white, $--z-black, 60%);
-    background-color: $plain-face;
-    background-image: z-hatch-image(z-hatch-on($plain-face));
-    @each $t, $c in $--z-types {
-      $face: mix($--z-white, $c, 60%);
-      &.z-button--#{$t} {
-        background-color: $face;
-        background-image: z-hatch-image(z-hatch-on($face));
-      }
-    }
-  }
-  &.z-button--circle:not(.z-button--coloured) {
-    background-image: none;
-  }
-  &--round {
-    border-radius: $--round-border-radius;
-  }
-  &--circle.z-button--round {
-    border-radius: 50%;
-  }
-
-  &--highlight:not(.z-button--disabled) {
-    --z-release-rest: #{$--z-light};
-    @include z-light(color);
-  }
-
-  &--has-icon::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    border-radius: inherit;
-    pointer-events: none;
-  }
-  &--round.z-button--has-icon::before {
-    border-radius: 50%;
-  }
-  @each $t, $c in $--z-types {
-    > .z-button__icon.z-icon--#{$t} {
-      --z-release-rest: #{$c};
-    }
-  }
-
-  &.z-button--disabled {
-    cursor: not-allowed;
-    color: $--z-text-disabled;
-    > .z-button__icon,
-    > .z-button__content :deep([class*=z-icon-]) {
-      color: $--z-text-disabled !important;
-    }
-  }
-  &.z-button--disabled.z-button--coloured,
-  &.z-button--disabled.z-button--hollow:not(.z-button--default) {
-    filter: grayscale(1);
-  }
-  &.z-button--disabled.z-button--coloured {
-    color: $--z-black;
-    > .z-button__icon,
-    > .z-button__content :deep([class*=z-icon-]) {
-      color: $--z-black !important;
-    }
-  }
-  &.z-button--disabled.z-button--plain:not(.z-button--coloured) {
-    color: $--button-disabled-color;
-    > .z-button__icon,
-    > .z-button__content :deep([class*=z-icon-]) {
-      color: $--button-disabled-color !important;
-    }
-  }
-
-  &--active {
-    z-index: 1;
-    &:not(.is-fading) {
-      &,
-      > .z-button__icon,
-      > .z-button__content :deep([class*=z-icon-]) {
-        color: $--z-on-light !important;
-      }
-    }
-    &.is-fading {
-      animation: $--z-release-text-animation;
-      > .z-button__icon {
-        animation: $--z-release-text-animation;
-      }
-    }
-    &.is-fading:focus-visible,
-    &.is-fading.z-button--highlight {
-      animation: $--z-light-animation, $--z-release-text-animation;
-    }
-    &__bg {
-      z-index: 2;
-      @include z-light-overlay;
-      animation: $--z-light-animation, $--z-press-scale-animation;
-      &.is-fadeout {
-        opacity: 0;
-        animation: $--z-light-animation, $--z-release-animation;
-      }
-    }
-    > .z-button__content,
-    > .z-button__icon {
-      z-index: 2;
-    }
-  }
-
-  &__content {
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    letter-spacing: 0;
-    :deep([class*=z-icon-]+*),
-    :deep(*+[class*=z-icon-]) {
-      margin-left: 5px;
-    }
-  }
-  &__icon {
-    z-index: 1;
-    letter-spacing: 0;
-    position: absolute;
-    &.is-loading {
-      animation: z_ani_loading 1s linear infinite;
-    }
-  }
-  &--loading {
-    cursor: progress;
-    &:not(.z-button--has-icon) {
-      > .z-button__content {
-        opacity: 0;
-      }
-      > .z-button__icon.is-loading {
-        left: 0;
-        right: 0;
-        margin-inline: auto;
-      }
-    }
-  }
-  &+.z-button {
-    margin-left: 10px;
   }
 }

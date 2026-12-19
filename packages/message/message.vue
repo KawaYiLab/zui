@@ -18,33 +18,33 @@
   </div>
 </template>
 
-<script setup>
-import { computed, ref, useSlots, onMounted, onBeforeUnmount } from 'vue'
-import { messageTypes, messageIcons } from './constants'
+<script setup lang="ts">
+import { computed, ref, useSlots, onMounted, onBeforeUnmount, type PropType } from 'vue'
+import { messageTypes, messageIcons, type MessageType, type MessageIcon } from './constants'
 
 defineOptions({
   name: 'ZMessage'
 })
 
 const props = defineProps({
-  message: [String, Object],
+  message: [String, Object] as PropType<string | object>,
   type: {
-    type: String,
-    validator: (v) => messageTypes.includes(v)
+    type: String as PropType<MessageType>,
+    validator: (v: string) => (messageTypes as readonly string[]).includes(v)
   },
   placement: {
-    type: String,
+    type: String as PropType<'top' | 'bottom'>,
     default: 'top'
   },
   icon: {
-    type: [Boolean, String],
+    type: [Boolean, String] as PropType<boolean | MessageIcon>,
     default: undefined,
-    validator: (v) => typeof v === 'boolean' || messageIcons.includes(v)
+    validator: (v: boolean | string) => typeof v === 'boolean' || (messageIcons as readonly string[]).includes(v)
   }
 })
-const emit = defineEmits(['loop'])
+const emit = defineEmits<{ loop: [ms: number] }>()
 const slots = useSlots()
-const iconType = computed(() => {
+const iconType = computed<string | null>(() => {
   const icon = props.icon === undefined ? !slots.default : props.icon
   if (!icon) return null
   if (typeof icon === 'string') return icon
@@ -54,8 +54,8 @@ const iconType = computed(() => {
 const LOOP_SPEED = 100 * 0.739
 const LOOP_GAP = 40 * 0.739
 const LOOP_DELAY = 1
-const contentRef = ref(null)
-const textRef = ref(null)
+const contentRef = ref<HTMLElement | null>(null)
+const textRef = ref<HTMLElement | null>(null)
 const loop = ref(false)
 const loopDistance = ref(0)
 const loopStyle = computed(() => loop.value
@@ -66,9 +66,9 @@ const loopStyle = computed(() => loop.value
       '--z-message-loop-delay': `${LOOP_DELAY}s`
     }
   : null)
-let ro = null
+let ro: ResizeObserver | null = null
 let frame = 0
-let motionQuery = null
+let motionQuery: MediaQueryList | null = null
 const measure = () => {
   frame = 0
   const box = contentRef.value
@@ -95,7 +95,7 @@ onMounted(() => {
   motionQuery?.addEventListener?.('change', schedule)
   if (typeof ResizeObserver !== 'undefined') {
     ro = new ResizeObserver(schedule)
-    ro.observe(contentRef.value)
+    if (contentRef.value) ro.observe(contentRef.value)
   }
   document.fonts?.ready?.then(schedule)
   schedule()

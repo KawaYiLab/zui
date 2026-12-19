@@ -23,7 +23,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { inject, computed } from 'vue'
 import { menuContextKey } from './constants'
 import { generateId } from '@src/utils'
@@ -42,7 +42,7 @@ const props = defineProps({
 })
 
 const name = computed(() => props.name ?? generateId())
-const menu = inject(menuContextKey)
+const menu = inject(menuContextKey)!
 const isActive = computed(() => menu.active.value === name.value)
 
 const handleClick = () => {

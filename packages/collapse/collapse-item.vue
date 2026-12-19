@@ -13,7 +13,7 @@
       class="z-collapse-item__header"
       role="button"
       :tabindex="disabled ? -1 : 0"
-      :aria-expanded="String(isActive)"
+      :aria-expanded="isActive"
       :aria-controls="`${uid}-content`"
       :aria-disabled="disabled ? 'true' : undefined"
       @click="handleClick"
@@ -44,10 +44,10 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, inject } from 'vue'
 import { collapseContextKey } from './constants'
-import { generateId } from '@src/utils'
+import { generateId, useZId } from '@src/utils'
 import { useZenless } from 'zui/index'
 
 defineOptions({
@@ -62,9 +62,9 @@ const props = defineProps({
   icon: String
 })
 
-const uid = `z-collapse-item-${generateId()}`
+const uid = useZId('z-collapse-item')
 const name = computed(() => props.name ?? generateId())
-const collapse = inject(collapseContextKey)
+const collapse = inject(collapseContextKey)!
 const isActive = computed(() => {
   return collapse.activeItems.value.includes(name.value)
 })

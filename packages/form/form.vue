@@ -7,10 +7,12 @@
   </form>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { provide } from 'vue'
 import { useZenless } from 'zui/index'
-import { formLabelPositions, formContextKey } from './constants'
+import type { PropType } from 'vue'
+import { oneOf } from '@src/utils'
+import { formLabelPositions, formContextKey, type FormLabelPosition } from './constants'
 
 defineOptions({
   name: 'ZForm'
@@ -20,17 +22,17 @@ const props = defineProps({
   inline: Boolean,
   labelWidth: [String, Number],
   labelPosition: {
-    type: String,
-    validator: (v) => formLabelPositions.includes(v)
+    type: String as PropType<FormLabelPosition>,
+    validator: oneOf(formLabelPositions)
   }
 })
 
 const zenless = useZenless()
 const emit = defineEmits(['submit'])
-const handleSubmit = (evt) => emit('submit', evt)
+const handleSubmit = (evt: Event) => emit('submit', evt)
 
 provide(formContextKey, {
-  props,
+  props
 })
 </script>
 

@@ -16,9 +16,12 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, watch, onMounted, nextTick } from 'vue'
 import { useZenless } from 'zui/index'
+import type { PropType } from 'vue'
+import type { ZenlessColor } from '@src/types'
+import { oneOf } from '@src/utils'
 import { zenlessColors } from '../constants'
 
 defineOptions({
@@ -28,8 +31,8 @@ defineOptions({
 const zenless = useZenless()
 const props = defineProps({
   type: {
-    type: String,
-    validator: (v) => zenlessColors.includes(v)
+    type: String as PropType<ZenlessColor>,
+    validator: oneOf(zenlessColors)
   },
   isDot: Boolean,
   value: [String, Number],
@@ -37,7 +40,7 @@ const props = defineProps({
 })
 const newText = ['N', 'E', 'W', '!']
 
-const contentRef = ref(null)
+const contentRef = ref<HTMLElement | null>(null)
 const bump = () => {
   const el = contentRef.value
   if (!el) return

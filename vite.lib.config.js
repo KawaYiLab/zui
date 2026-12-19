@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import dts from 'vite-plugin-dts'
 import { fileURLToPath } from 'node:url'
 
 const r = (p) => fileURLToPath(new URL(p, import.meta.url))
@@ -7,7 +8,16 @@ const r = (p) => fileURLToPath(new URL(p, import.meta.url))
 export default defineConfig({
   root: r('./'),
   publicDir: false,
-  plugins: [vue()],
+  plugins: [
+    vue(),
+    dts({
+      tsconfigPath: r('./tsconfig.json'),
+      entryRoot: r('./'),
+      outDir: r('./types'),
+      include: ['packages/**/*.ts', 'packages/**/*.vue', 'src/**/*.ts'],
+      cleanVueFileName: true
+    })
+  ],
   resolve: {
     alias: {
       zui: r('./packages'),
@@ -17,8 +27,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@import 'zui/theme/var.scss';\n`,
-        silenceDeprecations: ['import', 'global-builtin']
+        additionalData: `@use 'zui/theme/var.scss' as *;\n`
       }
     }
   },
@@ -31,9 +40,9 @@ export default defineConfig({
     cssCodeSplit: false,
     assetsInlineLimit: 4096,
     rollupOptions: {
-      input: r('./packages/index.js'),
+      input: r('./packages/index.ts'),
       preserveEntrySignatures: 'strict',
-      external: ['vue', /^throttle-debounce(\/|$)/],
+      external: ['vue'],
       output: {
         format: 'es',
         entryFileNames: 'zui.js',

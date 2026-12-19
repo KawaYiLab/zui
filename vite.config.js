@@ -18,8 +18,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@import 'zui/theme/var.scss';\n`,
-        silenceDeprecations: ['import', 'global-builtin']
+        additionalData: `@use 'zui/theme/var.scss' as *;\n`
       }
     }
   },

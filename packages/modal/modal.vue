@@ -1,7 +1,12 @@
 <template>
   <Teleport :to="teleportTarget" :disabled="!teleport || inline">
     <Transition name="z-modal" :duration="transitionDuration" @after-leave="onAfterLeave">
-      <div v-show="modelValue" ref="modalRef" v-bind="$attrs" :class="['z-modal', {
+      <component
+        :is="inline ? 'div' : 'dialog'"
+        v-show="modelValue"
+        ref="modalRef"
+        v-bind="$attrs"
+        :class="['z-modal', {
         'is-drawer': isDrawer,
         'is-visible': modelValue && !inline,
         'is-inline': inline,
@@ -11,13 +16,19 @@
         'has-well': hasWell,
         'has-footer': showFooter,
         'is-bold': zenless.isBold
-      }]" @mousedown.self="onMaskDown" @click.self="handleMask">
+      }]"
+        @mousedown.self="onMaskDown"
+        @click.self="handleMask"
+        :closedby="inline ? undefined : 'none'"
+        @cancel="onCancel"
+        @close="onNativeClose"
+        :aria-labelledby="!inline && (title || $slots.title) ? titleId : undefined"
+      >
         <div
           ref="wrapRef"
           class="z-modal__wrap"
-          :role="inline ? 'region' : 'dialog'"
-          :aria-modal="modelValue && !inline ? 'true' : undefined"
-          :aria-labelledby="title || $slots.title ? titleId : undefined"
+          :role="inline ? 'region' : undefined"
+          :aria-labelledby="inline && (title || $slots.title) ? titleId : undefined"
           :tabindex="inline ? undefined : -1"
           :style="{
             width: `${width}${typeof width === 'number' ? 'px' : ''}`
@@ -92,16 +103,17 @@
             </template>
           </div>
         </div>
-      </div>
+      </component>
     </Transition>
   </Teleport>
 </template>
 
-<script setup>
-import { ref, watch, computed, nextTick, onMounted, onBeforeUnmount, onUnmounted } from 'vue'
-import { generateId } from '@src/utils'
+<script setup lang="ts">
+import { ref, watch, computed, nextTick, onMounted, onBeforeUnmount, onUnmounted, onActivated, onDeactivated, type PropType } from 'vue'
+import { useZId, oneOf } from '@src/utils'
 import { translate } from '@src/utils/locale'
 import { lockScroll, unlockScroll } from './scroll-lock'
+import { raiseMessages, pushModal, removeModal, rehomeMessages, isModalOpen } from '@src/utils/popover'
 import { useZenless } from 'zui/index'
 import { zhCn } from 'zui/locale/index'
 
@@ -114,9 +126,9 @@ const zenless = useZenless()
 const props = defineProps({
   title: String,
   mode: {
-    type: String,
+    type: String as PropType<'modal' | 'drawer' | 'model'>,
     default: 'modal',
-    validator: (v) => ['modal', 'drawer', 'model'].includes(v)
+    validator: oneOf(['modal', 'drawer', 'model'])
   },
   titleEn: String,
   inline: Boolean,
@@ -161,76 +173,95 @@ const props = defineProps({
   cancelText: String,
   confirmText: String
 })
-const modelValue = defineModel({
-  type: Boolean
+const modelValue = defineModel<boolean>({
+  type: Boolean,
+  default: false
 })
-const modalRef = ref(null)
+const modalRef = ref<HTMLDialogElement | null>(null)
 const isDrawer = computed(() => props.mode === 'drawer')
 const isDialog = computed(() => !isDrawer.value && !props.fullscreen)
 const hasWell = computed(() => isDialog.value && props.well)
-const defaultCancelText = computed(() => zenless?.locale?.data?.modal?.cancel || zhCn.data.modal.cancel)
+const defaultCancelText = computed(() => zenless?.locale?.data?.modal?.cancel || zhCn.data.modal?.cancel)
 const teleportTarget = computed(() => (typeof props.teleport === 'string' && props.teleport ? props.teleport : 'body'))
 const transitionDuration = computed(() => {
   if (isDrawer.value) return { enter: 333, leave: 190 }
   if (props.fullscreen) return { enter: 283, leave: 190 }
   return { enter: 200, leave: 190 }
 })
-const defaultConfirmText = computed(() => zenless?.locale?.data?.modal?.confirm || zhCn.data.modal.confirm)
+const defaultConfirmText = computed(() => zenless?.locale?.data?.modal?.confirm || zhCn.data.modal?.confirm)
 
-const emits = defineEmits(['open', 'close', 'closed', 'cancel', 'confirm'])
+const emits = defineEmits<{
+  open: []
+  close: []
+  closed: []
+  cancel: []
+  confirm: []
+}>()
 
-const titleId = `z-modal-title-${generateId()}`
-const wrapRef = ref(null)
+const titleId = useZId('z-modal-title')
+const wrapRef = ref<HTMLElement | null>(null)
 
-let restoreFocusEl = null
+let restoreFocusEl: HTMLElement | null = null
 let locked = false
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]'
-const getFocusable = () => Array.from(wrapRef.value?.querySelectorAll(FOCUSABLE) || [])
-  .filter((el) => el.offsetParent !== null || el.getClientRects().length > 0)
+let deactivated = false
 
 const onOpen = async () => {
   emits('open')
+  if (deactivated) return
   if (!locked) {
     lockScroll()
     locked = true
   }
-  const active = document.activeElement
+  const active = document.activeElement as HTMLElement | null
   if (!(restoreFocusEl && modalRef.value?.contains(active))) restoreFocusEl = active
   await nextTick()
   bindArrows()
-  raise()
   if (!wrapRef.value?.isConnected) {
     focusOnMount = true
     return
   }
-  focusIn()
+  enterTopLayer()
+}
+const showDialog = () => {
+  const el = modalRef.value
+  if (!el || props.inline || typeof el.showModal !== 'function' || isModalOpen(el)) return
+  if (el.open) {
+    closingByScript = true
+    el.close()
+  }
+  try {
+    el.showModal()
+  } catch {
+    return
+  }
+  pushModal(el)
+  raiseMessages()
+}
+let closingByScript = false
+const closeDialog = () => {
+  const el = modalRef.value
+  if (el) removeModal(el)
+  if (!el?.open || typeof el.close !== 'function') return
+  closingByScript = true
+  el.close()
 }
 let focusOnMount = false
 const focusIn = () => {
   const wrap = wrapRef.value
-  if (!wrap || !wrap.isConnected || wrap.contains(document.activeElement)) return
-  const auto = wrap.querySelector('[autofocus]')
+  if (!wrap || !wrap.isConnected) return
+  const auto = wrap.querySelector<HTMLElement>('[autofocus]')
   ;(auto || wrap).focus({ preventScroll: true })
+}
+const enterTopLayer = () => {
+  const keep = !!wrapRef.value?.contains(document.activeElement)
+  showDialog()
+  if (!keep) focusIn()
 }
 onMounted(() => {
   if (!focusOnMount) return
   focusOnMount = false
-  if (modelValue.value) {
-    raise()
-    focusIn()
-  }
+  if (modelValue.value) enterTopLayer()
 })
-const raise = () => {
-  const el = modalRef.value
-  if (!el) return
-  let top = -1
-  document.querySelectorAll('.z-modal.is-visible').forEach((other) => {
-    if (other !== el) top = Math.max(top, Number(other.dataset.zLayer || 0))
-  })
-  const layer = top + 1
-  el.dataset.zLayer = String(layer)
-  el.style.zIndex = layer > 0 ? `calc(var(--z-modal-z-index, 999) + ${layer})` : ''
-}
 const release = () => {
   if (locked) {
     unlockScroll()
@@ -238,10 +269,11 @@ const release = () => {
   }
 }
 const onAfterLeave = () => {
+  closeDialog()
   release()
   const el = restoreFocusEl
   restoreFocusEl = null
-  const open = Array.from(document.querySelectorAll('.z-modal.is-visible > .z-modal__wrap'))
+  const open = Array.from(document.querySelectorAll<HTMLElement>('.z-modal.is-visible > .z-modal__wrap'))
     .filter((wrap) => wrap !== wrapRef.value)
   const top = open[open.length - 1]
   if (top && !(el && open.some((wrap) => wrap.contains(el)))) {
@@ -251,13 +283,75 @@ const onAfterLeave = () => {
   }
   emits('closed')
 }
+let leaveFallbackTimer: ReturnType<typeof setTimeout> | undefined
 watch(modelValue, (value) => {
   if (value && !props.inline) onOpen()
+  else if (!value && modalRef.value) {
+    removeModal(modalRef.value)
+    rehomeMessages(modalRef.value)
+    clearTimeout(leaveFallbackTimer)
+    leaveFallbackTimer = setTimeout(() => {
+      if (!modelValue.value) closeDialog()
+    }, transitionDuration.value.leave + 300)
+  }
 }, { immediate: true })
-onBeforeUnmount(release)
+onBeforeUnmount(() => {
+  clearTimeout(leaveFallbackTimer)
+  clearTimeout(deactivateTimer)
+  if (modalRef.value) {
+    removeModal(modalRef.value)
+    rehomeMessages(modalRef.value)
+  }
+  closeDialog()
+  release()
+})
+
+let deactivateTimer: ReturnType<typeof setTimeout> | undefined
+const DEACTIVATE_WAIT_MS = 2000
+const finishDeactivate = () => {
+  clearTimeout(deactivateTimer)
+  deactivateTimer = undefined
+  const el = modalRef.value
+  if (el) {
+    removeModal(el)
+    rehomeMessages(el)
+  }
+  closeDialog()
+  release()
+}
+onDeactivated(() => {
+  if (props.inline) return
+  deactivated = true
+  clearTimeout(leaveFallbackTimer)
+  const startedAt = Date.now()
+  const waitDetached = () => {
+    if (!deactivated) return
+    if (modalRef.value?.isConnected && Date.now() - startedAt < DEACTIVATE_WAIT_MS) {
+      deactivateTimer = setTimeout(waitDetached, 50)
+      return
+    }
+    finishDeactivate()
+  }
+  waitDetached()
+})
+onActivated(() => {
+  if (!deactivated) return
+  deactivated = false
+  clearTimeout(deactivateTimer)
+  deactivateTimer = undefined
+  if (props.inline || !modelValue.value) return
+  if (!locked) {
+    lockScroll()
+    locked = true
+  }
+  nextTick(() => {
+    bindArrows()
+    if (modelValue.value) enterTopLayer()
+  })
+})
 let unmountedOpen = false
 onBeforeUnmount(() => {
-  unmountedOpen = modelValue.value && !!wrapRef.value?.contains(document.activeElement)
+  unmountedOpen = !!modelValue.value && !!wrapRef.value?.contains(document.activeElement)
 })
 onUnmounted(() => {
   const el = restoreFocusEl
@@ -268,13 +362,24 @@ onUnmounted(() => {
   if (el && typeof el.focus === 'function' && el.isConnected) el.focus({ preventScroll: true })
 })
 
+const onCancel = (event: Event) => {
+  event.preventDefault()
+}
+const onNativeClose = () => {
+  if (closingByScript) {
+    closingByScript = false
+    return
+  }
+  if (modelValue.value && !props.inline) close()
+}
+
 const isTopAtCenter = () => {
   const root = modalRef.value
   if (!root || typeof document.elementFromPoint !== 'function') return false
   const hit = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2)
   return !!hit && root.contains(hit)
 }
-const onDocKeydown = (event) => {
+const onDocKeydown = (event: KeyboardEvent) => {
   if (event.key !== 'Escape' || event.defaultPrevented || event.repeat || !modelValue.value) return
   if (!props.escapeFallback || (!props.closable && !props.maskClosable)) return
   const active = document.activeElement
@@ -304,11 +409,11 @@ const MARQUEE_ROWS = [
   { n: -582.36, t: -17.32, dir: 'right' }
 ]
 
-const bodyRef = ref(null)
+const bodyRef = ref<{ scrollTarget: HTMLElement | null } | null>(null)
 const canScrollUp = ref(false)
 const canScrollDown = ref(false)
-let arrowEl = null
-let arrowObserver = null
+let arrowEl: HTMLElement | null = null
+let arrowObserver: ResizeObserver | null = null
 const updateArrows = () => {
   const el = arrowEl
   if (!el) return
@@ -349,34 +454,16 @@ const close = () => {
   emits('close')
 }
 
-const onKeydown = (event) => {
+const onKeydown = (event: KeyboardEvent) => {
   if (props.inline) return
-  if (event.key === 'Escape') {
-    if (!props.closable && !props.maskClosable) return
-    event.stopPropagation()
-    close()
-    return
-  }
-  if (event.key !== 'Tab') return
-  const items = getFocusable()
-  if (!items.length) {
-    event.preventDefault()
-    wrapRef.value?.focus()
-    return
-  }
-  const first = items[0]
-  const last = items[items.length - 1]
-  if (event.shiftKey && (document.activeElement === first || document.activeElement === wrapRef.value)) {
-    event.preventDefault()
-    last.focus()
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault()
-    first.focus()
-  }
+  if (event.key !== 'Escape') return
+  if (!props.closable && !props.maskClosable) return
+  event.stopPropagation()
+  close()
 }
 
 let maskPressed = false
-const onMaskDown = (event) => {
+const onMaskDown = (event: PointerEvent | MouseEvent) => {
   if (props.inline) return
   maskPressed = true
   event.preventDefault()
@@ -397,14 +484,14 @@ const handleClose = () => {
 const CLOSE_RELEASE_FALLBACK_MS = 200
 const closePressed = ref(false)
 const closeRelease = ref(false)
-let closeReleaseTimer = null
+let closeReleaseTimer: ReturnType<typeof setTimeout> | undefined
 const detachCloseRelease = () => {
   document.removeEventListener('pointerup', releaseClose)
   document.removeEventListener('pointercancel', releaseClose)
 }
 const finishCloseRelease = () => {
   clearTimeout(closeReleaseTimer)
-  closeReleaseTimer = null
+  closeReleaseTimer = undefined
   closeRelease.value = false
 }
 const releaseClose = () => {
@@ -415,22 +502,22 @@ const releaseClose = () => {
   clearTimeout(closeReleaseTimer)
   closeReleaseTimer = setTimeout(finishCloseRelease, CLOSE_RELEASE_FALLBACK_MS)
 }
-const onClosePress = (event) => {
+const onClosePress = (event: PointerEvent) => {
   if (event.button > 0 || closePressed.value) return
   finishCloseRelease()
   closePressed.value = true
   document.addEventListener('pointerup', releaseClose)
   document.addEventListener('pointercancel', releaseClose)
 }
-const onCloseKeydown = (event) => {
+const onCloseKeydown = (event: KeyboardEvent) => {
   if (event.repeat || (event.key !== ' ' && event.key !== 'Enter') || closePressed.value) return
   finishCloseRelease()
   closePressed.value = true
 }
-const onCloseKeyup = (event) => {
+const onCloseKeyup = (event: KeyboardEvent) => {
   if (event.key === ' ' || event.key === 'Enter') releaseClose()
 }
-const onCloseReleaseEnd = (event) => {
+const onCloseReleaseEnd = (event: AnimationEvent) => {
   if (closeRelease.value && event.animationName.startsWith('z_light_release')) finishCloseRelease()
 }
 onBeforeUnmount(() => {

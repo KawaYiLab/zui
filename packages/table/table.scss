@@ -1,67 +1,69 @@
-$table-line: #313131;
-$table-line-w: 3px;
-$table-header-bg: #2a2a2a;
-$table-text: #d9d9d9;
-$table-radius: 6px;
-$table-header-h: 34px;
-$table-row-h: 36px;
+@layer zui {
+  $table-line: #313131;
+  $table-line-w: 3px;
+  $table-header-bg: #2a2a2a;
+  $table-text: #d9d9d9;
+  $table-radius: 6px;
+  $table-header-h: 34px;
+  $table-row-h: 36px;
 
-.z-table {
-  width: 100%;
-  font-size: 14px;
-  font-style: normal;
-  color: $table-text;
-  &__body {
+  .z-table {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    table-layout: fixed;
-  }
-  &__cell {
-    height: $table-row-h;
-    padding: 0;
-    font-weight: inherit;
-    vertical-align: middle;
-    >.cell {
-      padding: 0 12px;
-      overflow-wrap: anywhere;
-      line-height: 18px;
-      text-align: center;
-    }
-    >.empty {
-      padding: 30px;
-      line-height: 18px;
-      text-align: center;
-    }
-    &.is-left>.cell {
-      text-align: left;
-    }
-    &.is-right>.cell {
-      text-align: right;
-    }
-  }
-  &__header>.z-table__cell {
-    height: $table-header-h;
+    font-size: 14px;
+    font-style: normal;
     color: $table-text;
-    background: $table-header-bg;
-  }
-  &__separator {
-    display: none;
-  }
-  &__line {
-    display: none;
-  }
-  &--border {
-    box-sizing: border-box;
-    border: $table-line-w solid $table-line;
-    border-radius: $table-radius;
-    overflow: hidden;
-    .z-table__cell:not(:last-child) {
-      border-right: $table-line-w solid $table-line;
+    &__body {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
     }
-    .z-table__header>.z-table__cell,
-    tbody>.z-table__row:not(:last-child)>.z-table__cell {
-      border-bottom: $table-line-w solid $table-line;
+    &__cell {
+      height: $table-row-h;
+      padding: 0;
+      font-weight: inherit;
+      vertical-align: middle;
+      >.cell {
+        padding: 0 12px;
+        overflow-wrap: anywhere;
+        line-height: 18px;
+        text-align: center;
+      }
+      >.empty {
+        padding: 30px;
+        line-height: 18px;
+        text-align: center;
+      }
+      &.is-left>.cell {
+        text-align: left;
+      }
+      &.is-right>.cell {
+        text-align: right;
+      }
+    }
+    &__header>.z-table__cell {
+      height: $table-header-h;
+      color: $table-text;
+      background: $table-header-bg;
+    }
+    &__separator {
+      display: none;
+    }
+    &__line {
+      display: none;
+    }
+    &--border {
+      box-sizing: border-box;
+      border: $table-line-w solid $table-line;
+      border-radius: $table-radius;
+      overflow: hidden;
+      .z-table__cell:not(:last-child) {
+        border-right: $table-line-w solid $table-line;
+      }
+      .z-table__header>.z-table__cell,
+      tbody>.z-table__row:not(:last-child)>.z-table__cell {
+        border-bottom: $table-line-w solid $table-line;
+      }
     }
   }
 }

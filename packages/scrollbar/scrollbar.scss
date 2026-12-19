@@ -1,140 +1,143 @@
-$sb-w: 20px;
-$sb-inset-y: min(var(--z-scrollbar-inset, 26px), 12%);
-$sb-inset-x: min(var(--z-scrollbar-inset-x, 25px), 12%);
+@layer zui {
 
-.z-scrollbar {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  &__wrap {
-    flex: 1;
-    overflow: scroll;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    &::-webkit-scrollbar {
-      width: 0;
-      height: 0;
-      display: none;
-    }
-  }
-  &__view {
-    width: fit-content;
-    height: fit-content;
-    min-width: 100%;
-    min-height: 100%;
-  }
+  $sb-w: 20px;
+  $sb-inset-y: min(var(--z-scrollbar-inset, 26px), 12%);
+  $sb-inset-x: min(var(--z-scrollbar-inset-x, 25px), 12%);
 
-  &__bar {
-    position: absolute;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    box-sizing: border-box;
-    border: 2px solid $--z-scrollbar-ring;
-    border-radius: $--round-border-radius;
-    background: $--z-black;
-    color: $--z-scrollbar-fg;
-    @include z-dpr2 {
-      box-shadow: inset 0 0 0 0.5px $--z-scrollbar-ring;
-    }
-  }
-
-  &__arrow {
-    flex: none;
-    width: 8px;
-    height: 6px;
-    @include z-icon-mask(arrow01);
-  }
-
-  &__thumb {
-    flex: 1;
-    align-self: stretch;
-    display: flex;
-    min-width: 0;
-    min-height: 0;
-  }
-
-  &__track {
-    flex: none;
+  .z-scrollbar {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
     position: relative;
-    background: currentColor;
-    @include z-mask-forced-colors;
-    border-radius: $--round-border-radius;
-    cursor: grab;
-    touch-action: none;
-    &::before {
-      content: '';
+    display: flex;
+    &__wrap {
+      flex: 1;
+      overflow: scroll;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      &::-webkit-scrollbar {
+        width: 0;
+        height: 0;
+        display: none;
+      }
+    }
+    &__view {
+      width: fit-content;
+      height: fit-content;
+      min-width: 100%;
+      min-height: 100%;
+    }
+
+    &__bar {
       position: absolute;
-    }
-  }
-  &__bar.is-dragging .z-scrollbar__track {
-    cursor: grabbing;
-  }
-
-  &__vertical {
-    flex-direction: column;
-    width: $sb-w;
-    top: $sb-inset-y;
-    right: 0;
-    bottom: $sb-inset-y;
-    &.is-cornered {
-      bottom: max(#{$sb-inset-y}, #{$sb-w});
-    }
-    > .z-scrollbar__arrow--start {
-      margin: 6px 0 8px;
-      transform: scaleY(-1);
-    }
-    > .z-scrollbar__arrow--end {
-      margin: 8px 0 6px;
-    }
-    .z-scrollbar__thumb {
-      justify-content: center;
-      align-items: flex-start;
-    }
-    .z-scrollbar__track {
-      width: 4px;
-      &::before {
-        inset: 0 -6px;
-      }
-    }
-    @include z-dpr2 {
-      .z-scrollbar__track {
-        width: 5px;
-      }
-    }
-  }
-
-  &__horizontal {
-    height: $sb-w;
-    left: $sb-inset-x;
-    right: $sb-inset-x;
-    bottom: 0;
-    &.is-cornered {
-      right: max(#{$sb-inset-x}, #{$sb-w});
-    }
-    > .z-scrollbar__arrow--start {
-      margin: 0 4px 0 5px;
-      transform: rotate(90deg);
-    }
-    > .z-scrollbar__arrow--end {
-      margin: 0 5px 0 4px;
-      transform: rotate(-90deg);
-    }
-    .z-scrollbar__thumb {
-      justify-content: flex-start;
+      z-index: 1;
+      display: flex;
       align-items: center;
-    }
-    .z-scrollbar__track {
-      height: 4px;
-      &::before {
-        inset: -6px 0;
+      box-sizing: border-box;
+      border: 2px solid var(--z-scrollbar-ring);
+      border-radius: var(--z-round-border-radius);
+      background: var(--z-black);
+      color: var(--z-scrollbar-fg);
+      @include z-dpr2 {
+        box-shadow: inset 0 0 0 0.5px var(--z-scrollbar-ring);
       }
     }
-    @include z-dpr2 {
+
+    &__arrow {
+      flex: none;
+      width: 8px;
+      height: 6px;
+      @include z-icon-mask(arrow01);
+    }
+
+    &__thumb {
+      flex: 1;
+      align-self: stretch;
+      display: flex;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    &__track {
+      flex: none;
+      position: relative;
+      background: currentColor;
+      @include z-mask-forced-colors;
+      border-radius: var(--z-round-border-radius);
+      cursor: grab;
+      touch-action: none;
+      &::before {
+        content: '';
+        position: absolute;
+      }
+    }
+    &__bar.is-dragging .z-scrollbar__track {
+      cursor: grabbing;
+    }
+
+    &__vertical {
+      flex-direction: column;
+      width: $sb-w;
+      top: $sb-inset-y;
+      right: 0;
+      bottom: $sb-inset-y;
+      &.is-cornered {
+        bottom: max(#{$sb-inset-y}, #{$sb-w});
+      }
+      > .z-scrollbar__arrow--start {
+        margin: 6px 0 8px;
+        transform: scaleY(-1);
+      }
+      > .z-scrollbar__arrow--end {
+        margin: 8px 0 6px;
+      }
+      .z-scrollbar__thumb {
+        justify-content: center;
+        align-items: flex-start;
+      }
       .z-scrollbar__track {
-        height: 5px;
+        width: 4px;
+        &::before {
+          inset: 0 -6px;
+        }
+      }
+      @include z-dpr2 {
+        .z-scrollbar__track {
+          width: 5px;
+        }
+      }
+    }
+
+    &__horizontal {
+      height: $sb-w;
+      left: $sb-inset-x;
+      right: $sb-inset-x;
+      bottom: 0;
+      &.is-cornered {
+        right: max(#{$sb-inset-x}, #{$sb-w});
+      }
+      > .z-scrollbar__arrow--start {
+        margin: 0 4px 0 5px;
+        transform: rotate(90deg);
+      }
+      > .z-scrollbar__arrow--end {
+        margin: 0 5px 0 4px;
+        transform: rotate(-90deg);
+      }
+      .z-scrollbar__thumb {
+        justify-content: flex-start;
+        align-items: center;
+      }
+      .z-scrollbar__track {
+        height: 4px;
+        &::before {
+          inset: -6px 0;
+        }
+      }
+      @include z-dpr2 {
+        .z-scrollbar__track {
+          height: 5px;
+        }
       }
     }
   }

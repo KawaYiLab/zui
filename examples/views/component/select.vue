@@ -37,6 +37,19 @@
       </div>
       <source-code collapse :code="codes.clearable"></source-code>
     </div>
+    <div class="component-header">{{ $t('component.select.filterable') }}</div>
+    <div class="component-content" v-html="$t('component.select.filterable-desc')"></div>
+    <div class="component-preview">
+      <div class="component-preview-line">
+        <z-select :placeholder="$t('component.select.placeholder')" filterable>
+          <z-option value="30" :label="$t('component.select.opt-1')"></z-option>
+          <z-option value="40" :label="$t('component.select.opt-2')"></z-option>
+          <z-option value="50" :label="$t('component.select.opt-3')"></z-option>
+          <z-option value="60" :label="$t('component.select.opt-4')" disabled></z-option>
+        </z-select>
+      </div>
+      <source-code collapse :code="codes.filterable"></source-code>
+    </div>
     <div class="component-header">{{ $t('component.select.custom') }}</div>
     <div class="component-preview">
       <div class="component-preview-line">
@@ -124,6 +137,12 @@ const codes = computed(() => ({
   <z-option value="50" label="${$t('component.select.opt-3')}"></z-option>
   <z-option value="60" label="${$t('component.select.opt-4')}" disabled></z-option>
 </z-select>`,
+  filterable: `<z-select placeholder="${$t('component.select.placeholder')}" filterable>
+  <z-option value="30" label="${$t('component.select.opt-1')}"></z-option>
+  <z-option value="40" label="${$t('component.select.opt-2')}"></z-option>
+  <z-option value="50" label="${$t('component.select.opt-3')}"></z-option>
+  <z-option value="60" label="${$t('component.select.opt-4')}" disabled></z-option>
+</z-select>`,
   custom: `<z-select placeholder="${$t('component.select.placeholder')}">
   <z-option value="30" label="${$t('component.select.opt-1')}">
     <i class="z-icon-info"></i>
@@ -196,6 +215,16 @@ const selectAttributes = computed(() => [{
   desc: $t('attribute.select.empty-text'),
   type: 'string',
   default: $t('attribute.select.empty-text-default')
+}, {
+  prop: 'filterable',
+  desc: $t('attribute.select.filterable'),
+  type: 'boolean',
+  default: 'false'
+}, {
+  prop: 'no-match-text',
+  desc: $t('attribute.select.no-match-text'),
+  type: 'string',
+  default: $t('attribute.select.no-match-text-default')
 }])
 const selectSlots = computed(() => [{
   name: 'default',

@@ -261,6 +261,8 @@ export default {
       'opt-4': 'Lv.60',
       disabled: 'Disabled',
       clearable: 'Clearable',
+      filterable: 'Filterable',
+      'filterable-desc': 'Typing while the list is open jumps to the first option that starts with what you typed. With <code>filterable</code>, the input becomes editable when the list opens and filters options by label (case-insensitive substring match); use the arrow keys to move and Enter to select.',
       custom: 'Custom Template',
       size: 'Sizes'
     },
@@ -648,7 +650,10 @@ export default {
       clearable: 'clearable selector',
       size: `selector's size`,
       'empty-text': 'displayed text when\nthere is no options',
-      'empty-text-default': 'No Data... \\[ o_x ]/'
+      'empty-text-default': 'No Data... \\[ o_x ]/',
+      filterable: 'whether options can be filtered by typing',
+      'no-match-text': 'displayed text when\nno option matches',
+      'no-match-text-default': 'No matching data... \\[ o_x ]/'
     },
     option: {
       value: `option's value`,
@@ -751,7 +756,7 @@ export default {
       'title-en': 'Small English label after the title, such as GENERAL',
       well: 'Places the body in a dark rounded well. When false, the body sits directly on the dialog',
       scroll: 'Wraps the body in z-scrollbar. When false, the body fills the remaining height and handles its own scrolling',
-      teleport: 'Renders the dialog elsewhere. Pass a selector such as body',
+      teleport: 'Moves the dialog element elsewhere in the DOM. Pass a selector such as body. An open dialog is always in the browser top layer, so this is not needed for stacking',
       inline: 'Embeds the dialog in the page: renders in place and fills its parent, without mask, enter animation, scroll lock, focus management or Esc to close',
       'escape-fallback': 'When nothing has focus, the topmost dialog responds to Esc'
     },

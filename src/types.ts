@@ -1,0 +1,56 @@
+import type { VNodeChild } from 'vue'
+
+export type ZenlessSize = 'extra' | 'large' | 'small' | 'mini'
+export type ZenlessColor =
+  | 'default' | 'primary' | 'success' | 'danger' | 'warning' | 'info'
+  | 'ether' | 'fire' | 'electric' | 'ice' | 'physical'
+
+export interface ZenlessLocaleData {
+  modal: { cancel: string; confirm: string }
+  pagination: { prev: string; next: string; label?: string }
+  select: { empty: string; noMatch?: string }
+  table: { empty: string }
+  a11y?: {
+    clear: string
+    showPassword: string
+    hidePassword: string
+    close: string
+    backtop: string
+  }
+}
+
+export interface ZenlessLocale {
+  name: string
+  data: ZenlessLocaleData
+}
+
+export interface ZenlessInstallOptions {
+  isBold?: boolean
+  isItalic?: boolean
+  locale?: ZenlessLocale
+}
+
+export interface ZenlessContext {
+  isBold: boolean
+  isItalic: boolean
+  locale: ZenlessLocale
+}
+
+export interface MessageOptions {
+  message: string | (() => VNodeChild)
+  type?: 'warning' | 'error'
+  duration?: number
+  placement?: 'top' | 'bottom'
+  key?: string
+  customClass?: string
+  icon?: string | false
+  onClose?: () => void
+}
+
+export type MessageClose = () => void
+
+export interface MessageFn {
+  (payload: string | MessageOptions, type?: MessageOptions['type']): MessageClose
+  warning(message: string | MessageOptions): MessageClose
+  error(message: string | MessageOptions): MessageClose
+}

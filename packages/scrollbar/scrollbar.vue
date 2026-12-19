@@ -10,9 +10,9 @@
   </div>
 </template>
 
-<script setup>
-import { nextTick, ref, onBeforeUnmount, computed, provide } from 'vue'
-import { throttle } from 'throttle-debounce'
+<script setup lang="ts">
+import { nextTick, ref, onBeforeUnmount, computed, provide, type PropType } from 'vue'
+import { throttle } from '@src/utils/timing'
 import Bar from './bar.vue'
 import { addResizeListener, removeResizeListener } from '@src/utils/resize-event'
 import { scrollbarContextKey } from './constants'
@@ -23,10 +23,8 @@ defineOptions({
 
 const props = defineProps({
   fixed: {
-    type: [Boolean, Object],
-    default: {
-      y: true
-    }
+    type: [Boolean, Object] as PropType<boolean | { x?: boolean; y?: boolean }>,
+    default: () => ({ y: true })
   },
   hideScroll: Boolean,
   resizable: {
@@ -35,8 +33,8 @@ const props = defineProps({
   }
 })
 
-const wrapRef = ref(null)
-const resizeRef = ref(null)
+const wrapRef = ref<HTMLElement | null>(null)
+const resizeRef = ref<HTMLElement | null>(null)
 const moveX = ref(0)
 const moveY = ref(0)
 const sizeWidth = ref('')
@@ -45,18 +43,16 @@ const isOverflowY = ref(false)
 const isOverflowX = ref(false)
 const fixedAxis = computed(() => {
   const axis = { y: true, x: false }
-  if (typeof props.fixed === 'boolean') {
-    Object.assign(axis, { x: props.fixed, y: props.fixed })
-  } else if (typeof props.fixed === 'object') {
-    'x' in props.fixed && Object.assign(axis, {
-      x: !!props.fixed.x
-    })
-    'y' in props.fixed && Object.assign(axis, {
-      y: !!props.fixed.y
-    })
+  const fixed = props.fixed
+  if (typeof fixed === 'boolean') {
+    axis.x = fixed
+    axis.y = fixed
+  } else if (fixed && typeof fixed === 'object') {
+    if ('x' in fixed) axis.x = !!fixed.x
+    if ('y' in fixed) axis.y = !!fixed.y
   }
-  !axis.x && Object.assign(axis, { x: isOverflowX.value })
-  !axis.y && Object.assign(axis, { y: isOverflowY.value })
+  if (!axis.x) axis.x = isOverflowX.value
+  if (!axis.y) axis.y = isOverflowY.value
   return axis
 })
 
@@ -71,6 +67,7 @@ const updateSizes = () => {
   const wrap = wrapRef.value
   if (!wrap) return
   const content = resizeRef.value
+  if (!content) return
   isOverflowX.value = wrap.clientWidth < content.clientWidth
   isOverflowY.value = wrap.clientHeight < content.clientHeight
   const widthPercentage = wrap.clientWidth * 100 / wrap.scrollWidth
@@ -95,7 +92,7 @@ onBeforeUnmount(() => {
 const handleScroll = throttle(16, () => {
   if (props.hideScroll) return
   updateMoves()
-}, { noTrailing: false })
+})
 
 provide(scrollbarContextKey, {
   wrapRef,

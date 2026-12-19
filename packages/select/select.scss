@@ -1,125 +1,133 @@
-$z-select-disc: (30px: 18px, 34px: 20px, 40px: 24px, 46px: 28px, 52px: 32px);
+@use 'sass:math';
+@use 'sass:map';
+@layer zui {
 
-@mixin z-select-panel-vars($h) {
-  $item: round(z-u(66, dd78, $h));
-  $pad: round(z-u(6, dd78, $h));
-  --z-dd-item-h: #{$item};
-  --z-dd-pad: #{$pad};
-  --z-dd-gap: #{$pad};
-  --z-dd-radius: #{z-div($item, 2) + $pad};
-  --z-dd-font: #{round(z-u(30, dd78, $h))};
-  --z-dd-slide: #{round(z-u(48, dd78, $h))};
-}
+  $z-select-disc: (30px: 18px, 34px: 20px, 40px: 24px, 46px: 28px, 52px: 32px);
 
-@mixin z-select-size($h) {
-  $caret-w: round(z-u(20, dd78, $h));
-  $caret-h: $caret-w * z-div(38, 46);
-  $halo: max(1px, z-snap(z-u(5, dd78, $h)));
-  $disc: map-get($z-select-disc, $h);
-  .z-select__wrap {
-    @include z-select-panel-vars($h);
+  @mixin z-select-panel-vars($h) {
+    $item: math.round(z-u(66, dd78, $h));
+    $pad: math.round(z-u(6, dd78, $h));
+    --z-dd-item-h: #{$item};
+    --z-dd-pad: #{$pad};
+    --z-dd-gap: #{$pad};
+    --z-dd-radius: #{z-div($item, 2) + $pad};
+    --z-dd-font: #{math.round(z-u(30, dd78, $h))};
+    --z-dd-slide: #{math.round(z-u(48, dd78, $h))};
   }
-  .z-select__input.z-input {
-    --z-pulse-px: #{z-pulse-px(10, dd78, $h)};
-    @include z-surface(dd78, $h);
-    :deep(.z-input__inner) {
-      padding: 0 0 0 (round(z-u(36, dd78, $h)) - 1px);
-    }
-    :deep(.z-input__suffix) {
-      padding-right: 0;
-      margin-left: 0;
-    }
-    :deep(.z-input__clear) {
-      margin-left: z-div($h - $disc, 2);
-      margin-right: z-div($h - $disc, 2) - 1px;
-    }
-    :deep(.z-input__clear:not(:last-child)) {
-      margin-right: 0;
-    }
-    :deep(.z-input__clear + .z-select__arrow) {
-      margin-left: max(4px, z-snap(z-u(12, dd78, $h)));
-    }
-    .z-select__arrow {
-      width: $caret-w;
-      height: $caret-h;
-      margin-left: round(z-u(76, dd78, $h)) - z-div($h, 2) - z-div($caret-w, 2);
-      margin-right: z-div($h, 2) - z-div($caret-w, 2) - 1px;
-    }
-  }
-  &.is-focus-visible .z-select__input.z-input {
-    @include z-ring(dd78, $h, $after: z-light-halo($halo));
-    animation: $--z-light-animation;
-    @include z-focus-forced-colors;
-  }
-  &.is-focused .z-select__input.z-input,
-  &:not(.is-disabled) .z-select__input.z-input:active:not(:has(.z-input__clear:active)) {
-    @include z-ring(dd78, $h, $after: z-light-halo($halo));
-    animation: $--z-light-animation, $--z-pulse-animation;
-    @include z-focus-forced-colors;
-  }
-}
 
-.z-select {
-  display: inline-block;
-  width: 100%;
-  border-radius: $--round-border-radius;
-  position: relative;
-  &--default { @include z-select-size(40px); }
-  &--extra { @include z-select-size(52px); }
-  &--large { @include z-select-size(46px); }
-  &--small { @include z-select-size(34px); }
-  &--mini { @include z-select-size(30px); }
-  &__wrap {
+  @mixin z-select-size($h) {
+    $caret-w: math.round(z-u(20, dd78, $h));
+    $caret-h: $caret-w * z-div(38, 46);
+    $halo: max(1px, z-snap(z-u(5, dd78, $h)));
+    $disc: map.get($z-select-disc, $h);
+    .z-select__wrap {
+      @include z-select-panel-vars($h);
+    }
+    .z-select__input.z-input {
+      --z-pulse-px: #{z-pulse-px(10, dd78, $h)};
+      @include z-surface(dd78, $h);
+      :deep(.z-input__inner) {
+        padding: 0 0 0 (math.round(z-u(36, dd78, $h)) - 1px);
+      }
+      :deep(.z-input__suffix) {
+        padding-right: 0;
+        margin-left: 0;
+      }
+      :deep(.z-input__clear) {
+        margin-left: z-div($h - $disc, 2);
+        margin-right: z-div($h - $disc, 2) - 1px;
+      }
+      :deep(.z-input__clear:not(:last-child)) {
+        margin-right: 0;
+      }
+      :deep(.z-input__clear + .z-select__arrow) {
+        margin-left: max(4px, z-snap(z-u(12, dd78, $h)));
+      }
+      .z-select__arrow {
+        width: $caret-w;
+        height: $caret-h;
+        margin-left: math.round(z-u(76, dd78, $h)) - z-div($h, 2) - z-div($caret-w, 2);
+        margin-right: z-div($h, 2) - z-div($caret-w, 2) - 1px;
+      }
+    }
+    &.is-focus-visible .z-select__input.z-input {
+      @include z-ring(dd78, $h, $after: z-light-halo($halo));
+      animation: $z-light-animation;
+      @include z-focus-forced-colors;
+    }
+    &.is-focused .z-select__input.z-input,
+    &:not(.is-disabled) .z-select__input.z-input:active:not(:has(.z-input__clear:active)) {
+      @include z-ring(dd78, $h, $after: z-light-halo($halo));
+      animation: $z-light-animation, $z-pulse-animation;
+      @include z-focus-forced-colors;
+    }
+  }
+
+  .z-select {
+    display: inline-block;
     width: 100%;
-  }
-  &__input.z-input::after {
-    display: none;
-  }
-  &:not(.is-disabled) &__input.z-input {
-    cursor: pointer;
-    :deep(.z-input__inner) {
+    border-radius: var(--z-round-border-radius);
+    position: relative;
+    &--default { @include z-select-size(40px); }
+    &--extra { @include z-select-size(52px); }
+    &--large { @include z-select-size(46px); }
+    &--small { @include z-select-size(34px); }
+    &--mini { @include z-select-size(30px); }
+    &__wrap {
+      width: 100%;
+    }
+    &__input.z-input::after {
+      display: none;
+    }
+    &:not(.is-disabled) &__input.z-input {
       cursor: pointer;
+      :deep(.z-input__inner) {
+        cursor: pointer;
+      }
     }
-  }
-  &__input :deep(.z-input__inner) {
-    text-overflow: ellipsis;
-  }
-  &.is-italic &__input :deep(.z-input__inner) {
-    font-style: italic;
-  }
-  &:not(.is-disabled) &__input :deep(.z-input__inner::placeholder) {
-    color: #545454;
-  }
-  &__options {
-    max-height: 240px;
-    border-radius: calc(var(--z-dd-radius) - var(--z-dd-pad));
-  }
-  &__arrow {
-    display: block;
-    flex: none;
-    color: $--z-text;
-    pointer-events: none;
-    @include z-icon-mask(arrow01);
-  }
-  &.is-focused &__arrow {
-    transform: rotate(180deg);
-  }
-  &.is-focused &__input:active &__arrow,
-  &.is-disabled &__arrow {
-    color: $--z-text-pressed;
-  }
-  @media (forced-colors: active) {
+    &.is-searching &__input.z-input :deep(.z-input__inner) {
+      cursor: text;
+    }
+    &__input :deep(.z-input__inner) {
+      text-overflow: ellipsis;
+    }
+    &.is-italic &__input :deep(.z-input__inner) {
+      font-style: italic;
+    }
+    &:not(.is-disabled) &__input :deep(.z-input__inner::placeholder) {
+      color: #545454;
+    }
+    &__options {
+      max-height: 240px;
+      border-radius: calc(var(--z-dd-radius) - var(--z-dd-pad));
+    }
     &__arrow {
-      background-color: CanvasText;
+      display: block;
+      flex: none;
+      color: var(--z-text);
+      pointer-events: none;
+      @include z-icon-mask(arrow01);
     }
+    &.is-focused &__arrow {
+      transform: rotate(180deg);
+    }
+    &.is-focused &__input:active &__arrow,
     &.is-disabled &__arrow {
-      background-color: GrayText;
+      color: var(--z-text-pressed);
     }
-  }
-  &__empty {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100px;
+    @media (forced-colors: active) {
+      &__arrow {
+        background-color: CanvasText;
+      }
+      &.is-disabled &__arrow {
+        background-color: GrayText;
+      }
+    }
+    &__empty {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100px;
+    }
   }
 }

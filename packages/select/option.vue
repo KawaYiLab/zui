@@ -1,6 +1,7 @@
 <template>
   <component
     :is="DropdownItem"
+    v-show="visible"
     :disabled="disabled"
     :command="value"
     :active="isSelected"
@@ -13,7 +14,7 @@
   </component>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { inject, computed, watch, onUnmounted } from 'vue'
 import DropdownItem from '../dropdown-item'
 import { selectContextKey } from './constants'
@@ -29,20 +30,18 @@ const props = defineProps({
   disabled: Boolean
 })
 const value = computed(() => props.value ?? generateId())
-const select = inject(selectContextKey)
+const select = inject(selectContextKey)!
 const isSelected = computed(() => value.value === select.selected.value)
+const visible = computed(() => !select.matchesQuery || select.matchesQuery(props.label ?? value.value))
 
-watch(() => [value.value, props.label], (value, oldValue = []) => {
-  const [key, val] = value
-  Object.assign(select.options.value, {
-    [key]: val ?? key
-  })
-  const [oldKey] = oldValue
-  if (isValidValue(oldKey) && oldKey !== key) delete select.options.value[oldKey]
+watch(() => [value.value, props.label] as const, ([key, val], oldValue) => {
+  select.options.value[String(key)] = val ?? key
+  const oldKey = oldValue?.[0]
+  if (isValidValue(oldKey) && oldKey !== key) delete select.options.value[String(oldKey)]
 }, {
   immediate: true
 })
 onUnmounted(() => {
-  delete select.options.value[value.value]
+  delete select.options.value[String(value.value)]
 })
 </script>

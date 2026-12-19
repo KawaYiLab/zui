@@ -11,7 +11,7 @@
         'z-link--highlight': highlight
       }
     ]"
-    :href="disabled ? null : href"
+    :href="disabled ? undefined : href"
     :role="href ? undefined : 'button'"
     :tabindex="disabled ? -1 : (href ? undefined : 0)"
     :aria-disabled="disabled ? 'true' : undefined"
@@ -23,7 +23,7 @@
   </a>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { useZenless } from 'zui/index'
 
 defineOptions({
@@ -43,8 +43,8 @@ const props = defineProps({
   icon: String
 })
 
-const emit = defineEmits(['click'])
-const clickLinkHandler = (e) => {
+const emit = defineEmits<{ click: [evt: MouseEvent | KeyboardEvent] }>()
+const clickLinkHandler = (e: MouseEvent | KeyboardEvent) => {
   if (!props.disabled && !props.href) {
     emit('click', e)
   }

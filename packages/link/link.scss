@@ -1,99 +1,101 @@
-.z-link {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  position: relative;
-  text-decoration: none;
-  outline: none;
-  cursor: pointer;
-  user-select: none;
-  padding: 0;
-  color: $--color-white;
-  font-size: $--link-font-size;
-  font-family: inherit;
-  &--primary {
-    color: $--color-primary;
-  }
-  &--success {
-    color: $--color-success;
-  }
-  &--danger {
-    color: $--color-danger;
-  }
-  &--warning {
-    color: $--color-warning;
-  }
-  &--info {
-    color: $--color-info;
-  }
-  &--ether {
-    color: $--color-ether;
-  }
-  &--fire {
-    color: $--color-fire;
-  }
-  &--electric {
-    color: $--color-electric;
-  }
-  &--ice {
-    color: $--color-ice;
-  }
-  &--physical {
-    color: $--color-physical;
-  }
-  @include touch-friendly;
-  border-radius: 2px;
-  &.z-link--highlight,
-  &:active {
-    @include z-light(color);
-  }
-  &:focus-visible {
-    @include z-focus-light;
-  }
-  &--underline {
-    &::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 0;
-      bottom: -1px;
-      border-bottom: currentColor 1px solid;
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform $--duration-base $--ease-out;
+@layer zui {
+  .z-link {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+    text-decoration: none;
+    outline: none;
+    cursor: pointer;
+    user-select: none;
+    padding: 0;
+    color: var(--z-color-white);
+    font-size: $z-link-font-size;
+    font-family: inherit;
+    &--primary {
+      color: var(--z-color-primary);
     }
-    &:active::after,
-    &:focus-visible::after {
-      transform: scaleX(1);
-      transform-origin: left;
+    &--success {
+      color: var(--z-color-success);
     }
-    @include hover {
+    &--danger {
+      color: var(--z-color-danger);
+    }
+    &--warning {
+      color: var(--z-color-warning);
+    }
+    &--info {
+      color: var(--z-color-info);
+    }
+    &--ether {
+      color: var(--z-color-ether);
+    }
+    &--fire {
+      color: var(--z-color-fire);
+    }
+    &--electric {
+      color: var(--z-color-electric);
+    }
+    &--ice {
+      color: var(--z-color-ice);
+    }
+    &--physical {
+      color: var(--z-color-physical);
+    }
+    @include touch-friendly;
+    border-radius: 2px;
+    &.z-link--highlight,
+    &:active {
+      @include z-light(color);
+    }
+    &:focus-visible {
+      @include z-focus-light;
+    }
+    &--underline {
       &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 0;
+        bottom: -1px;
+        border-bottom: currentColor 1px solid;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform var(--z-duration-base) var(--z-ease-out);
+      }
+      &:active::after,
+      &:focus-visible::after {
         transform: scaleX(1);
         transform-origin: left;
       }
-    }
-    @include reduced-motion {
-      &::after {
-        transition: none;
+      @include hover {
+        &::after {
+          transform: scaleX(1);
+          transform-origin: left;
+        }
+      }
+      @include reduced-motion {
+        &::after {
+          transition: none;
+        }
       }
     }
-  }
-  &.z-link--disabled,
-  &.z-link--disabled:active {
-    cursor: not-allowed;
-    color: $--link-disabled-color;
-    animation: none !important;
-    &::after {
-      content: none;
+    &.z-link--disabled,
+    &.z-link--disabled:active {
+      cursor: not-allowed;
+      color: var(--z-link-disabled-color);
+      animation: none !important;
+      &::after {
+        content: none;
+      }
     }
-  }
-  :deep([class*=z-icon-]+*),
-  :deep(*+[class*=z-icon-]) {
-    margin-left: 5px;
-  }
-  &+.z-link {
-    margin-left: 10px;
+    :deep([class*=z-icon-]+*),
+    :deep(*+[class*=z-icon-]) {
+      margin-left: 5px;
+    }
+    &+.z-link {
+      margin-left: 10px;
+    }
   }
 }

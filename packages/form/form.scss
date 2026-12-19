@@ -1,91 +1,94 @@
-$z-form-ur: z-div(40px, 78);
-$z-form-u: z-u(1, field108, 40px);
+@use 'sass:math';
+@layer zui {
+  $z-form-ur: z-div(40px, 78);
+  $z-form-u: z-u(1, field108, 40px);
 
-.z-form {
-  display: block;
-  width: 100%;
-  &.is-inline {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    .z-form {
-      &-item {
-        margin-right: 18px;
-      }
-    }
-  }
-  &-item {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 18px;
+  .z-form {
+    display: block;
+    width: 100%;
     &.is-inline {
-      position: relative;
-      flex-direction: row;
-      flex-wrap: wrap;
+      display: flex;
       align-items: center;
-      min-height: 78 * $z-form-ur;
-      padding-left: z-snap(36 * $z-form-ur);
-      background: $--z-row;
-      border-radius: z-snap(39 * $z-form-ur);
-      > .z-form-item__content {
-        justify-content: flex-end;
-        gap: z-snap(14 * $z-form-ur);
-      }
-      > .z-form-item__message {
-        flex: 0 0 100%;
-      }
-    }
-    &.is-required {
-      .z-form-item {
-        &__label::before {
-          content: '*';
-          color: $--z-error-text;
-          margin-right: 4px;
+      flex-wrap: wrap;
+      .z-form {
+        &-item {
+          margin-right: 18px;
         }
       }
     }
-    &__label {
-      flex: none;
-      font-size: z-label-size(78 * $z-form-ur, 0.385);
-      font-style: normal;
-      color: $--z-text;
-      padding-right: z-snap(14 * $z-form-ur);
-      text-align: left;
-      line-height: normal;
-    }
-    &__label--top {
+    &-item {
       display: flex;
-      align-items: center;
-      justify-content: var(--z-form-label-justify, center);
-      min-height: round(52 * $z-form-u);
-      padding: 0 round(40 * $z-form-u);
-      margin-bottom: round(65 * $z-form-u);
-      border-radius: $--round-border-radius;
-      background: $--z-panel-black;
-      color: $--z-text-dim;
-      font-size: 12px;
-    }
-    &__content {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      min-width: 0;
-    }
-    &__message {
-      display: flex;
-      align-items: center;
-      justify-content: var(--z-form-message-justify, center);
-      gap: round(6 * $z-form-u);
-      min-height: round(62 * $z-form-u);
-      margin-top: round(10 * $z-form-u);
-      padding: 0 round(14 * $z-form-u);
-      text-align: center;
-      font-size: 12px;
-      font-style: normal;
-      line-height: normal;
-      color: $--z-text-dim;
-      &.is-error {
-        color: $--z-error-text;
+      flex-direction: column;
+      margin-bottom: 18px;
+      &.is-inline {
+        position: relative;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        min-height: 78 * $z-form-ur;
+        padding-left: z-snap(36 * $z-form-ur);
+        background: var(--z-row);
+        border-radius: z-snap(39 * $z-form-ur);
+        > .z-form-item__content {
+          justify-content: flex-end;
+          gap: z-snap(14 * $z-form-ur);
+        }
+        > .z-form-item__message {
+          flex: 0 0 100%;
+        }
+      }
+      &.is-required {
+        .z-form-item {
+          &__label::before {
+            content: '*';
+            color: var(--z-error-text);
+            margin-right: 4px;
+          }
+        }
+      }
+      &__label {
+        flex: none;
+        font-size: z-label-size(78 * $z-form-ur, 0.385);
+        font-style: normal;
+        color: var(--z-text);
+        padding-right: z-snap(14 * $z-form-ur);
+        text-align: left;
+        line-height: normal;
+      }
+      &__label--top {
+        display: flex;
+        align-items: center;
+        justify-content: var(--z-form-label-justify, center);
+        min-height: math.round(52 * $z-form-u);
+        padding: 0 math.round(40 * $z-form-u);
+        margin-bottom: math.round(65 * $z-form-u);
+        border-radius: var(--z-round-border-radius);
+        background: var(--z-panel-black);
+        color: var(--z-text-dim);
+        font-size: 12px;
+      }
+      &__content {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+      }
+      &__message {
+        display: flex;
+        align-items: center;
+        justify-content: var(--z-form-message-justify, center);
+        gap: math.round(6 * $z-form-u);
+        min-height: math.round(62 * $z-form-u);
+        margin-top: math.round(10 * $z-form-u);
+        padding: 0 math.round(14 * $z-form-u);
+        text-align: center;
+        font-size: 12px;
+        font-style: normal;
+        line-height: normal;
+        color: var(--z-text-dim);
+        &.is-error {
+          color: var(--z-error-text);
+        }
       }
     }
   }

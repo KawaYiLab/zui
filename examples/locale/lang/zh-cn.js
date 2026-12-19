@@ -263,6 +263,8 @@ export default {
       'opt-4': '等级 Lv.60',
       disabled: '禁用状态',
       clearable: '可清空',
+      filterable: '可搜索',
+      'filterable-desc': '展开后直接打字，会跳到以这些字开头的选项。加上<code>filterable</code>后，展开时输入框可以输入，按选项文字筛选（包含即匹配，不分大小写），方向键移动、回车选中。',
       custom: '自定义模板',
       size: '不同尺寸'
     },
@@ -654,7 +656,10 @@ export default {
       clearable: '是否可清空',
       size: '选择器的尺寸',
       'empty-text': '选项为空时显示的文字',
-      'empty-text-default': '暂无数据... \\[ o_x ]/'
+      'empty-text-default': '暂无数据... \\[ o_x ]/',
+      filterable: '展开后能否输入文字筛选选项',
+      'no-match-text': '搜索不到选项时显示的文字',
+      'no-match-text-default': '无匹配数据... \\[ o_x ]/'
     },
     option: {
       value: '选项的值',
@@ -757,7 +762,7 @@ export default {
       'title-en': '标题后的英文小标签，如 GENERAL',
       well: '正文放在深色圆角内容区中；false 时正文直接放在弹窗底板上',
       scroll: '正文外包一层 z-scrollbar；false 时正文铺满弹窗剩余高度，需自行处理滚动',
-      teleport: '渲染到指定位置，传选择器，如 body',
+      teleport: '把弹窗的 DOM 移到指定位置，传选择器，如 body。打开的弹窗在浏览器顶层，层级不受位置影响',
       inline: '嵌入页面：原地渲染并铺满父元素，没有遮罩、入场动画、滚动锁定、焦点管理和 Esc 关闭',
       'escape-fallback': '焦点不在任何元素上时，由最上层的弹窗响应 Esc'
     },

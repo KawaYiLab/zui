@@ -44,13 +44,16 @@
   </button>
 </template>
 
-<script setup>
-import { ref, computed, watch, onBeforeUnmount } from 'vue'
+<script setup lang="ts">
+import ZIcon from '../icon/icon.vue'
+import { ref, computed, watch, onBeforeUnmount, type PropType } from 'vue'
 import { zenlessSizes, zenlessColors } from '../constants'
 import { useZenless } from 'zui/index'
+import { oneOf } from '@src/utils'
+import type { ZenlessSize, ZenlessColor } from '@src/types'
 
-const buttonRef = ref(null)
-const buttonActiveRef = ref(null)
+const buttonRef = ref<HTMLButtonElement | null>(null)
+const buttonActiveRef = ref<HTMLElement | null>(null)
 const zenless = useZenless()
 
 defineOptions({
@@ -59,14 +62,14 @@ defineOptions({
 
 const props = defineProps({
   size: {
-    type: String,
-    validator: (v) => zenlessSizes.includes(v)
+    type: String as PropType<ZenlessSize>,
+    validator: oneOf(zenlessSizes)
   },
   type: {
-    type: String,
-    validator: (v) => zenlessColors.includes(v)
+    type: String as PropType<ZenlessColor>,
+    validator: oneOf(zenlessColors)
   },
-  icon: [String, Object],
+  icon: [String, Object] as PropType<string | Record<string, string>>,
   loading: Boolean,
   disabled: Boolean,
   plain: Boolean,
@@ -77,7 +80,7 @@ const props = defineProps({
   circle: Boolean,
   hollow: Boolean,
   nativeType: {
-    type: String,
+    type: String as PropType<'button' | 'submit' | 'reset'>,
     default: 'button'
   },
   highlight: Boolean
@@ -87,7 +90,7 @@ const isActive = ref(false)
 const isInactive = ref(false)
 const buttonIcon = computed(() => {
   if (!props.icon) return undefined
-  const icon = {}
+  const icon: { name?: string; color?: string } = {}
   if (typeof props.icon === 'string') {
     Object.assign(icon, {
       name: props.icon
@@ -103,22 +106,22 @@ const buttonIcon = computed(() => {
 const isColoured = computed(() => !!props.type && props.type !== 'default' && !props.hollow)
 const iconReleaseStyle = computed(() => {
   const color = buttonIcon.value?.color
-  if (!color || zenlessColors.includes(color)) return undefined
+  if (!color || (zenlessColors as readonly string[]).includes(color)) return undefined
   return { '--z-release-rest': color }
 })
 
-const emit = defineEmits(['click'])
+const emit = defineEmits<{ click: [evt: MouseEvent] }>()
 
-const clickButtonHandler = (e) => {
+const clickButtonHandler = (e: MouseEvent) => {
   emit('click', e)
 }
 
 const FADEOUT_FALLBACK_MS = 200
-let fadeoutTimer = null
+let fadeoutTimer: ReturnType<typeof setTimeout> | undefined
 
 const isInert = () => props.disabled || props.loading
 
-const pressButtonHandle = (e) => {
+const pressButtonHandle = (e: PointerEvent) => {
   if (e.button > 0) return
   if (isInert()) return
   if (isActive.value) return
@@ -127,7 +130,7 @@ const pressButtonHandle = (e) => {
   document.addEventListener('pointerup', releaseButton)
   document.addEventListener('pointercancel', releaseButton)
 }
-const keyPressHandle = (e) => {
+const keyPressHandle = (e: KeyboardEvent) => {
   if (e.repeat) return
   if (e.key !== ' ' && e.key !== 'Enter') return
   if (isInert()) return
@@ -135,7 +138,7 @@ const keyPressHandle = (e) => {
   isActive.value = true
   isInactive.value = false
 }
-const keyReleaseHandle = (e) => {
+const keyReleaseHandle = (e: KeyboardEvent) => {
   if (e.key !== ' ' && e.key !== 'Enter') return
   releaseButton()
 }
@@ -145,7 +148,7 @@ const detachRelease = () => {
 }
 const finishFadeout = () => {
   clearTimeout(fadeoutTimer)
-  fadeoutTimer = null
+  fadeoutTimer = undefined
   isInactive.value = false
   isActive.value = false
 }
@@ -155,7 +158,7 @@ const releaseButton = () => {
   isInactive.value = true
   fadeoutTimer = setTimeout(finishFadeout, FADEOUT_FALLBACK_MS)
 }
-const onFadeoutEnd = (e) => {
+const onFadeoutEnd = (e: AnimationEvent) => {
   if (!isInactive.value) return
   if (!e.animationName.startsWith('z_light_release')) return
   finishFadeout()

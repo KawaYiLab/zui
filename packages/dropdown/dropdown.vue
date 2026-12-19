@@ -22,6 +22,7 @@
       :id="contentId"
       ref="contentRef"
       class="z-dropdown__content"
+      popover="manual"
       :role="popupRole"
       @click.stop
     >
@@ -33,13 +34,18 @@
   </div>
 </template>
 
-<script setup>
-import { ref, computed, watch, provide, onMounted, onBeforeUnmount, nextTick } from 'vue'
+<script setup lang="ts">
+import { ref, computed, watch, provide, onMounted, onBeforeUnmount, nextTick, type PropType } from 'vue'
 import { useZenless } from 'zui/index'
 import { zenlessSizes } from 'zui/constants'
-import { dropdownTriggers, dropdownContextKey } from './constants'
+import {
+  dropdownTriggers, dropdownContextKey,
+  type DropdownTrigger, type DropdownDirection, type DropdownAlign, type DropdownPopupRole, type DropdownCommand
+} from './constants'
+import type { ZenlessSize } from '@src/types'
 import { registerDropdown, closeAllDropdownsExcept, getClippingAncestor } from './manager'
-import { generateId } from '@src/utils'
+import { useZId, oneOf } from '@src/utils'
+import { showPopover, hidePopover, trackAnchor, supportsPopover } from '@src/utils/popover'
 
 defineOptions({
   name: 'ZDropdown'
@@ -48,28 +54,28 @@ defineOptions({
 const zenless = useZenless()
 const props = defineProps({
   trigger: {
-    type: String,
+    type: String as PropType<DropdownTrigger>,
     default: 'hover',
-    validator: (v) => dropdownTriggers.includes(v)
+    validator: oneOf(dropdownTriggers)
   },
   disabled: Boolean,
   size: {
-    type: String,
-    validator: (v) => zenlessSizes.includes(v)
+    type: String as PropType<ZenlessSize>,
+    validator: oneOf(zenlessSizes)
   },
   hideOnCommand: {
     type: Boolean,
     default: true
   },
   direction: {
-    type: String,
+    type: String as PropType<DropdownDirection>,
     default: 'auto',
-    validator: (v) => ['auto', 'up', 'down'].includes(v)
+    validator: oneOf<DropdownDirection>(['auto', 'up', 'down'])
   },
   align: {
-    type: String,
+    type: String as PropType<DropdownAlign>,
     default: 'end',
-    validator: (v) => ['start', 'end'].includes(v)
+    validator: oneOf<DropdownAlign>(['start', 'end'])
   },
   maxHeight: {
     type: [Number, String],
@@ -77,23 +83,27 @@ const props = defineProps({
   },
   eager: Boolean,
   popupRole: {
-    type: String,
+    type: String as PropType<DropdownPopupRole>,
     default: 'menu',
-    validator: (v) => ['menu', 'listbox'].includes(v)
-  }
+    validator: oneOf<DropdownPopupRole>(['menu', 'listbox'])
+  },
+  virtualFocus: Boolean
 })
 const maxHeightValue = computed(() =>
   typeof props.maxHeight === 'number' ? `${props.maxHeight}px` : props.maxHeight
 )
-const contentId = `z-dropdown-${generateId()}`
+const contentId = useZId('z-dropdown')
 const visible = ref(false)
 const contentVisible = ref(props.eager)
-const currentDirection = ref('down')
-const rootRef = ref(null)
-const contentRef = ref(null)
-const emits = defineEmits(['command', 'trigger'])
+const currentDirection = ref<'up' | 'down'>('down')
+const rootRef = ref<HTMLElement | null>(null)
+const contentRef = ref<HTMLElement | null>(null)
+const emits = defineEmits<{
+  command: [command: any]
+  trigger: [visible: boolean]
+}>()
 
-const readPx = (style, name, fallback) => {
+const readPx = (style: CSSStyleDeclaration, name: string, fallback: number) => {
   const value = parseFloat(style.getPropertyValue(name))
   return Number.isFinite(value) ? value : fallback
 }
@@ -116,12 +126,32 @@ const getOffset = () => {
   return Number.isFinite(value) ? value : 8
 }
 
+const CLOSE_MS = 200
+let hideTimer: ReturnType<typeof setTimeout> | null = null
+let stopTracking: (() => void) | null = null
+const clearHideTimer = () => {
+  if (hideTimer === null) return
+  clearTimeout(hideTimer)
+  hideTimer = null
+}
+const leaveTopLayer = () => {
+  hideTimer = null
+  if (visible.value) return
+  hidePopover(contentRef.value)
+  stopTracking?.()
+  stopTracking = null
+}
+
 const onHideMenu = () => {
   if (props.disabled) return
   if (!visible.value) return
   visible.value = false
   emits('trigger', visible.value)
   document.removeEventListener('mousedown', onHideMenu)
+  setHighlighted(null)
+  resetTypeahead()
+  clearHideTimer()
+  hideTimer = setTimeout(leaveTopLayer, CLOSE_MS)
 }
 
 let keyboardIntent = false
@@ -129,32 +159,59 @@ const resetKeyboardIntent = () => {
   keyboardIntent = false
 }
 
-const getTrigger = () => {
+const getTrigger = (): HTMLElement | null => {
   const root = rootRef.value
   if (!root) return null
-  return Array.from(root.children).find((el) => el !== contentRef.value) || null
+  return (Array.from(root.children) as HTMLElement[]).find((el) => el !== contentRef.value) || null
 }
 
-const focusTrigger = () => {
+const getFocusTarget = (): HTMLElement | null => {
   const trigger = getTrigger()
-  if (!trigger) return
-  const focusable = trigger.matches('button, [href], input, [tabindex]')
+  if (!trigger) return null
+  return trigger.matches('button, [href], input, [tabindex]')
     ? trigger
-    : trigger.querySelector('button, [href], input, [tabindex]')
-  focusable?.focus()
+    : trigger.querySelector<HTMLElement>('button, [href], input, [tabindex]')
+}
+const focusTrigger = () => {
+  getFocusTarget()?.focus()
 }
 
-const getItems = () => {
+const getItems = (): HTMLElement[] => {
   const content = contentRef.value
   if (!content) return []
-  return Array.from(content.querySelectorAll('.z-dropdown-item:not(.is-disabled)'))
+  return Array.from(content.querySelectorAll<HTMLElement>('.z-dropdown-item:not(.is-disabled)'))
+    .filter((el) => el.style.display !== 'none')
 }
 
-const focusItem = (which) => {
+let highlightedEl: HTMLElement | null = null
+const setHighlighted = (el: HTMLElement | null | undefined) => {
+  if (highlightedEl === el) return
+  highlightedEl?.classList.remove('is-highlighted')
+  highlightedEl = el || null
+  const target = getFocusTarget()
+  if (highlightedEl) {
+    highlightedEl.classList.add('is-highlighted')
+    highlightedEl.scrollIntoView?.({ block: 'nearest' })
+    target?.setAttribute('aria-activedescendant', highlightedEl.id)
+  } else {
+    target?.removeAttribute('aria-activedescendant')
+  }
+}
+const moveTo = (el: HTMLElement | null | undefined) => {
+  if (props.virtualFocus) setHighlighted(el)
+  else el?.focus({ preventScroll: false })
+}
+
+type FocusTarget = 'first' | 'last' | 'next' | 'prev' | 'initial'
+const focusItem = (which: FocusTarget) => {
   const items = getItems()
-  if (!items.length) return
-  const current = items.indexOf(document.activeElement)
-  let index
+  if (!items.length) {
+    if (props.virtualFocus) setHighlighted(null)
+    return
+  }
+  const active0 = props.virtualFocus ? highlightedEl : document.activeElement
+  const current = active0 ? items.indexOf(active0 as HTMLElement) : -1
+  let index: number
   if (which === 'first') index = 0
   else if (which === 'last') index = items.length - 1
   else if (which === 'next') index = current < 0 ? 0 : (current + 1) % items.length
@@ -163,35 +220,73 @@ const focusItem = (which) => {
     const active = items.findIndex((el) => el.classList.contains('is-active') || el.classList.contains('selected'))
     index = active >= 0 ? active : 0
   }
-  items[index].focus({ preventScroll: false })
+  moveTo(items[index])
 }
 
-const openByKeyboard = async (which) => {
+const TYPEAHEAD_RESET_MS = 700
+let typeahead = ''
+let typeaheadTimer: ReturnType<typeof setTimeout> | undefined
+const resetTypeahead = () => {
+  clearTimeout(typeaheadTimer)
+  typeaheadTimer = undefined
+  typeahead = ''
+}
+const isTypeaheadKey = (event: KeyboardEvent) => (
+  event.key.length === 1 && event.key !== ' ' &&
+  !event.ctrlKey && !event.metaKey && !event.altKey && !event.isComposing
+)
+const itemText = (el: HTMLElement) => (el.textContent ?? '').replace(/\s+/g, ' ').trim().toLowerCase()
+const findByTypeahead = (char: string) => {
+  clearTimeout(typeaheadTimer)
+  typeaheadTimer = setTimeout(resetTypeahead, TYPEAHEAD_RESET_MS)
+  typeahead += char.toLowerCase()
+  const items = getItems()
+  if (!items.length) return null
+  const current = items.indexOf(document.activeElement as HTMLElement)
+  const repeated = [...typeahead].every((c) => c === typeahead[0])
+  const search = repeated ? typeahead.charAt(0) : typeahead
+  const start = current < 0 ? 0 : (repeated ? current + 1 : current)
+  const ordered = [...items.slice(start), ...items.slice(0, start)]
+  return ordered.find((el) => itemText(el).startsWith(search)) || null
+}
+const typeaheadTo = (char: string) => {
+  const match = findByTypeahead(char)
+  if (match) moveTo(match)
+}
+
+const openByKeyboard = async (which: FocusTarget) => {
   await open()
   if (props.trigger === 'click') document.addEventListener('mousedown', onHideMenu)
   await nextTick()
   focusItem(which)
 }
 
-const onKeydown = (event) => {
+const isEditable = (t: HTMLElement) =>
+  t.isContentEditable || (t.matches?.('input, textarea') && !(t as HTMLInputElement).readOnly)
+
+const onKeydown = (event: KeyboardEvent) => {
   if (props.disabled) return
-  const inContent = contentRef.value?.contains(event.target)
+  const target = event.target as HTMLElement
+  const inContent = contentRef.value?.contains(target)
+  const editable = isEditable(target)
   if (!visible.value) {
     if (inContent) return
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault()
       openByKeyboard(event.key === 'ArrowDown' ? 'initial' : 'last')
     } else if (event.key === 'Enter' || event.key === ' ') {
-      const native = event.target.closest?.('button') ||
-        (event.key === 'Enter' && event.target.closest?.('a[href]'))
-      const t = event.target
-      const editable = t.isContentEditable || (t.matches?.('input, textarea') && !t.readOnly)
+      const native = target.closest?.('button') ||
+        (event.key === 'Enter' && target.closest?.('a[href]'))
       if (native && rootRef.value?.contains(native)) {
         keyboardIntent = true
       } else if (!event.defaultPrevented && !editable) {
         event.preventDefault()
         openByKeyboard('initial')
       }
+    } else if (props.popupRole === 'listbox' && !editable && !event.defaultPrevented && isTypeaheadKey(event)) {
+      event.preventDefault()
+      const char = event.key
+      openByKeyboard('initial').then(() => typeaheadTo(char))
     }
     return
   }
@@ -204,11 +299,11 @@ const onKeydown = (event) => {
       break
     case 'ArrowDown':
       event.preventDefault()
-      focusItem(inContent ? 'next' : 'initial')
+      focusItem(inContent || (props.virtualFocus && highlightedEl) ? 'next' : 'initial')
       break
     case 'ArrowUp':
       event.preventDefault()
-      focusItem(inContent ? 'prev' : 'last')
+      focusItem(inContent || (props.virtualFocus && highlightedEl) ? 'prev' : 'last')
       break
     case 'Home':
       if (!inContent) return
@@ -220,9 +315,19 @@ const onKeydown = (event) => {
       event.preventDefault()
       focusItem('last')
       break
+    case 'Enter':
+      if (!props.virtualFocus || inContent || event.isComposing) return
+      event.preventDefault()
+      highlightedEl?.click()
+      break
     case 'Tab':
       onHideMenu()
       break
+    default:
+      if (props.virtualFocus || !isTypeaheadKey(event)) return
+      if (!inContent && (props.popupRole !== 'listbox' || editable)) return
+      event.preventDefault()
+      typeaheadTo(event.key)
   }
 }
 
@@ -234,7 +339,7 @@ const resolveDirection = () => {
   const root = rootRef.value
   if (!root) return
   const rect = root.getBoundingClientRect()
-  const clip = getClippingAncestor(root)?.getBoundingClientRect()
+  const clip = supportsPopover ? null : getClippingAncestor(root)?.getBoundingClientRect()
   const top = Math.max(clip ? clip.top : 0, 0)
   const bottom = Math.min(clip ? clip.bottom : window.innerHeight, window.innerHeight)
   const k = root.offsetHeight ? rect.height / root.offsetHeight : 1
@@ -245,8 +350,12 @@ const resolveDirection = () => {
 }
 
 const open = async () => {
+  clearHideTimer()
   contentVisible.value = true
   await nextTick()
+  const content0 = contentRef.value
+  showPopover(content0)
+  if (!stopTracking && content0) stopTracking = trackAnchor(rootRef.value, content0)
   const prevDirection = currentDirection.value
   resolveDirection()
   const newDirection = currentDirection.value
@@ -266,7 +375,7 @@ const open = async () => {
 }
 
 const HOVER_CLOSE_DELAY = 140
-let leaveTimer = null
+let leaveTimer: ReturnType<typeof setTimeout> | null = null
 const clearLeaveTimer = () => {
   if (leaveTimer === null) return
   clearTimeout(leaveTimer)
@@ -303,7 +412,7 @@ const onClickHandler = async () => {
     focusItem('initial')
   }
 }
-const handleItemClick = (command, viaKeyboard = false) => {
+const handleItemClick = (command: DropdownCommand, viaKeyboard = false) => {
   if (props.disabled) return
   if (props.hideOnCommand) {
     onHideMenu()
@@ -325,7 +434,7 @@ const syncTriggerAria = () => {
 }
 watch([visible, contentVisible], syncTriggerAria)
 
-let unregisterDropdown = null
+let unregisterDropdown: (() => void) | null = null
 onMounted(() => {
   unregisterDropdown = registerDropdown(onHideMenu)
   syncTriggerAria()
@@ -333,8 +442,20 @@ onMounted(() => {
 onBeforeUnmount(() => {
   if (unregisterDropdown) unregisterDropdown()
   clearLeaveTimer()
+  clearHideTimer()
+  resetTypeahead()
+  stopTracking?.()
+  stopTracking = null
+  hidePopover(contentRef.value)
   document.removeEventListener('mousedown', onHideMenu)
 })
+
+const show = async () => {
+  if (props.disabled || visible.value) return
+  await open()
+  if (props.trigger === 'click') document.addEventListener('mousedown', onHideMenu)
+}
+defineExpose({ open: show, close: onHideMenu, highlight: focusItem })
 
 provide(dropdownContextKey, {
   handleItemClick,

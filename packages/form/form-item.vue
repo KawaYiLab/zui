@@ -28,9 +28,9 @@
   </div>
 </template>
 
-<script setup>
-import { inject, computed, useSlots, provide, ref } from 'vue'
-import { generateId } from '@src/utils'
+<script setup lang="ts">
+import { inject, computed, useSlots, provide, ref, type CSSProperties } from 'vue'
+import { useZId } from '@src/utils'
 import { useZenless } from 'zui/index'
 import { formContextKey, formItemContextKey } from './constants'
 
@@ -53,12 +53,11 @@ const isInline = computed(() => !!form && form.props.labelPosition !== 'top')
 const hasError = computed(() => !!(props.error || slots.error))
 const hasHint = computed(() => !!(props.hint || slots.hint))
 
-const uid = generateId()
-const itemId = `z-form-item-${uid}`
-const messageId = `z-form-item-${uid}-message`
-const labelFor = ref()
+const itemId = useZId('z-form-item')
+const messageId = `${itemId}-message`
+const labelFor = ref<string>()
 provide(formItemContextKey, {
-  claimId: (ownId) => {
+  claimId: (ownId?: string) => {
     if (labelFor.value) return undefined
     labelFor.value = ownId || itemId
     return labelFor.value
@@ -67,15 +66,13 @@ provide(formItemContextKey, {
   invalid: hasError
 })
 
-const toCssWidth = (w) => (typeof w === 'number' || /^\d+(\.\d+)?$/.test(w) ? `${w}px` : w)
+const toCssWidth = (w: string | number) => (typeof w === 'number' || /^\d+(\.\d+)?$/.test(w) ? `${w}px` : w)
 const labelStyle = computed(() => {
-  const style = {}
+  const style: CSSProperties = {}
   const labelWidth = props.labelWidth ?? (form && form.props.labelWidth)
   if (labelWidth || labelWidth === 0) style.width = toCssWidth(labelWidth)
   const labelPosition = form && form.props.labelPosition
-  labelPosition && Object.assign(style, {
-    textAlign: isInline.value ? labelPosition : 'left'
-  })
+  if (labelPosition) style.textAlign = isInline.value && labelPosition !== 'top' ? labelPosition : 'left'
   return style
 })
 </script>

@@ -10,7 +10,7 @@
   </component>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import Modal from '../modal'
 
 defineOptions({
@@ -18,7 +18,5 @@ defineOptions({
   inheritAttrs: false
 })
 
-const modelValue = defineModel({
-  type: Boolean
-})
+const modelValue = defineModel<boolean>({ default: false })
 </script>

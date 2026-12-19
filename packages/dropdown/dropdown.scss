@@ -1,105 +1,126 @@
-@mixin z-dropdown-vars($h) {
-  $k: z-div($h, 66px);
-  $pad: round(6px * $k);
-  --z-dd-item-h: #{$h};
-  --z-dd-pad: #{$pad};
-  --z-dd-gap: #{$pad};
-  --z-dd-radius: #{z-div($h, 2) + $pad};
-  --z-dd-font: #{round(30px * $k)};
-  --z-dd-slide: #{round(48px * $k)};
-}
+@use 'sass:math';
+@layer zui {
+  @mixin z-dropdown-vars($h) {
+    $k: z-div($h, 66px);
+    $pad: math.round(6px * $k);
+    --z-dd-item-h: #{$h};
+    --z-dd-pad: #{$pad};
+    --z-dd-gap: #{$pad};
+    --z-dd-radius: #{z-div($h, 2) + $pad};
+    --z-dd-font: #{math.round(30px * $k)};
+    --z-dd-slide: #{math.round(48px * $k)};
+  }
 
-.z-dropdown {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-  user-select: none;
-  color: $--color-white;
-  --z-dd-offset: 8px;
-  @include z-dropdown-vars(40px);
-  &--extra { @include z-dropdown-vars(52px); }
-  &--large { @include z-dropdown-vars(46px); }
-  &--small { @include z-dropdown-vars(34px); }
-  &--mini { @include z-dropdown-vars(30px); }
-  &.is-disabled {
-    cursor: not-allowed;
-  }
-  &.is-visible > .z-dropdown__content {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: none;
-    transition: transform 200ms cubic-bezier(0.333, 1.603, 0.667, 1),
-                opacity 67ms $--z-ease-unity,
-                visibility 0s;
-  }
-  &--direction-up {
-    > .z-dropdown__content {
-      top: auto;
-      bottom: calc(100% + var(--z-dd-offset));
-      transform: translateY(var(--z-dd-slide));
-      &::before {
-        top: 0;
-        bottom: calc(-1 * var(--z-dd-offset));
-      }
+  .z-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    color: var(--z-color-white);
+    --z-dd-offset: 8px;
+    @include z-dropdown-vars(40px);
+    &--extra { @include z-dropdown-vars(52px); }
+    &--large { @include z-dropdown-vars(46px); }
+    &--small { @include z-dropdown-vars(34px); }
+    &--mini { @include z-dropdown-vars(30px); }
+    &.is-disabled {
+      cursor: not-allowed;
     }
     &.is-visible > .z-dropdown__content {
-      transition: transform 183ms cubic-bezier(0.333, 2.15, 0.667, 1),
-                  opacity 67ms $--z-ease-unity,
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+      transition: transform 200ms cubic-bezier(0.333, 1.603, 0.667, 1),
+                  opacity 67ms $z-ease-unity,
                   visibility 0s;
     }
-  }
-  &--align-start {
-    > .z-dropdown__content {
-      left: 0;
-      right: auto;
+    &--direction-up {
+      > .z-dropdown__content {
+        transform: translateY(var(--z-dd-slide));
+        transform-origin: bottom right;
+        &::before {
+          top: 0;
+          bottom: calc(-1 * var(--z-dd-offset));
+        }
+      }
+      &.is-visible > .z-dropdown__content {
+        transition: transform 183ms cubic-bezier(0.333, 2.15, 0.667, 1),
+                    opacity 67ms $z-ease-unity,
+                    visibility 0s;
+      }
+    }
+    &--align-start {
+      > .z-dropdown__content {
+        transform-origin: top left;
+      }
+      &.z-dropdown--direction-up > .z-dropdown__content {
+        transform-origin: bottom left;
+      }
+    }
+    &__scroll {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-radius: calc(var(--z-dd-radius) - var(--z-dd-pad));
+      scrollbar-width: none;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+    &__content {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      border: 0;
+      overflow: visible;
+      color: inherit;
+      width: var(--z-anchor-w, auto);
+      min-width: max-content;
+      scale: var(--z-anchor-scale, 1);
+      transform-origin: top right;
+      background: var(--z-panel);
+      padding: var(--z-dd-pad);
+      border-radius: var(--z-dd-radius);
+      cursor: default;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(calc(-1 * var(--z-dd-slide)));
+      transition: transform 167ms cubic-bezier(0.333, 0, 0.667, 0.99),
+                  opacity 117ms $z-ease-unity,
+                  visibility 0s linear 167ms;
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: calc(-1 * var(--z-dd-offset));
+        right: 0;
+        bottom: 0;
+        z-index: -1;
+      }
+      @include reduced-motion {
+        transform: none !important;
+      }
+      @media (forced-colors: active) {
+        outline: 1px solid CanvasText;
+      }
+    }
+    &+.z-dropdown {
+      margin-left: 30px;
     }
   }
-  &__scroll {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    border-radius: calc(var(--z-dd-radius) - var(--z-dd-pad));
-    scrollbar-width: none;
-    &::-webkit-scrollbar {
-      display: none;
-    }
+
+  .z-dropdown__content {
+    top: calc(var(--z-anchor-bottom, 0px) + var(--z-dd-offset) * var(--z-anchor-scale, 1));
+    right: calc(var(--z-viewport-w, 100vw) - var(--z-anchor-right, 0px));
   }
-  &__content {
-    position: absolute;
-    z-index: 2;
-    right: 0;
-    top: calc(100% + var(--z-dd-offset));
-    width: 100%;
-    min-width: max-content;
-    background: $--z-panel;
-    padding: var(--z-dd-pad);
-    border-radius: var(--z-dd-radius);
-    cursor: default;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(calc(-1 * var(--z-dd-slide)));
-    transition: transform 167ms cubic-bezier(0.333, 0, 0.667, 0.99),
-                opacity 117ms $--z-ease-unity,
-                visibility 0s linear 167ms;
-    &::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: calc(-1 * var(--z-dd-offset));
-      right: 0;
-      bottom: 0;
-      z-index: -1;
-    }
-    @include reduced-motion {
-      transform: none !important;
-    }
-    @media (forced-colors: active) {
-      outline: 1px solid CanvasText;
-    }
+  .z-dropdown--direction-up > .z-dropdown__content {
+    top: auto;
+    bottom: calc(var(--z-viewport-h, 100vh) - var(--z-anchor-top, 0px) + var(--z-dd-offset) * var(--z-anchor-scale, 1));
   }
-  &+.z-dropdown {
-    margin-left: 30px;
+  .z-dropdown--align-start > .z-dropdown__content {
+    right: auto;
+    left: var(--z-anchor-left, 0px);
   }
 }

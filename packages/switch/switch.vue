@@ -11,7 +11,7 @@
       :name="name"
       :value="actualValue"
       v-model="modelValue"
-      :aria-checked="String(!!modelValue)"
+      :aria-checked="!!modelValue"
       :aria-label="ariaLabel"
       :tabindex="tabindex"
       :disabled="disabled"
@@ -25,7 +25,7 @@
   </label>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import { useZenless } from 'zui/index'
 import { generateId } from '@src/utils'
@@ -44,9 +44,7 @@ const props = defineProps({
 })
 
 const actualValue = computed(() => props.value ?? generateId())
-const modelValue = defineModel({
-  type: Boolean
-})
+const modelValue = defineModel<boolean>({ default: false })
 
 const emit = defineEmits(['change'])
 const handleChange = () => {

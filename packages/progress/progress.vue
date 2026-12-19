@@ -21,8 +21,10 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
+import type { CSSProperties } from 'vue'
+import type { ZenlessColor } from '@src/types'
 import { zenlessColors } from '../constants'
 import { useZenless } from 'zui/index'
 
@@ -40,30 +42,24 @@ const props = defineProps({
 })
 
 const clampedPercent = computed(() => Math.min(100, Math.max(0, Number(props.percent) || 0)))
-const progressType = computed(() => {
-  if (zenlessColors.includes(props.color)) {
-    return props.color
-  }
-})
+const isThemeColor = (color: string | undefined): color is ZenlessColor =>
+  !!color && (zenlessColors as readonly string[]).includes(color)
+const progressType = computed(() => (isThemeColor(props.color) ? props.color : undefined))
 const circleStyle = computed(() => {
-  const style = {}
-  props.size && Object.assign(style, {
-    width: `${props.size}${typeof props.size === 'number' ? 'px' : ''}`,
-    height: `${props.size}${typeof props.size === 'number' ? 'px' : ''}`
-  })
-  props.color && !zenlessColors.includes(props.color) && Object.assign(style, {
-    color: props.color
-  })
+  const style: CSSProperties & Record<string, string> = {}
+  if (props.size) {
+    style.width = `${props.size}${typeof props.size === 'number' ? 'px' : ''}`
+    style.height = `${props.size}${typeof props.size === 'number' ? 'px' : ''}`
+  }
+  if (props.color && !isThemeColor(props.color)) style.color = props.color
   Object.assign(style, {
     '--z-progress-percent': `${clampedPercent.value}%`
   })
   return style
 })
 const trackStyle = computed(() => {
-  const style = {}
-  props.color && !zenlessColors.includes(props.color) && Object.assign(style, {
-    background: props.color
-  })
+  const style: CSSProperties = {}
+  if (props.color && !isThemeColor(props.color)) style.background = props.color
   Object.assign(style, {
     width: `calc((100% - 100cqh * 16 / 42) * ${clampedPercent.value / 100})`
   })

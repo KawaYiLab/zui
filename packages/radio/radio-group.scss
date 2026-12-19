@@ -1,16 +1,18 @@
-.z-radio-group {
-  display: inline-block;
-  line-height: 1;
-  font-size: 0;
-  &.has-gap {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  &.is-vertical {
-    display: inline-flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: flex-start;
+@layer zui {
+  .z-radio-group {
+    display: inline-block;
+    line-height: 1;
+    font-size: 0;
+    &.has-gap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    &.is-vertical {
+      display: inline-flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+    }
   }
 }

@@ -10,7 +10,9 @@ Zui一套模仿绝区零ui界面的 Vue 3 组件库。fork自 [ChrisChan13/zenle
 npm i @kawayilab/zui
 ```
 
-需要 Vue 3.4 及以上版本。
+需要 Vue 3.5 及以上版本。包里带类型声明，全局注册后模板里的 `<z-button>` 等组件也有属性提示和检查。
+
+浏览器需要支持原生 `<dialog>` 和 Popover API：Chrome / Edge 114+、Firefox 125+、Safari 17+（iOS 17+）。不支持 iOS 16 及更早的 Safari，弹窗里的下拉菜单和提示条在这些浏览器上可能错位。
 
 ## 使用
 
@@ -31,6 +33,39 @@ createApp(App).use(Zui, { isBold: true }).mount('#app')
 
 也可以只引入用到的组件：`import { ZButton, useMessage } from '@kawayilab/zui'`。
 
+## 改样式
+
+组件的样式都在层叠层 `@layer zui` 里。页面里不分层的样式不管选择器多简单都排在它后面，覆盖组件样式不需要 `!important`：
+
+```css
+.my-toolbar .z-button {
+  min-width: 120px;
+}
+```
+
+如果页面自己的重置样式会碰到组件（例如 `* { box-sizing: border-box }`、`a { color: inherit }`），把它们放进比 `zui` 更低的层，并在最早加载的样式里写明顺序：
+
+```css
+@layer base, zui;
+
+@layer base {
+  a { color: inherit; }
+}
+```
+
+颜色、动效时长、缓动和焦点环是 CSS 变量（`--z-color-primary`、`--z-text`、`--z-ease-out`、`--z-duration-base` 等，完整列表见 `packages/theme/tokens.scss`），在 `:root` 或任何祖先元素上改值就能换色：
+
+```css
+:root {
+  --z-color-primary: #3a7bff;
+}
+.danger-zone {
+  --z-text: #ffd5cc;
+}
+```
+
+环的层厚、斜纹格子、彩色按钮的配方是按游戏数据在编译期算好的，不随这些变量变化。
+
 在 Nuxt 中使用时，在 `.client.ts` 插件里注册，组件依赖浏览器环境。
 
 ## 本地开发
@@ -38,10 +73,12 @@ createApp(App).use(Zui, { isBold: true }).mount('#app')
 ```bash
 npm install
 npm run dev        # 文档站
-npm run build:lib  # 构建 npm 包，输出到 lib/
+npm run build:lib  # 构建 npm 包，输出到 lib/，类型声明从源码生成到 types/
+npm run typecheck  # 类型检查
+npm test           # 组件测试（Vitest 浏览器模式 + axe-core），第一次先跑 npx playwright install chromium
 ```
 
-源码中组件之间通过 `zui` 和 `@src` 两个别名互相引用，配置见 `vite.config.js`。
+源码是 TypeScript，组件之间通过 `zui` 和 `@src` 两个别名互相引用，配置见 `vite.config.js` 和 `tsconfig.json`。
 
 ## 参与贡献
 

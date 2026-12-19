@@ -40,8 +40,8 @@
   </div>
 </template>
 
-<script setup>
-import { ref, computed, onBeforeUnmount } from 'vue'
+<script setup lang="ts">
+import { ref, computed, onBeforeUnmount, type PropType } from 'vue'
 import Tooltip from '../tooltip'
 
 defineOptions({
@@ -63,13 +63,13 @@ const props = defineProps({
     default: 1
   },
   tooltip: {
-    type: [Boolean, Function]
+    type: [Boolean, Function] as PropType<boolean | ((value: number) => string | number)>
   },
   showValue: Boolean,
   ariaLabel: String
 })
 
-const slider = ref(null)
+const slider = ref<HTMLElement | null>(null)
 const dragging = ref(false)
 const pressed = ref(false)
 const keyboardActive = ref(false)
@@ -91,21 +91,25 @@ const precision = computed(() => Math.max(...[props.max, props.min, props.step].
   const [, decimal] = `${item}`.split('.')
   return decimal ? decimal.length : 0
 })))
-const emit = defineEmits(['change', 'input'])
+const emit = defineEmits<{
+  change: [value: number]
+  input: [value: number]
+}>()
 
-const clampValue = (value) => {
+const clampValue = (value: number) => {
   const stepped = props.min + Math.round((value - props.min) / props.step) * props.step
   const clamped = Math.min(props.max, Math.max(props.min, stepped))
   return +clamped.toFixed(precision.value)
 }
-const setValue = (value) => {
+const setValue = (value: number) => {
   const next = clampValue(value)
   if (next === modelValue.value) return false
   modelValue.value = next
   emit('input', next)
   return true
 }
-const setPosition = (clientX) => {
+const setPosition = (clientX: number) => {
+  if (!slider.value) return
   const rect = slider.value.getBoundingClientRect()
   let percent = (clientX - rect.left) / rect.width * 100
   if (percent < 0) percent = 0
@@ -113,23 +117,24 @@ const setPosition = (clientX) => {
   setValue(props.min + Math.round(steps.value * percent / 100) * props.step)
 }
 
-let captureTarget = null
-let startValue = null
-const onRailDown = (e) => {
+let captureTarget: HTMLElement | null = null
+let startValue: number | null = null
+const onRailDown = (e: PointerEvent) => {
   if (props.disabled) return
   if (e.button > 0) return
   e.preventDefault()
   startValue = modelValue.value
   pressed.value = true
   setPosition(e.clientX)
-  captureTarget = e.currentTarget
-  captureTarget.setPointerCapture?.(e.pointerId)
-  captureTarget.addEventListener('pointermove', onDragging)
-  captureTarget.addEventListener('pointerup', onDragEnd)
-  captureTarget.addEventListener('pointercancel', onDragEnd)
-  slider.value?.querySelector('.z-slider__handle')?.focus({ preventScroll: true, focusVisible: false })
+  const target = e.currentTarget as HTMLElement
+  captureTarget = target
+  target.setPointerCapture?.(e.pointerId)
+  target.addEventListener('pointermove', onDragging)
+  target.addEventListener('pointerup', onDragEnd)
+  target.addEventListener('pointercancel', onDragEnd)
+  slider.value?.querySelector<HTMLElement>('.z-slider__handle')?.focus({ preventScroll: true, focusVisible: false } as FocusOptions)
 }
-const onDragging = (e) => {
+const onDragging = (e: PointerEvent) => {
   dragging.value = true
   setPosition(e.clientX)
 }
@@ -148,13 +153,13 @@ const onDragEnd = () => {
   startValue = null
 }
 
-const onFocus = (e) => {
-  keyboardActive.value = e.target.matches?.(':focus-visible') ?? false
+const onFocus = (e: FocusEvent) => {
+  keyboardActive.value = (e.target as HTMLElement | null)?.matches?.(':focus-visible') ?? false
 }
-const onKeydown = (e) => {
+const onKeydown = (e: KeyboardEvent) => {
   if (props.disabled) return
   const big = Math.max(props.step, (props.max - props.min) / 10)
-  const map = {
+  const map: Record<string, number> = {
     ArrowLeft: -props.step,
     ArrowDown: -props.step,
     ArrowRight: props.step,
@@ -162,8 +167,9 @@ const onKeydown = (e) => {
     PageDown: -big,
     PageUp: big
   }
-  let next
-  if (e.key in map) next = modelValue.value + map[e.key]
+  let next: number
+  const delta = map[e.key]
+  if (delta !== undefined) next = modelValue.value + delta
   else if (e.key === 'Home') next = props.min
   else if (e.key === 'End') next = props.max
   else return

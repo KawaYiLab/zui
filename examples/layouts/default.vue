@@ -270,7 +270,7 @@ const toggleMenu = () => {
     align-items: center;
     &-item {
       margin-left: 10px;
-      border-radius: $--round-border-radius;
+      border-radius: $z-round-border-radius;
       .github:has(.nav-icon) {
         padding-left: 58px;
       }

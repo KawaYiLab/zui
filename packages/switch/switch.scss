@@ -1,160 +1,163 @@
-$sw-h: 34px;
-@function sw-u($n) {
-  @return z-u($n, btn78, $sw-h);
-}
-$sw-ease-knob-on: cubic-bezier(0.333, 1.08, 0.667, 1);
-$sw-ease-knob-off: cubic-bezier(0.333, 0.63, 0.667, 1);
+@layer zui {
 
-.z-switch {
-  display: inline-block;
-  vertical-align: middle;
-  position: relative;
-  box-sizing: border-box;
-  width: 85px;
-  height: $sw-h;
-  border: 0;
-  border-radius: $--round-border-radius;
-  background: $--z-black;
-  cursor: pointer;
-  user-select: none;
-  @include touch-friendly;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: sw-u(3);
-    border-radius: inherit;
-    background: z-asset('choice/switch-track-bevel.png') 0 0 / 100% 100% no-repeat;
-    box-shadow: inset 0 0 0 sw-u(2.5) #222;
-    pointer-events: none;
+  $sw-h: 34px;
+  @function sw-u($n) {
+    @return z-u($n, btn78, $sw-h);
   }
+  $sw-ease-knob-on: cubic-bezier(0.333, 1.08, 0.667, 1);
+  $sw-ease-knob-off: cubic-bezier(0.333, 0.63, 0.667, 1);
 
-  &__track {
-    position: absolute;
-    top: sw-u(18);
-    right: sw-u(20);
-    bottom: sw-u(18);
-    left: sw-u(18);
-    border-radius: $--round-border-radius;
-    background-color: $--z-switch-off;
-    box-shadow: 0 0 0 sw-u(5) $--z-black;
-    pointer-events: none;
-    transition: background-color 50ms $--z-ease-unity;
-  }
+  .z-switch {
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    box-sizing: border-box;
+    width: 85px;
+    height: $sw-h;
+    border: 0;
+    border-radius: var(--z-round-border-radius);
+    background: var(--z-black);
+    cursor: pointer;
+    user-select: none;
+    @include touch-friendly;
 
-  &__label {
-    position: absolute;
-    top: 50%;
-    translate: -50% -50%;
-    color: $--z-black;
-    font-family: $--z-font-impact;
-    font-weight: 400;
-    font-style: normal;
-    font-stretch: condensed;
-    line-height: 1;
-    letter-spacing: 0;
-    white-space: nowrap;
-    pointer-events: none;
-    &--on {
-      left: sw-u(76.5);
-      font-size: sw-u(34);
-      opacity: 0;
-      transition: opacity 67ms cubic-bezier(0.333, 0.68, 0.667, 1) 50ms;
-    }
-    &--off {
-      left: sw-u(118.5);
-      font-size: sw-u(30);
-      opacity: 1;
-      transition: opacity 83ms cubic-bezier(0.333, 0.93, 0.667, 1) 83ms;
-    }
-  }
-
-  &__handle {
-    position: absolute;
-    left: sw-u(9);
-    top: sw-u(13);
-    width: sw-u(52);
-    height: sw-u(52);
-    border-radius: 50%;
-    background: $--z-black;
-    pointer-events: none;
-    transition: transform 117ms $sw-ease-knob-off 50ms;
     &::before {
       content: '';
       position: absolute;
-      inset: sw-u(5);
-      background: z-asset('knob.png') 0 0 / 100% 100% no-repeat;
-      transition: filter $--z-tint-fade linear;
+      inset: sw-u(3);
+      border-radius: inherit;
+      background: z-asset('choice/switch-track-bevel.png') 0 0 / 100% 100% no-repeat;
+      box-shadow: inset 0 0 0 sw-u(2.5) #222;
+      pointer-events: none;
     }
-  }
 
-  &.is-checked {
-    > .z-switch__track {
-      background-color: $--z-switch-on;
-      transition: background-color 83ms $--z-ease-unity 50ms;
+    &__track {
+      position: absolute;
+      top: sw-u(18);
+      right: sw-u(20);
+      bottom: sw-u(18);
+      left: sw-u(18);
+      border-radius: var(--z-round-border-radius);
+      background-color: var(--z-switch-off);
+      box-shadow: 0 0 0 sw-u(5) var(--z-black);
+      pointer-events: none;
+      transition: background-color 50ms var(--z-ease-unity);
     }
-    > .z-switch__label--on {
-      opacity: 1;
-      transition: opacity 83ms cubic-bezier(0.333, 0.857, 0.667, 1) 50ms;
-    }
-    > .z-switch__label--off {
-      opacity: 0;
-      transition: opacity 83ms cubic-bezier(0.333, 0.97, 0.667, 1);
-    }
-    > .z-switch__handle {
-      transform: translateX(sw-u(125));
-      transition: transform 167ms $sw-ease-knob-on;
-    }
-  }
 
-  &:not(.is-disabled) {
-    @include hover {
-      > .z-switch__handle::before {
-        filter: brightness($--z-tint-hover);
+    &__label {
+      position: absolute;
+      top: 50%;
+      translate: -50% -50%;
+      color: var(--z-black);
+      font-family: var(--z-font-impact);
+      font-weight: 400;
+      font-style: normal;
+      font-stretch: condensed;
+      line-height: 1;
+      letter-spacing: 0;
+      white-space: nowrap;
+      pointer-events: none;
+      &--on {
+        left: sw-u(76.5);
+        font-size: sw-u(34);
+        opacity: 0;
+        transition: opacity 67ms cubic-bezier(0.333, 0.68, 0.667, 1) 50ms;
+      }
+      &--off {
+        left: sw-u(118.5);
+        font-size: sw-u(30);
+        opacity: 1;
+        transition: opacity 83ms cubic-bezier(0.333, 0.93, 0.667, 1) 83ms;
       }
     }
-    &:active > .z-switch__handle::before {
-      filter: brightness($--z-tint-pressed);
-    }
-  }
-  &.is-disabled {
-    cursor: not-allowed;
-    > .z-switch__handle::before {
-      filter: brightness($--z-dim-knob);
-    }
-  }
 
-  &__input {
-    opacity: 0;
-    outline: none;
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    margin: 0;
-    pointer-events: none;
-  }
-  &__focus {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-  }
-  &__input:focus-visible ~ .z-switch__focus {
-    @include z-light-ring(z-snap(sw-u(6)));
-    @include z-focus-forced-colors;
-  }
+    &__handle {
+      position: absolute;
+      left: sw-u(9);
+      top: sw-u(13);
+      width: sw-u(52);
+      height: sw-u(52);
+      border-radius: 50%;
+      background: var(--z-black);
+      pointer-events: none;
+      transition: transform 117ms $sw-ease-knob-off 50ms;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: sw-u(5);
+        background: z-asset('knob.png') 0 0 / 100% 100% no-repeat;
+        transition: filter var(--z-tint-fade) linear;
+      }
+    }
 
-  @include reduced-motion {
-    > .z-switch__track,
-    > .z-switch__label,
-    > .z-switch__handle,
-    &.is-checked > .z-switch__track,
-    &.is-checked > .z-switch__label,
-    &.is-checked > .z-switch__handle {
-      transition: none;
+    &.is-checked {
+      > .z-switch__track {
+        background-color: var(--z-switch-on);
+        transition: background-color 83ms var(--z-ease-unity) 50ms;
+      }
+      > .z-switch__label--on {
+        opacity: 1;
+        transition: opacity 83ms cubic-bezier(0.333, 0.857, 0.667, 1) 50ms;
+      }
+      > .z-switch__label--off {
+        opacity: 0;
+        transition: opacity 83ms cubic-bezier(0.333, 0.97, 0.667, 1);
+      }
+      > .z-switch__handle {
+        transform: translateX(sw-u(125));
+        transition: transform 167ms $sw-ease-knob-on;
+      }
+    }
+
+    &:not(.is-disabled) {
+      @include hover {
+        > .z-switch__handle::before {
+          filter: brightness(var(--z-tint-hover));
+        }
+      }
+      &:active > .z-switch__handle::before {
+        filter: brightness(var(--z-tint-pressed));
+      }
+    }
+    &.is-disabled {
+      cursor: not-allowed;
+      > .z-switch__handle::before {
+        filter: brightness(var(--z-dim-knob));
+      }
+    }
+
+    &__input {
+      opacity: 0;
+      outline: none;
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+      pointer-events: none;
+    }
+    &__focus {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    &__input:focus-visible ~ .z-switch__focus {
+      @include z-light-ring(z-snap(sw-u(6)));
+      @include z-focus-forced-colors;
+    }
+
+    @include reduced-motion {
+      > .z-switch__track,
+      > .z-switch__label,
+      > .z-switch__handle,
+      &.is-checked > .z-switch__track,
+      &.is-checked > .z-switch__label,
+      &.is-checked > .z-switch__handle {
+        transition: none;
+      }
     }
   }
 }

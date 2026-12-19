@@ -1,10 +1,13 @@
+@import 'zui/theme/tokens.scss';
 @import 'zui/theme/reset.scss';
 @import 'zui/theme/icon.css';
 @import 'zui/theme/animation.scss';
 
-.is-bold {
-  font-weight: bold;
-}
-.is-italic {
-  font-style: italic;
+@layer zui {
+  .is-bold {
+    font-weight: bold;
+  }
+  .is-italic {
+    font-style: italic;
+  }
 }

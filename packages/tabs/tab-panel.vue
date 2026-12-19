@@ -12,9 +12,9 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, inject, computed, onUnmounted, reactive, useSlots, onMounted, watch, getCurrentInstance } from 'vue'
-import { tabsContextKey } from './constants'
+import { tabsContextKey, type TabPanelEntry } from './constants'
 import { generateId } from '@src/utils'
 
 defineOptions({
@@ -28,7 +28,7 @@ const props = defineProps({
   disabled: Boolean,
   lazy: Boolean
 })
-const tabs = inject(tabsContextKey)
+const tabs = inject(tabsContextKey)!
 const name = computed(() => props.name ?? generateId())
 const isActive = computed(() => {
   return tabs.active.value === name.value
@@ -37,10 +37,10 @@ const loaded = ref(isActive.value)
 watch(isActive, (value) => {
   if (value) loaded.value = true
 })
-const instance = getCurrentInstance()
-const panel = reactive({
+const instance = getCurrentInstance()!
+const panel: TabPanelEntry = reactive({
   uid: instance.uid,
-  getEl: () => instance.vnode.el,
+  getEl: () => (instance.vnode.el as Node | null),
   slots,
   props,
   name,

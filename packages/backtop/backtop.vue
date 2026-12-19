@@ -16,8 +16,8 @@
   </Transition>
 </template>
 
-<script setup>
-import { ref, watch } from 'vue'
+<script setup lang="ts">
+import { ref, watch, type PropType } from 'vue'
 import { useZenless } from 'zui/index'
 import { translate } from '@src/utils/locale'
 
@@ -26,7 +26,7 @@ defineOptions({
 })
 
 const props = defineProps({
-  target: Object,
+  target: Object as PropType<HTMLElement | null>,
   visibleHeight: {
     type: Number,
     default: 200
@@ -53,10 +53,10 @@ const handleTargetScroll = () => {
   }
 }
 
-const isDocumentTarget = (target) =>
+const isDocumentTarget = (target: HTMLElement) =>
   target === document.documentElement || target === document.body
 
-const observeDocument = (onCleanup) => {
+const observeDocument = (onCleanup: (fn: () => void) => void) => {
   const marker = document.createElement('div')
   marker.setAttribute('aria-hidden', 'true')
   marker.style.cssText = `position:absolute;top:${props.visibleHeight}px;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden`
@@ -99,45 +99,47 @@ const handleBacktopClick = () => {
 </script>
 
 <style scoped lang="scss">
-.z-backtop {
-  position: fixed;
-  right: 60px;
-  bottom: 40px;
-  z-index: 10;
-}
-.z-backtop :deep(.z-button__icon.z-icon-g-arrow-flat-top) {
-  width: 28px;
-  height: 8px;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-}
-.z-backtop-enter-active {
-  transition: opacity $--duration-base ease-out,
-              translate $--duration-slow $--ease-spring,
-              scale $--duration-slow $--ease-spring;
-}
-.z-backtop-leave-active {
-  transition: opacity $--duration-fast $--ease-in,
-              scale $--duration-fast $--ease-in;
-}
-.z-backtop-enter-from {
-  opacity: 0;
-  translate: 0 16px;
-  scale: 0.6;
-}
-.z-backtop-leave-to {
-  opacity: 0;
-  scale: 0.6;
-}
-@include reduced-motion {
-  .z-backtop-enter-active,
-  .z-backtop-leave-active {
-    transition: opacity $--duration-fast linear;
+@layer zui {
+  .z-backtop {
+    position: fixed;
+    right: 60px;
+    bottom: 40px;
+    z-index: 10;
   }
-  .z-backtop-enter-from,
+  .z-backtop :deep(.z-button__icon.z-icon-g-arrow-flat-top) {
+    width: 28px;
+    height: 8px;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+  .z-backtop-enter-active {
+    transition: opacity $z-duration-base ease-out,
+                translate $z-duration-slow $z-ease-spring,
+                scale $z-duration-slow $z-ease-spring;
+  }
+  .z-backtop-leave-active {
+    transition: opacity $z-duration-fast $z-ease-in,
+                scale $z-duration-fast $z-ease-in;
+  }
+  .z-backtop-enter-from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.6;
+  }
   .z-backtop-leave-to {
-    translate: none;
-    scale: none;
+    opacity: 0;
+    scale: 0.6;
+  }
+  @include reduced-motion {
+    .z-backtop-enter-active,
+    .z-backtop-leave-active {
+      transition: opacity var(--z-duration-fast) linear;
+    }
+    .z-backtop-enter-from,
+    .z-backtop-leave-to {
+      translate: none;
+      scale: none;
+    }
   }
 }
 </style>

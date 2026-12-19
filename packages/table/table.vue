@@ -12,7 +12,7 @@
           <th :class="['z-table__cell', alignClass(item)]" v-for="(item, col) of columns" :key="col">
             <cell
               :column="item.props"
-              :render="item.children?.header"
+              :render="colSlot(item, 'header')"
             >{{ item.props?.label }}</cell>
           </th>
         </tr>
@@ -27,8 +27,8 @@
               :row="row"
               :column="item.props"
               :index="index"
-              :render="item.children?.default"
-            >{{ row[item.props?.prop] }}</cell>
+              :render="colSlot(item, 'default')"
+            >{{ row[colProp(item)] }}</cell>
           </td>
         </tr>
         <tr v-if="!data || data.length === 0" class="z-table__row">
@@ -42,8 +42,8 @@
   </div>
 </template>
 
-<script setup>
-import { shallowRef, useSlots, computed, watchEffect, onBeforeUpdate, Fragment, Comment } from 'vue'
+<script setup lang="ts">
+import { shallowRef, useSlots, computed, watchEffect, onBeforeUpdate, Fragment, Comment, type PropType, type VNode } from 'vue'
 import { useZenless } from 'zui/index'
 import { zhCn } from 'zui/locale/index'
 import Cell from './cell'
@@ -54,7 +54,7 @@ defineOptions({
 
 const zenless = useZenless()
 defineProps({
-  data: Array,
+  data: Array as PropType<Record<string, unknown>[]>,
   border: {
     type: Boolean,
     default: true
@@ -65,23 +65,30 @@ defineProps({
 const slots = useSlots()
 const defaultEmptyText = computed(() => zenless?.locale?.data?.table?.empty || zhCn.data.table.empty)
 
-const collectColumns = (nodes, out = []) => {
-  for (const v of nodes || []) {
+const collectColumns = (nodes: unknown[] | undefined, out: VNode[] = []): VNode[] => {
+  for (const node of nodes || []) {
+    const v = node as VNode | null
     if (!v || v.type === Comment) continue
     if (v.type === Fragment && Array.isArray(v.children)) collectColumns(v.children, out)
-    else if (v.type?.name === 'ZTableColumn') out.push(v)
+    else if ((v.type as { name?: string } | undefined)?.name === 'ZTableColumn') out.push(v)
   }
   return out
 }
 const readColumns = () => collectColumns(slots.default?.())
-const columns = shallowRef([])
+const columns = shallowRef<VNode[]>([])
 watchEffect(() => {
   columns.value = readColumns()
 })
 onBeforeUpdate(() => {
   columns.value = readColumns()
 })
-const alignClass = (item) => {
+const colProp = (item: VNode): string => String(item.props?.prop ?? '')
+const colSlot = (item: VNode, name: 'header' | 'default') => {
+  const children = item.children
+  if (!children || typeof children !== 'object' || Array.isArray(children)) return undefined
+  return (children as Record<string, unknown>)[name] as ((props: object) => VNode[]) | undefined
+}
+const alignClass = (item: VNode) => {
   const align = item.props?.align
   return align === 'left' || align === 'right' ? `is-${align}` : undefined
 }

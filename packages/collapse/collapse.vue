@@ -4,9 +4,9 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { provide, ref, toRef, watchEffect } from 'vue'
-import { collapseContextKey } from './constants'
+import { collapseContextKey, type CollapseName } from './constants'
 
 defineOptions({
   name: 'ZCollapse'
@@ -16,12 +16,10 @@ const props = defineProps({
   accordion: Boolean,
   plain: Boolean
 })
-const modelValue = defineModel({
-  type: [String, Number, Array]
-})
+const modelValue = defineModel<CollapseName | CollapseName[] | null>()
 const emit = defineEmits(['change'])
 
-const activeItems = ref([])
+const activeItems = ref<CollapseName[]>([])
 
 watchEffect(() => {
   const { value } = modelValue
@@ -34,7 +32,7 @@ watchEffect(() => {
   }
 })
 
-const handleItemClick = (name) => {
+const handleItemClick = (name: CollapseName) => {
   let items = [...activeItems.value]
   const index = items.indexOf(name)
   if (index > -1) {

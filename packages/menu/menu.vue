@@ -14,7 +14,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, provide } from 'vue'
 import { menuContextKey } from './constants'
 
@@ -28,33 +28,31 @@ defineProps({
     default: 'center'
   }
 })
-const modelValue = defineModel({
-  type: [String, Number]
-})
+const modelValue = defineModel<string | number>()
 const emit = defineEmits(['change'])
 
-const handleItemClick = (name) => {
+const handleItemClick = (name: string | number) => {
   if (modelValue.value === name) return
   modelValue.value = name
   emit('change', name)
 }
 
-const contentRef = ref(null)
-const onKeydown = (event) => {
+const contentRef = ref<HTMLElement | null>(null)
+const onKeydown = (event: KeyboardEvent) => {
   const keys = ['ArrowDown', 'ArrowUp', 'Home', 'End']
   if (!keys.includes(event.key)) return
   const content = contentRef.value
   if (!content) return
-  const items = Array.from(content.querySelectorAll('.z-menu__item:not(.is-disabled)'))
+  const items = Array.from(content.querySelectorAll<HTMLElement>('.z-menu__item:not(.is-disabled)'))
   if (!items.length) return
   event.preventDefault()
-  const current = items.indexOf(document.activeElement)
-  let index
+  const current = items.indexOf(document.activeElement as HTMLElement)
+  let index: number
   if (event.key === 'Home') index = 0
   else if (event.key === 'End') index = items.length - 1
   else if (event.key === 'ArrowDown') index = current < 0 ? 0 : Math.min(current + 1, items.length - 1)
   else index = current < 0 ? items.length - 1 : Math.max(current - 1, 0)
-  items[index].focus()
+  items[index]?.focus()
 }
 
 provide(menuContextKey, {

@@ -1,260 +1,262 @@
-$zb-hint-cols: 13;
-$zb-hint-rows: 5;
-$zb-hint-frames: 60;
-$zb-hint-step: 1.1111111111%;
+@layer zui {
+  $zb-hint-cols: 13;
+  $zb-hint-rows: 5;
+  $zb-hint-frames: 60;
+  $zb-hint-step: 1.1111111111%;
 
-$zb-types: (
-  primary: $--color-primary,
-  success: $--color-success,
-  info: $--color-info,
-  warning: $--color-warning,
-  danger: $--color-danger,
-  ether: $--color-ether,
-  fire: $--color-fire,
-  electric: $--color-electric,
-  ice: $--color-ice,
-  physical: $--color-physical,
-);
+  $zb-types: (
+    primary: $z-color-primary,
+    success: $z-color-success,
+    info: $z-color-info,
+    warning: $z-color-warning,
+    danger: $z-color-danger,
+    ether: $z-color-ether,
+    fire: $z-color-fire,
+    electric: $z-color-electric,
+    ice: $z-color-ice,
+    physical: $z-color-physical,
+  );
 
-$zb-new-cols: 6;
-$zb-new-rows: 15;
-$zb-new-step: 1.1111111111%;
+  $zb-new-cols: 6;
+  $zb-new-rows: 15;
+  $zb-new-step: 1.1111111111%;
 
-.z-badge {
-  display: inline-flex;
-  position: relative;
-  --zb-bg: #{$--z-count};
-  --zb-fg: #{$--color-black};
-  &__content {
-    position: absolute;
-    top: -7px;
-    right: -7px;
-    z-index: 1;
-    box-sizing: content-box;
-    height: 18px;
-    min-width: 12px;
-    padding: 0 3px;
-    border: 2px solid $--color-black;
-    border-radius: $--round-border-radius;
-    background: var(--zb-bg);
-    color: var(--zb-fg);
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 18px;
-    letter-spacing: 0;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-    white-space: nowrap;
-    --zb-rise: 10px;
-    &.is-bump {
-      animation: z_ani_badge_popup 333ms linear 1 both, z_ani_badge_flash 333ms linear 1;
-    }
-  }
-  @each $t, $c in $zb-types {
-    &--#{$t} {
-      --zb-bg: #{$c};
-      --z-badge-color: #{$c};
-    }
-  }
-  &--primary {
-    --zb-fg: #{$--color-white};
-  }
-  &--default,
-  &--danger {
-    --z-badge-color: #ff0000;
-  }
-
-  &--dot>.z-badge__content {
-    top: -4px;
-    right: -4px;
-    width: 18px;
-    height: 16px;
-    min-width: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    --zb-rise: 8px;
-    --zb-cell: 22.5px;
-    &::before,
-    &::after {
-      content: '';
+  .z-badge {
+    display: inline-flex;
+    position: relative;
+    --zb-bg: var(--z-count);
+    --zb-fg: var(--z-color-black);
+    &__content {
       position: absolute;
-      left: -2.1px;
-      top: -3.15px;
-      width: var(--zb-cell);
-      height: var(--zb-cell);
-      background-color: var(--zb-shape);
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-      -webkit-mask-size: calc(var(--zb-cell) * #{$zb-hint-cols}) calc(var(--zb-cell) * #{$zb-hint-rows});
-      mask-size: calc(var(--zb-cell) * #{$zb-hint-cols}) calc(var(--zb-cell) * #{$zb-hint-rows});
-      -webkit-mask-position: 0 0;
-      mask-position: 0 0;
-      animation: z_ani_badge_hint 1.5s steps(1, end) infinite;
-      forced-color-adjust: none;
-    }
-    &::before {
-      --zb-shape: #{$--color-black};
-      -webkit-mask-image: z-asset('display/badge-hint-sheet-shape.webp');
-      mask-image: z-asset('display/badge-hint-sheet-shape.webp');
-    }
-    &::after {
-      --zb-shape: var(--z-badge-color, #ff0000);
-      -webkit-mask-image: z-asset('display/badge-hint-sheet-fill.webp');
-      mask-image: z-asset('display/badge-hint-sheet-fill.webp');
-    }
-    &.is-bump {
-      animation: z_ani_badge_popup 333ms linear 1 both;
-      &::before,
-      &::after {
-        animation: z_ani_badge_hint 1.5s steps(1, end) infinite, z_ani_badge_flash_shape 333ms linear 1;
+      top: -7px;
+      right: -7px;
+      z-index: 1;
+      box-sizing: content-box;
+      height: 18px;
+      min-width: 12px;
+      padding: 0 3px;
+      border: 2px solid var(--z-color-black);
+      border-radius: var(--z-round-border-radius);
+      background: var(--zb-bg);
+      color: var(--zb-fg);
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 18px;
+      letter-spacing: 0;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      white-space: nowrap;
+      --zb-rise: 10px;
+      &.is-bump {
+        animation: z_ani_badge_popup 333ms linear 1 both, z_ani_badge_flash 333ms linear 1;
       }
     }
-  }
-
-  &--new>.z-badge__content {
-    top: -4px;
-    right: 0;
-    width: 37.6px;
-    height: 13.8px;
-    min-width: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    font-size: 10px;
-    line-height: 1;
-    --zb-new-w: 45.1px;
-    --zb-new-h: 22.6px;
-    animation: z_ani_badge_new_move 333ms $--z-ease-unity 1 both, z_ani_badge_new_fade $--z-fade-duration $--z-ease-unity 1 both;
-    &::before {
-      content: '';
-      position: absolute;
-      left: -3.6px;
-      top: -4.8px;
-      width: var(--zb-new-w);
-      height: var(--zb-new-h);
-      background: z-asset('display/badge-new-sheet.webp') 0 0 / calc(var(--zb-new-w) * #{$zb-new-cols}) calc(var(--zb-new-h) * #{$zb-new-rows}) no-repeat;
-      animation: z_ani_badge_new_sheet 1.5s steps(1, end) infinite;
-      forced-color-adjust: none;
+    @each $t, $c in $zb-types {
+      &--#{$t} {
+        --zb-bg: #{$c};
+        --z-badge-color: #{$c};
+      }
     }
-    >.z-badge__letter {
-      opacity: 0;
+    &--primary {
+      --zb-fg: var(--z-color-white);
     }
-  }
-
-  @include reduced-motion {
-    &__content.is-bump,
-    &--dot>.z-badge__content::before,
-    &--dot>.z-badge__content::after,
-    &--new>.z-badge__content,
-    &--new>.z-badge__content::before {
-      animation: none;
+    &--default,
+    &--danger {
+      --z-badge-color: #ff0000;
     }
-  }
-}
 
-@keyframes z_ani_badge_popup {
-  0% {
-    opacity: 0;
-    translate: 0 var(--zb-rise);
-  }
-  5% {
-    opacity: 1;
-    translate: 0 var(--zb-rise);
-    animation-timing-function: cubic-bezier(0.333, 0.558, 0.667, 0.877);
-  }
-  45% {
-    translate: 0 calc(var(--zb-rise) * 0.21);
-    animation-timing-function: cubic-bezier(0.333, 0.642, 0.667, 1);
-  }
-  100% {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-@keyframes z_ani_badge_hint {
-  @for $row from 0 to $zb-hint-rows {
-    @for $col from 0 to $zb-hint-cols {
-      $i: $row * $zb-hint-cols + $col;
-      @if $i < $zb-hint-frames {
-        #{$i * $zb-hint-step} {
-          -webkit-mask-position: calc(var(--zb-cell) * #{-$col}) calc(var(--zb-cell) * #{-$row});
-          mask-position: calc(var(--zb-cell) * #{-$col}) calc(var(--zb-cell) * #{-$row});
+    &--dot>.z-badge__content {
+      top: -4px;
+      right: -4px;
+      width: 18px;
+      height: 16px;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      --zb-rise: 8px;
+      --zb-cell: 22.5px;
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        left: -2.1px;
+        top: -3.15px;
+        width: var(--zb-cell);
+        height: var(--zb-cell);
+        background-color: var(--zb-shape);
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-size: calc(var(--zb-cell) * #{$zb-hint-cols}) calc(var(--zb-cell) * #{$zb-hint-rows});
+        mask-size: calc(var(--zb-cell) * #{$zb-hint-cols}) calc(var(--zb-cell) * #{$zb-hint-rows});
+        -webkit-mask-position: 0 0;
+        mask-position: 0 0;
+        animation: z_ani_badge_hint 1.5s steps(1, end) infinite;
+        forced-color-adjust: none;
+      }
+      &::before {
+        --zb-shape: var(--z-color-black);
+        -webkit-mask-image: z-asset('display/badge-hint-sheet-shape.webp');
+        mask-image: z-asset('display/badge-hint-sheet-shape.webp');
+      }
+      &::after {
+        --zb-shape: var(--z-badge-color, #ff0000);
+        -webkit-mask-image: z-asset('display/badge-hint-sheet-fill.webp');
+        mask-image: z-asset('display/badge-hint-sheet-fill.webp');
+      }
+      &.is-bump {
+        animation: z_ani_badge_popup 333ms linear 1 both;
+        &::before,
+        &::after {
+          animation: z_ani_badge_hint 1.5s steps(1, end) infinite, z_ani_badge_flash_shape 333ms linear 1;
         }
       }
     }
-  }
-  100% {
-    -webkit-mask-position: calc(var(--zb-cell) * -7) calc(var(--zb-cell) * -4);
-    mask-position: calc(var(--zb-cell) * -7) calc(var(--zb-cell) * -4);
-  }
-}
-@keyframes z_ani_badge_flash_shape {
-  0%, 10% {
-    background-color: #fff;
-    animation-timing-function: $--z-ease-unity;
-  }
-  15%, 20% {
-    background-color: var(--zb-shape);
-    animation-timing-function: $--z-ease-unity;
-  }
-  25%, 30% {
-    background-color: #fff;
-    animation-timing-function: $--z-ease-unity;
-  }
-  35%, 100% {
-    background-color: var(--zb-shape);
-  }
-}
-@keyframes z_ani_badge_flash {
-  0%, 10% {
-    background-color: #fff;
-    border-color: #fff;
-    animation-timing-function: $--z-ease-unity;
-  }
-  15%, 20% {
-    background-color: var(--zb-bg);
-    border-color: $--color-black;
-    animation-timing-function: $--z-ease-unity;
-  }
-  25%, 30% {
-    background-color: #fff;
-    border-color: #fff;
-    animation-timing-function: $--z-ease-unity;
-  }
-  35%, 100% {
-    background-color: var(--zb-bg);
-    border-color: $--color-black;
-  }
-}
-@keyframes z_ani_badge_new_move {
-  from {
-    translate: 10px 0;
-  }
-  to {
-    translate: 0 0;
-  }
-}
-@keyframes z_ani_badge_new_fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes z_ani_badge_new_sheet {
-  @for $row from 0 to $zb-new-rows {
-    @for $col from 0 to $zb-new-cols {
-      #{($row * $zb-new-cols + $col) * $zb-new-step} {
-        background-position: calc(var(--zb-new-w) * #{-$col}) calc(var(--zb-new-h) * #{-$row});
+
+    &--new>.z-badge__content {
+      top: -4px;
+      right: 0;
+      width: 37.6px;
+      height: 13.8px;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      font-size: 10px;
+      line-height: 1;
+      --zb-new-w: 45.1px;
+      --zb-new-h: 22.6px;
+      animation: z_ani_badge_new_move 333ms var(--z-ease-unity) 1 both, z_ani_badge_new_fade var(--z-fade-duration) var(--z-ease-unity) 1 both;
+      &::before {
+        content: '';
+        position: absolute;
+        left: -3.6px;
+        top: -4.8px;
+        width: var(--zb-new-w);
+        height: var(--zb-new-h);
+        background: z-asset('display/badge-new-sheet.webp') 0 0 / calc(var(--zb-new-w) * #{$zb-new-cols}) calc(var(--zb-new-h) * #{$zb-new-rows}) no-repeat;
+        animation: z_ani_badge_new_sheet 1.5s steps(1, end) infinite;
+        forced-color-adjust: none;
+      }
+      >.z-badge__letter {
+        opacity: 0;
+      }
+    }
+
+    @include reduced-motion {
+      &__content.is-bump,
+      &--dot>.z-badge__content::before,
+      &--dot>.z-badge__content::after,
+      &--new>.z-badge__content,
+      &--new>.z-badge__content::before {
+        animation: none;
       }
     }
   }
-  100% {
-    background-position: calc(var(--zb-new-w) * -5) calc(var(--zb-new-h) * -14);
+
+  @keyframes z_ani_badge_popup {
+    0% {
+      opacity: 0;
+      translate: 0 var(--zb-rise);
+    }
+    5% {
+      opacity: 1;
+      translate: 0 var(--zb-rise);
+      animation-timing-function: cubic-bezier(0.333, 0.558, 0.667, 0.877);
+    }
+    45% {
+      translate: 0 calc(var(--zb-rise) * 0.21);
+      animation-timing-function: cubic-bezier(0.333, 0.642, 0.667, 1);
+    }
+    100% {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes z_ani_badge_hint {
+    @for $row from 0 to $zb-hint-rows {
+      @for $col from 0 to $zb-hint-cols {
+        $i: $row * $zb-hint-cols + $col;
+        @if $i < $zb-hint-frames {
+          #{$i * $zb-hint-step} {
+            -webkit-mask-position: calc(var(--zb-cell) * #{-$col}) calc(var(--zb-cell) * #{-$row});
+            mask-position: calc(var(--zb-cell) * #{-$col}) calc(var(--zb-cell) * #{-$row});
+          }
+        }
+      }
+    }
+    100% {
+      -webkit-mask-position: calc(var(--zb-cell) * -7) calc(var(--zb-cell) * -4);
+      mask-position: calc(var(--zb-cell) * -7) calc(var(--zb-cell) * -4);
+    }
+  }
+  @keyframes z_ani_badge_flash_shape {
+    0%, 10% {
+      background-color: #fff;
+      animation-timing-function: var(--z-ease-unity);
+    }
+    15%, 20% {
+      background-color: var(--zb-shape);
+      animation-timing-function: var(--z-ease-unity);
+    }
+    25%, 30% {
+      background-color: #fff;
+      animation-timing-function: var(--z-ease-unity);
+    }
+    35%, 100% {
+      background-color: var(--zb-shape);
+    }
+  }
+  @keyframes z_ani_badge_flash {
+    0%, 10% {
+      background-color: #fff;
+      border-color: #fff;
+      animation-timing-function: var(--z-ease-unity);
+    }
+    15%, 20% {
+      background-color: var(--zb-bg);
+      border-color: var(--z-color-black);
+      animation-timing-function: var(--z-ease-unity);
+    }
+    25%, 30% {
+      background-color: #fff;
+      border-color: #fff;
+      animation-timing-function: var(--z-ease-unity);
+    }
+    35%, 100% {
+      background-color: var(--zb-bg);
+      border-color: var(--z-color-black);
+    }
+  }
+  @keyframes z_ani_badge_new_move {
+    from {
+      translate: 10px 0;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+  @keyframes z_ani_badge_new_fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes z_ani_badge_new_sheet {
+    @for $row from 0 to $zb-new-rows {
+      @for $col from 0 to $zb-new-cols {
+        #{($row * $zb-new-cols + $col) * $zb-new-step} {
+          background-position: calc(var(--zb-new-w) * #{-$col}) calc(var(--zb-new-h) * #{-$row});
+        }
+      }
+    }
+    100% {
+      background-position: calc(var(--zb-new-w) * -5) calc(var(--zb-new-h) * -14);
+    }
   }
 }

@@ -1,17 +1,19 @@
-:where([class^="z-"], [class*=" z-"]) {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer zui {
+  :where([class^="z-"], [class*=" z-"]) {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-:where([class^="z-"], [class*=" z-"]) *::before,
-:where([class^="z-"], [class*=" z-"]) *::after {
-  box-sizing: border-box;
-}
+  :where([class^="z-"], [class*=" z-"]) *::before,
+  :where([class^="z-"], [class*=" z-"]) *::after {
+    box-sizing: border-box;
+  }
 
-:is(button, input, textarea, select):where([class^="z-"], [class*=" z-"]),
-:where([class^="z-"], [class*=" z-"]) :is(button, input, textarea, select) {
-  font-family: inherit;
+  :is(button, input, textarea, select):where([class^="z-"], [class*=" z-"]),
+  :where([class^="z-"], [class*=" z-"]) :is(button, input, textarea, select) {
+    font-family: inherit;
+  }
 }
 
 @font-face {

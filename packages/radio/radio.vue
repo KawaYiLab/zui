@@ -46,10 +46,11 @@
   </label>
 </template>
 
-<script setup>
-import { computed, inject, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
-import { generateId } from '@src/utils'
-import { radioModes, radioShapes, radioGroupContextKey } from './constants'
+<script setup lang="ts">
+import { computed, inject, onBeforeUnmount, onMounted, ref, watch, watchEffect, type PropType } from 'vue'
+import type { ZenlessSize } from '@src/types'
+import { generateId, oneOf } from '@src/utils'
+import { radioModes, radioShapes, radioGroupContextKey, type RadioMode, type RadioShape, type RadioGroupValue, type RadioValue } from './constants'
 import { zenlessSizes } from '../constants'
 import { useZenless } from 'zui/index'
 
@@ -64,24 +65,24 @@ const props = defineProps({
   value: [String, Number],
   disabled: Boolean,
   size: {
-    type: String,
-    validator: (v) => zenlessSizes.includes(v)
+    type: String as PropType<ZenlessSize>,
+    validator: oneOf(zenlessSizes)
   },
   mode: {
-    type: String,
+    type: String as PropType<RadioMode>,
     default: 'radio',
-    validator: (v) => radioModes.includes(v)
+    validator: oneOf(radioModes)
   },
   name: String,
   shape: {
-    type: String,
+    type: String as PropType<RadioShape>,
     default: 'label',
-    validator: (v) => radioShapes.includes(v)
+    validator: oneOf(radioShapes)
   },
   indeterminate: Boolean,
   label: [String, Number]
 })
-const radioRef = ref(null)
+const radioRef = ref<HTMLInputElement | null>(null)
 const actualValue = computed(() => props.value ?? generateId())
 const radioSize = computed(() => (
   props.size || (radioGroup && radioGroup.props.size)
@@ -95,8 +96,8 @@ const groupCount = () => {
   return Array.isArray(v) ? v.length : 0
 }
 const isLimited = computed(() => (
-  !!radioGroup && ((radioGroup.props.min > 0 && groupCount() <= radioGroup.props.min && isChecked.value) || (
-    radioGroup.props.max > 0 && groupCount() >= radioGroup.props.max && !isChecked.value
+  !!radioGroup && ((radioGroup.props.min! > 0 && groupCount() <= radioGroup.props.min! && isChecked.value) || (
+    radioGroup.props.max! > 0 && groupCount() >= radioGroup.props.max! && !isChecked.value
   ))
 ))
 const isDisabled = computed(() => (
@@ -109,13 +110,13 @@ const isSegment = computed(() => !!radioGroup && isButtonShape.value && !isCheck
 const inputName = computed(() => props.name ?? radioGroup?.name)
 
 watchEffect(() => {
-  if (radioRef.value) radioRef.value.indeterminate = isCheckbox.value && !isChecked.value && props.indeterminate
+  if (radioRef.value) radioRef.value.indeterminate = isCheckbox.value && !isChecked.value && !!props.indeterminate
 })
 
-const rootRef = ref(null)
+const rootRef = ref<HTMLElement | null>(null)
 const segX = ref(0)
 const segStyle = computed(() => (isSegment.value ? { '--seg-x': `${segX.value}px` } : undefined))
-let segObserver = null
+let segObserver: ResizeObserver | null = null
 const measureSeg = () => {
   const el = rootRef.value
   const group = el?.parentElement
@@ -145,7 +146,7 @@ onBeforeUnmount(() => {
 
 const emit = defineEmits(['update:modelValue', 'change'])
 
-const modelValue = computed({
+const modelValue = computed<RadioGroupValue | undefined>({
   get() {
     if (radioGroup) {
       if (isCheckbox.value) {
@@ -156,10 +157,11 @@ const modelValue = computed({
     }
     return props.modelValue
   },
-  set(val) {
+  set(val: RadioGroupValue | undefined) {
     if (radioGroup) {
       if (isCheckbox.value) {
-        let checkedVal = [...(radioGroup.modelValue.value || [])]
+        const current = radioGroup.modelValue.value
+        const checkedVal: RadioValue[] = Array.isArray(current) ? [...current] : []
         if (val) {
           checkedVal.push(actualValue.value)
         } else {

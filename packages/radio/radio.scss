@@ -1,347 +1,351 @@
-$choice-sizes: (
-  default: (box: 18px, font: 14px, h: 30px, seg-font: 12px, pad: 18px),
-  extra: (box: 22px, font: 18px, h: 38px, seg-font: 15px, pad: 30px),
-  large: (box: 20px, font: 16px, h: 34px, seg-font: 14px, pad: 24px),
-  small: (box: 16px, font: 12px, h: 26px, seg-font: 12px, pad: 12px),
-  mini: (box: 14px, font: 12px, h: 22px, seg-font: 12px, pad: 12px),
-);
-$choice-gradient: linear-gradient(180deg, #6af308, #18a629);
+@use 'sass:map';
+@layer zui {
 
-.z-radio {
-  display: inline-flex;
-  align-items: center;
-  line-height: 1;
-  cursor: pointer;
-  color: $--z-text;
-  white-space: nowrap;
-  font-size: $--radio-font-size;
-  position: relative;
-  height: 40px;
-  padding-right: 30px;
-  @include touch-friendly;
+  $choice-sizes: (
+    default: (box: 18px, font: 14px, h: 30px, seg-font: 12px, pad: 18px),
+    extra: (box: 22px, font: 18px, h: 38px, seg-font: 15px, pad: 30px),
+    large: (box: 20px, font: 16px, h: 34px, seg-font: 14px, pad: 24px),
+    small: (box: 16px, font: 12px, h: 26px, seg-font: 12px, pad: 12px),
+    mini: (box: 14px, font: 12px, h: 22px, seg-font: 12px, pad: 12px),
+  );
+  $choice-gradient: linear-gradient(180deg, #6af308, #18a629);
 
-  &__original {
-    opacity: 0;
-    outline: none;
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    margin: 0;
-    pointer-events: none;
-  }
-
-  &__input {
-    --v: #{$--radio-input-size + 2px};
-    display: block;
-    flex: none;
+  .z-radio {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--z-text);
+    white-space: nowrap;
+    font-size: $z-radio-font-size;
     position: relative;
-    width: $--radio-input-size;
-    height: $--radio-input-size;
-    margin-right: 10px;
-    border-radius: 50%;
-    transition: filter $--z-tint-fade linear;
-    &::before {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      border-radius: 50%;
-      background: z-asset('choice/choice-ring.png') 0 0 / 100% 100% no-repeat;
-    }
-  }
-  &__dot {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: calc(var(--v) * 0.4167);
-    height: calc(var(--v) * 0.4167);
-    translate: -50% -50%;
-    border-radius: 50%;
-    background: z-asset('choice/choice-dot.png') 0 0 / 100% 100% no-repeat;
-  }
+    height: 40px;
+    padding-right: 30px;
+    @include touch-friendly;
 
-  &.is-checkbox > &__input {
-    border-radius: calc(var(--v) * 0.326 - 1px);
-    box-shadow: 0 0 0 1px $--z-black, inset 0 0 0 calc(var(--v) * 0.2043 - 1px) $--z-black;
-    &::before {
-      inset: 0;
-      border-radius: inherit;
-      padding: calc(var(--v) * 0.1348 - 1px);
-      background: $choice-gradient;
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    &__original {
+      opacity: 0;
+      outline: none;
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+      pointer-events: none;
     }
-  }
-  &__check {
-    --u: calc(var(--v) / 46);
-    position: absolute;
-    inset: -1px;
-    pointer-events: none;
-  }
-  &__bar {
-    position: absolute;
-    transform-origin: 50% 100%;
-    background: $--z-tick;
-    border-radius: 9999px;
-    &--lk, &--rk {
-      background: $--z-black;
-      border-radius: calc(var(--u) * 3.75);
+
+    &__input {
+      --v: #{$z-radio-input-size + 2px};
+      display: block;
+      flex: none;
+      position: relative;
+      width: $z-radio-input-size;
+      height: $z-radio-input-size;
+      margin-right: 10px;
+      border-radius: 50%;
+      transition: filter var(--z-tint-fade) linear;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: 50%;
+        background: z-asset('choice/choice-ring.png') 0 0 / 100% 100% no-repeat;
+      }
     }
-    &--lg { left: calc(var(--u) * (24.19 - 3.125)); top: calc(var(--u) * (35.5 - 19.36)); width: calc(var(--u) * 6.25); height: calc(var(--u) * 19.36); transform: rotate(-46deg); }
-    &--lk { left: calc(var(--u) * (25.49 - 5.625)); top: calc(var(--u) * (36.75 - 23.33)); width: calc(var(--u) * 11.25); height: calc(var(--u) * 23.33); transform: rotate(-46deg); }
-    &--rg { left: calc(var(--u) * (19.94 - 3.125)); top: calc(var(--u) * (36.09 - 29.31)); width: calc(var(--u) * 6.25); height: calc(var(--u) * 29.31); transform: rotate(39.65deg); }
-    &--rk { left: calc(var(--u) * (19.1 - 5.625)); top: calc(var(--u) * (37.11 - 33.47)); width: calc(var(--u) * 11.25); height: calc(var(--u) * 33.47); transform: rotate(39.65deg); }
-  }
-  &__minus {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: calc(var(--v) / 46 * 29);
-    height: calc(var(--v) / 46 * 11.25);
-    translate: -50% -50%;
-    background: $--z-black;
-    border-radius: calc(var(--v) / 46 * 3.75);
-    &::after {
-      content: '';
+    &__dot {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: calc(var(--v) * 0.52);
-      height: calc(var(--v) / 46 * 6.25);
+      width: calc(var(--v) * 0.4167);
+      height: calc(var(--v) * 0.4167);
       translate: -50% -50%;
-      background: $--z-tick;
+      border-radius: 50%;
+      background: z-asset('choice/choice-dot.png') 0 0 / 100% 100% no-repeat;
+    }
+
+    &.is-checkbox > &__input {
+      border-radius: calc(var(--v) * 0.326 - 1px);
+      box-shadow: 0 0 0 1px var(--z-black), inset 0 0 0 calc(var(--v) * 0.2043 - 1px) var(--z-black);
+      &::before {
+        inset: 0;
+        border-radius: inherit;
+        padding: calc(var(--v) * 0.1348 - 1px);
+        background: $choice-gradient;
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      }
+    }
+    &__check {
+      --u: calc(var(--v) / 46);
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+    }
+    &__bar {
+      position: absolute;
+      transform-origin: 50% 100%;
+      background: var(--z-tick);
       border-radius: 9999px;
-    }
-  }
-
-  &:not(.is-disabled):not(.is-button):active > &__input {
-    filter: brightness($--z-tint-pressed);
-  }
-  &.is-disabled {
-    cursor: not-allowed;
-  }
-  &.is-disabled:not(.is-button) > &__input,
-  &.is-disabled:not(.is-button) > &__label {
-    filter: brightness($--z-dim-overlay);
-  }
-  &__original:focus-visible ~ &__input {
-    @include z-focus-light($offset: 1px);
-  }
-
-  @each $name, $s in $choice-sizes {
-    @if $name != default {
-      &--#{$name} {
-        font-size: map-get($s, font);
-        > .z-radio__input {
-          --v: #{map-get($s, box) + 2px};
-          width: map-get($s, box);
-          height: map-get($s, box);
-        }
+      &--lk, &--rk {
+        background: var(--z-black);
+        border-radius: calc(var(--u) * 3.75);
       }
+      &--lg { left: calc(var(--u) * (24.19 - 3.125)); top: calc(var(--u) * (35.5 - 19.36)); width: calc(var(--u) * 6.25); height: calc(var(--u) * 19.36); transform: rotate(-46deg); }
+      &--lk { left: calc(var(--u) * (25.49 - 5.625)); top: calc(var(--u) * (36.75 - 23.33)); width: calc(var(--u) * 11.25); height: calc(var(--u) * 23.33); transform: rotate(-46deg); }
+      &--rg { left: calc(var(--u) * (19.94 - 3.125)); top: calc(var(--u) * (36.09 - 29.31)); width: calc(var(--u) * 6.25); height: calc(var(--u) * 29.31); transform: rotate(39.65deg); }
+      &--rk { left: calc(var(--u) * (19.1 - 5.625)); top: calc(var(--u) * (37.11 - 33.47)); width: calc(var(--u) * 11.25); height: calc(var(--u) * 33.47); transform: rotate(39.65deg); }
     }
-  }
-}
-
-@mixin choice-cap-mask($l, $lw, $r, $rw) {
-  $m: z-asset('choice/#{$l}.png') left top / #{$lw} 100% no-repeat,
-      z-asset('choice/#{$r}.png') right top / #{$rw} 100% no-repeat,
-      linear-gradient(#000 0 0) #{$lw - 1px} top / calc(100% - #{$lw + $rw} + 2px) 100% no-repeat;
-  -webkit-mask: $m;
-  mask: $m;
-}
-
-.z-radio.is-button {
-  padding-right: 10px;
-  &.is-segment { padding-right: 0; }
-  > .z-radio__label {
-    @include z-control-text;
-    position: relative;
-    isolation: isolate;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    white-space: nowrap;
-    color: $--z-text;
-    &::before {
-      content: '';
+    &__minus {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: -1;
-      box-sizing: border-box;
-      border: 1px solid $--z-black;
-      pointer-events: none;
-    }
-  }
-  &.is-checked > .z-radio__label {
-    color: $--z-on-light;
-    &::after {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      pointer-events: none;
-      @include z-light;
-    }
-  }
-  @media (forced-colors: active) {
-    &.is-checked > .z-radio__label {
-      forced-color-adjust: none;
-    }
-  }
-  &:not(.is-disabled):not(.is-checked):active > .z-radio__label {
-    color: $--z-text-pressed;
-  }
-  &.is-disabled > .z-radio__label {
-    color: $--z-text-dim;
-  }
-  &.is-disabled.is-checked > .z-radio__label {
-    color: $--z-on-light;
-    filter: brightness($--z-dim-overlay);
-  }
-  > .z-radio__original:focus-visible ~ .z-radio__label {
-    z-index: 1;
-    @include z-focus-light;
-  }
-  &.is-checked > .z-radio__original:focus-visible ~ .z-radio__label {
-    @include z-focus-on-light;
-  }
-
-  @each $name, $s in $choice-sizes {
-    $h: map-get($s, h);
-    $r: z-div($h, 2);
-    $ext: z-u(6, seg64, $h);
-    $sel: '&';
-    @if $name != default { $sel: '&.z-radio--#{$name}'; }
-    #{$sel} {
-      > .z-radio__label {
-        height: $h;
-        padding: 0 map-get($s, pad);
-        font-size: map-get($s, seg-font);
-        border-radius: $r;
-        &::before {
-          border-radius: $r;
-          @include z-surface(seg64, $h);
-        }
-      }
-      &.is-checked > .z-radio__label::after {
-        top: 0;
-        bottom: 0;
-        left: -$ext;
-        right: -$ext;
-        @include choice-cap-mask(seg-cap-round-l, z-u(31, seg64, $h), seg-cap-round-r, z-u(31, seg64, $h));
-      }
-      &.is-checkbox.is-checked > .z-radio__label::after {
-        top: 0;
-        bottom: 0;
-        left: 0;
-        right: 0;
+      left: 50%;
+      top: 50%;
+      width: calc(var(--v) / 46 * 29);
+      height: calc(var(--v) / 46 * 11.25);
+      translate: -50% -50%;
+      background: var(--z-black);
+      border-radius: calc(var(--v) / 46 * 3.75);
+      &::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: calc(var(--v) * 0.52);
+        height: calc(var(--v) / 46 * 6.25);
+        translate: -50% -50%;
+        background: var(--z-tick);
         border-radius: 9999px;
-        -webkit-mask: none;
-        mask: none;
       }
-      &.is-segment:first-child:not(:last-child) > .z-radio__label {
-        border-radius: $r 0 0 $r;
-        &::before { right: -$h; clip-path: inset(0 $h 0 0); }
-      }
-      &.is-segment:last-child:not(:first-child) > .z-radio__label {
-        border-radius: 0 $r $r 0;
-        &::before {
-          left: -$h; clip-path: inset(0 0 0 $h);
-          background-position: calc(#{$h} - var(--seg-x, 0px)) 0;
+    }
+
+    &:not(.is-disabled):not(.is-button):active > &__input {
+      filter: brightness(var(--z-tint-pressed));
+    }
+    &.is-disabled {
+      cursor: not-allowed;
+    }
+    &.is-disabled:not(.is-button) > &__input,
+    &.is-disabled:not(.is-button) > &__label {
+      filter: brightness(var(--z-dim-overlay));
+    }
+    &__original:focus-visible ~ &__input {
+      @include z-focus-light($offset: 1px);
+    }
+
+    @each $name, $s in $choice-sizes {
+      @if $name != default {
+        &--#{$name} {
+          font-size: map.get($s, font);
+          > .z-radio__input {
+            --v: #{map.get($s, box) + 2px};
+            width: map.get($s, box);
+            height: map.get($s, box);
+          }
         }
-      }
-      &.is-segment:not(:first-child):not(:last-child) > .z-radio__label {
-        border-radius: 0;
-        &::before {
-          left: -$h; right: -$h; clip-path: inset(0 $h);
-          background-position: calc(#{$h} - var(--seg-x, 0px)) 0;
-        }
-      }
-      &.is-segment.is-checked:first-child:not(:last-child) > .z-radio__label::after {
-        right: 0;
-        @include choice-cap-mask(seg-cap-round-l, z-u(31, seg64, $h), seg-cap-slant-r, z-u(41, seg64, $h));
-      }
-      &.is-segment.is-checked:last-child:not(:first-child) > .z-radio__label::after {
-        left: 0;
-        @include choice-cap-mask(seg-cap-slant-l, z-u(41, seg64, $h), seg-cap-round-r, z-u(31, seg64, $h));
-      }
-      &.is-segment.is-checked:not(:first-child):not(:last-child) > .z-radio__label::after {
-        left: 0;
-        right: 0;
-        @include choice-cap-mask(seg-cap-mid-l, z-u(42, seg64, $h), seg-cap-mid-r, z-u(40, seg64, $h));
       }
     }
   }
-}
 
-.z-radio-group.has-gap > .z-radio,
-.z-radio-group.is-vertical > .z-radio {
-  padding-right: 0;
-}
-
-.z-radio-mark-enter-active {
-  transition: opacity 17ms $--z-ease-unity 67ms;
-}
-.z-radio-mark-leave-active {
-  transition: opacity 33ms $--z-ease-unity;
-}
-.z-radio-mark-enter-from,
-.z-radio-mark-leave-to {
-  opacity: 0;
-}
-.z-radio__check.z-radio-mark-enter-active {
-  transition: none;
-  animation: z_choice_tick_in 417ms linear both;
-  > .z-radio__bar--lg { animation: z_choice_tick_lg 417ms linear both; }
-  > .z-radio__bar--lk { animation: z_choice_tick_lk 417ms linear both; }
-  > .z-radio__bar--rg { animation: z_choice_tick_rg 417ms linear both; }
-  > .z-radio__bar--rk { animation: z_choice_tick_rk 417ms linear both; }
-}
-.z-radio__check.z-radio-mark-enter-from {
-  opacity: 1;
-}
-@keyframes z_choice_tick_in {
-  0%, 16% { opacity: 0; animation-timing-function: $--z-ease-unity; }
-  20%, 100% { opacity: 1; }
-}
-@keyframes z_choice_tick_lg {
-  0%, 20% { transform: rotate(-46deg) translateY(-153.7%) scaleY(0); animation-timing-function: $--z-ease-unity; }
-  40% { transform: rotate(-46deg) translateY(0) scaleY(1.136); animation-timing-function: $--z-ease-unity; }
-  60% { transform: rotate(-46deg) translateY(0) scaleY(0.777); animation-timing-function: $--z-ease-unity; }
-  100% { transform: rotate(-46deg) translateY(0) scaleY(1); }
-}
-@keyframes z_choice_tick_lk {
-  0%, 20% { transform: rotate(-46deg) translateY(-135.3%) scaleY(0); animation-timing-function: $--z-ease-unity; }
-  40% { transform: rotate(-46deg) translateY(0) scaleY(1.098); animation-timing-function: $--z-ease-unity; }
-  60% { transform: rotate(-46deg) translateY(0) scaleY(0.781); animation-timing-function: $--z-ease-unity; }
-  100% { transform: rotate(-46deg) translateY(0) scaleY(1); }
-}
-@keyframes z_choice_tick_rg {
-  0%, 40% { transform: rotate(39.65deg) scaleY(0); animation-timing-function: $--z-ease-unity; }
-  60% { transform: rotate(39.65deg) scaleY(1.243); animation-timing-function: $--z-ease-unity; }
-  100% { transform: rotate(39.65deg) scaleY(1); }
-}
-@keyframes z_choice_tick_rk {
-  0%, 40% { transform: rotate(39.65deg) scaleY(0); animation-timing-function: $--z-ease-unity; }
-  60% { transform: rotate(39.65deg) scaleY(1.18); animation-timing-function: $--z-ease-unity; }
-  100% { transform: rotate(39.65deg) scaleY(1); }
-}
-
-@include reduced-motion {
-  .z-radio__input {
-    transition: none;
+  @mixin choice-cap-mask($l, $lw, $r, $rw) {
+    $m: z-asset('choice/#{$l}.png') left top / #{$lw} 100% no-repeat,
+        z-asset('choice/#{$r}.png') right top / #{$rw} 100% no-repeat,
+        linear-gradient(#000 0 0) #{$lw - 1px} top / calc(100% - #{$lw + $rw} + 2px) 100% no-repeat;
+    -webkit-mask: $m;
+    mask: $m;
   }
-  .z-radio-mark-enter-active,
-  .z-radio-mark-leave-active,
-  .z-radio__check.z-radio-mark-enter-active,
-  .z-radio__check.z-radio-mark-enter-active > .z-radio__bar {
+
+  .z-radio.is-button {
+    padding-right: 10px;
+    &.is-segment { padding-right: 0; }
+    > .z-radio__label {
+      @include z-control-text;
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      white-space: nowrap;
+      color: var(--z-text);
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: -1;
+        box-sizing: border-box;
+        border: 1px solid var(--z-black);
+        pointer-events: none;
+      }
+    }
+    &.is-checked > .z-radio__label {
+      color: var(--z-on-light);
+      &::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+        @include z-light;
+      }
+    }
+    @media (forced-colors: active) {
+      &.is-checked > .z-radio__label {
+        forced-color-adjust: none;
+      }
+    }
+    &:not(.is-disabled):not(.is-checked):active > .z-radio__label {
+      color: var(--z-text-pressed);
+    }
+    &.is-disabled > .z-radio__label {
+      color: var(--z-text-dim);
+    }
+    &.is-disabled.is-checked > .z-radio__label {
+      color: var(--z-on-light);
+      filter: brightness(var(--z-dim-overlay));
+    }
+    > .z-radio__original:focus-visible ~ .z-radio__label {
+      z-index: 1;
+      @include z-focus-light;
+    }
+    &.is-checked > .z-radio__original:focus-visible ~ .z-radio__label {
+      @include z-focus-on-light;
+    }
+
+    @each $name, $s in $choice-sizes {
+      $h: map.get($s, h);
+      $r: z-div($h, 2);
+      $ext: z-u(6, seg64, $h);
+      $sel: '&';
+      @if $name != default { $sel: '&.z-radio--#{$name}'; }
+      #{$sel} {
+        > .z-radio__label {
+          height: $h;
+          padding: 0 map.get($s, pad);
+          font-size: map.get($s, seg-font);
+          border-radius: $r;
+          &::before {
+            border-radius: $r;
+            @include z-surface(seg64, $h);
+          }
+        }
+        &.is-checked > .z-radio__label::after {
+          top: 0;
+          bottom: 0;
+          left: -$ext;
+          right: -$ext;
+          @include choice-cap-mask(seg-cap-round-l, z-u(31, seg64, $h), seg-cap-round-r, z-u(31, seg64, $h));
+        }
+        &.is-checkbox.is-checked > .z-radio__label::after {
+          top: 0;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          border-radius: 9999px;
+          -webkit-mask: none;
+          mask: none;
+        }
+        &.is-segment:first-child:not(:last-child) > .z-radio__label {
+          border-radius: $r 0 0 $r;
+          &::before { right: -$h; clip-path: inset(0 $h 0 0); }
+        }
+        &.is-segment:last-child:not(:first-child) > .z-radio__label {
+          border-radius: 0 $r $r 0;
+          &::before {
+            left: -$h; clip-path: inset(0 0 0 $h);
+            background-position: calc(#{$h} - var(--seg-x, 0px)) 0;
+          }
+        }
+        &.is-segment:not(:first-child):not(:last-child) > .z-radio__label {
+          border-radius: 0;
+          &::before {
+            left: -$h; right: -$h; clip-path: inset(0 $h);
+            background-position: calc(#{$h} - var(--seg-x, 0px)) 0;
+          }
+        }
+        &.is-segment.is-checked:first-child:not(:last-child) > .z-radio__label::after {
+          right: 0;
+          @include choice-cap-mask(seg-cap-round-l, z-u(31, seg64, $h), seg-cap-slant-r, z-u(41, seg64, $h));
+        }
+        &.is-segment.is-checked:last-child:not(:first-child) > .z-radio__label::after {
+          left: 0;
+          @include choice-cap-mask(seg-cap-slant-l, z-u(41, seg64, $h), seg-cap-round-r, z-u(31, seg64, $h));
+        }
+        &.is-segment.is-checked:not(:first-child):not(:last-child) > .z-radio__label::after {
+          left: 0;
+          right: 0;
+          @include choice-cap-mask(seg-cap-mid-l, z-u(42, seg64, $h), seg-cap-mid-r, z-u(40, seg64, $h));
+        }
+      }
+    }
+  }
+
+  .z-radio-group.has-gap > .z-radio,
+  .z-radio-group.is-vertical > .z-radio {
+    padding-right: 0;
+  }
+
+  .z-radio-mark-enter-active {
+    transition: opacity 17ms var(--z-ease-unity) 67ms;
+  }
+  .z-radio-mark-leave-active {
+    transition: opacity 33ms var(--z-ease-unity);
+  }
+  .z-radio-mark-enter-from,
+  .z-radio-mark-leave-to {
+    opacity: 0;
+  }
+  .z-radio__check.z-radio-mark-enter-active {
     transition: none;
-    animation: none;
+    animation: z_choice_tick_in 417ms linear both;
+    > .z-radio__bar--lg { animation: z_choice_tick_lg 417ms linear both; }
+    > .z-radio__bar--lk { animation: z_choice_tick_lk 417ms linear both; }
+    > .z-radio__bar--rg { animation: z_choice_tick_rg 417ms linear both; }
+    > .z-radio__bar--rk { animation: z_choice_tick_rk 417ms linear both; }
+  }
+  .z-radio__check.z-radio-mark-enter-from {
+    opacity: 1;
+  }
+  @keyframes z_choice_tick_in {
+    0%, 16% { opacity: 0; animation-timing-function: $z-ease-unity; }
+    20%, 100% { opacity: 1; }
+  }
+  @keyframes z_choice_tick_lg {
+    0%, 20% { transform: rotate(-46deg) translateY(-153.7%) scaleY(0); animation-timing-function: $z-ease-unity; }
+    40% { transform: rotate(-46deg) translateY(0) scaleY(1.136); animation-timing-function: $z-ease-unity; }
+    60% { transform: rotate(-46deg) translateY(0) scaleY(0.777); animation-timing-function: $z-ease-unity; }
+    100% { transform: rotate(-46deg) translateY(0) scaleY(1); }
+  }
+  @keyframes z_choice_tick_lk {
+    0%, 20% { transform: rotate(-46deg) translateY(-135.3%) scaleY(0); animation-timing-function: $z-ease-unity; }
+    40% { transform: rotate(-46deg) translateY(0) scaleY(1.098); animation-timing-function: $z-ease-unity; }
+    60% { transform: rotate(-46deg) translateY(0) scaleY(0.781); animation-timing-function: $z-ease-unity; }
+    100% { transform: rotate(-46deg) translateY(0) scaleY(1); }
+  }
+  @keyframes z_choice_tick_rg {
+    0%, 40% { transform: rotate(39.65deg) scaleY(0); animation-timing-function: $z-ease-unity; }
+    60% { transform: rotate(39.65deg) scaleY(1.243); animation-timing-function: $z-ease-unity; }
+    100% { transform: rotate(39.65deg) scaleY(1); }
+  }
+  @keyframes z_choice_tick_rk {
+    0%, 40% { transform: rotate(39.65deg) scaleY(0); animation-timing-function: $z-ease-unity; }
+    60% { transform: rotate(39.65deg) scaleY(1.18); animation-timing-function: $z-ease-unity; }
+    100% { transform: rotate(39.65deg) scaleY(1); }
+  }
+
+  @include reduced-motion {
+    .z-radio__input {
+      transition: none;
+    }
+    .z-radio-mark-enter-active,
+    .z-radio-mark-leave-active,
+    .z-radio__check.z-radio-mark-enter-active,
+    .z-radio__check.z-radio-mark-enter-active > .z-radio__bar {
+      transition: none;
+      animation: none;
+    }
   }
 }

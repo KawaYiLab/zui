@@ -82,7 +82,7 @@
           role="button"
           tabindex="0"
           :aria-label="translate(zenless, passwordVisible ? 'a11y.hidePassword' : 'a11y.showPassword')"
-          :aria-pressed="String(passwordVisible)"
+          :aria-pressed="passwordVisible"
           @click="handlePwdVisible"
           @keydown.enter.prevent="handlePwdVisible"
           @keydown.space.prevent="handlePwdVisible"
@@ -106,12 +106,13 @@
   </div>
 </template>
 
-<script setup>
-import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+<script setup lang="ts">
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch, type CSSProperties, type InputHTMLAttributes, type PropType } from 'vue'
 import { useZenless } from 'zui/index'
 import { zenlessSizes } from '../constants'
 import calcTextareaHeight from '@src/utils/textarea-height'
-import { isValidValue } from '@src/utils/index'
+import { isValidValue, oneOf } from '@src/utils/index'
+import type { ZenlessSize } from '@src/types'
 import { translate } from '@src/utils/locale'
 import { formItemContextKey } from '../form/constants'
 
@@ -135,8 +136,8 @@ const props = defineProps({
   placeholder: String,
   clearable: Boolean,
   size: {
-    type: String,
-    validator: (v) => zenlessSizes.includes(v)
+    type: String as PropType<ZenlessSize>,
+    validator: oneOf(zenlessSizes)
   },
   prefixIcon: String,
   suffixIcon: String,
@@ -146,16 +147,16 @@ const props = defineProps({
   },
   autofocus: Boolean,
   readonly: Boolean,
-  textAlign: String,
+  textAlign: String as PropType<CSSProperties['textAlign']>,
   autoSize: Boolean,
   id: String,
   ariaLabel: String,
-  ariaInvalid: [Boolean, String],
-  inputmode: String,
-  enterkeyhint: String
+  ariaInvalid: [Boolean, String] as PropType<InputHTMLAttributes['aria-invalid']>,
+  inputmode: String as PropType<InputHTMLAttributes['inputmode']>,
+  enterkeyhint: String as PropType<InputHTMLAttributes['enterKeyHint']>
 })
 
-const modelValue = defineModel({
+const modelValue = defineModel<string | number>({
   type: [String, Number]
 })
 
@@ -163,14 +164,14 @@ const formItem = inject(formItemContextKey, null)
 const formItemId = formItem ? formItem.claimId(props.id) : undefined
 const inputId = computed(() => props.id ?? formItemId)
 const claimedItem = formItemId ? formItem : null
-const nativeAriaInvalid = computed(() => (
+const nativeAriaInvalid = computed<InputHTMLAttributes['aria-invalid']>(() => (
   claimedItem?.invalid?.value ? 'true' : props.ariaInvalid
 ))
 const nativeAriaDescribedby = computed(() => claimedItem?.describedBy?.value || undefined)
 
-const textareaRef = ref(null)
-const inputRef = ref(null)
-const textareaHeight = ref()
+const textareaRef = ref<HTMLTextAreaElement | null>(null)
+const inputRef = ref<HTMLInputElement | null>(null)
+const textareaHeight = ref<number>()
 const focused = ref(!props.disabled && !props.readonly && props.autofocus)
 const hovering = ref(false)
 const showClear = computed(() => (
@@ -184,14 +185,20 @@ const passwordVisible = ref(false)
 const showPwdVisible = computed(() => (
   props.type === 'password' && ((modelValue.value || props.value) || !props.disabled && !props.readonly && (focused.value || hovering.value))
 ))
-const emit = defineEmits(['focus', 'blur', 'change', 'input', 'clear'])
+const emit = defineEmits<{
+  focus: [evt: FocusEvent]
+  blur: [evt: FocusEvent]
+  change: [value: string]
+  input: [value: string]
+  clear: [value: string]
+}>()
 
-const setInputValue = (value) => {
+const setInputValue = (value: string | number) => {
   nextTick(() => {
     const input = textareaRef.value || inputRef.value
     if (!input) return
-    if (input.value === value) return
-    input.value = value
+    if (input.value === String(value)) return
+    input.value = String(value)
   })
 }
 const resizeTextarea = () => {
@@ -202,7 +209,7 @@ const resizeTextarea = () => {
     }
   }
 }
-const syncValue = (value) => {
+const syncValue = (value: string | number) => {
   setInputValue(value)
   nextTick(resizeTextarea)
 }
@@ -220,7 +227,7 @@ watch(() => props.autoSize, (on) => {
   if (on) nextTick(resizeTextarea)
   else textareaHeight.value = undefined
 })
-let resizeObserver = null
+let resizeObserver: ResizeObserver | null = null
 let observedWidth = 0
 onMounted(() => {
   if (isValidValue(modelValue.value)) {
@@ -247,7 +254,7 @@ const release = () => {
   window.removeEventListener('pointercancel', release, true)
   window.removeEventListener('blur', release)
 }
-const handlePointerDown = (evt) => {
+const handlePointerDown = (evt: PointerEvent) => {
   if (props.disabled || props.readonly || evt.button !== 0) return
   pressed.value = true
   window.addEventListener('pointerup', release, true)
@@ -259,20 +266,21 @@ onBeforeUnmount(() => {
   resizeObserver?.disconnect()
 })
 
-const handleFocus = (evt) => {
+const handleFocus = (evt: FocusEvent) => {
   focused.value = true
   emit('focus', evt)
 }
-const handleBlur = (evt) => {
+const handleBlur = (evt: FocusEvent) => {
   focused.value = false
   emit('blur', evt)
 }
-const handleChange = (evt) => {
-  emit('change', evt.target.value)
+const handleChange = (evt: Event) => {
+  emit('change', (evt.target as HTMLInputElement).value)
 }
-const handleInput = (evt) => {
-  modelValue.value = evt.target.value
-  emit('input', evt.target.value)
+const handleInput = (evt: Event) => {
+  const value = (evt.target as HTMLInputElement).value
+  modelValue.value = value
+  emit('input', value)
 }
 const handlePwdVisible = () => {
   const input = inputRef.value
@@ -282,7 +290,7 @@ const handlePwdVisible = () => {
   nextTick(() => {
     if (input) {
       input.focus()
-      input.setSelectionRange(start, end)
+      input.setSelectionRange(start ?? null, end ?? null)
     }
   })
 }
