@@ -64,7 +64,9 @@ export default {
       tooltip: 'Tooltip 文字提示',
       message: 'Message 消息提示',
       modal: 'Modal 对话框',
+      confirm: 'Confirm 确认框',
       drawer: 'Drawer 抽屉',
+      wipe: 'Wipe 扫屏转场',
       other: '其他组件',
       scrollbar: 'Scrollbar 滚动视图',
       backtop: 'Backtop 回到顶部',
@@ -470,12 +472,57 @@ export default {
       'warning-text': '提示，这是一条警告消息',
       'error-text': '抱歉，这是一条错误消息'
     },
+    confirm: {
+      title: 'Confirm 确认框',
+      usage: '基础用法',
+      open: '打开确认框',
+      'basic-title': '是否离开当前页面？',
+      'basic-text': '尚未保存的内容将会丢失',
+      confirmed: '已确认',
+      cancelled: '已取消',
+      dialog: '弹窗样式',
+      'dialog-title': '离开当前页面',
+      'dialog-text': '尚未保存的内容将会丢失。\n已上传的图片会保留在草稿箱，可以稍后继续编辑。',
+      alert: '单按钮',
+      'alert-text': '当前操作请求过于频繁，请稍后再试',
+      danger: '危险操作',
+      'danger-title': '确认注销账号？',
+      'danger-text': '注销后账号及所有数据将被永久删除，无法恢复',
+      'danger-ok': '确认注销',
+      checkbox: '勾选项',
+      'check-title': '编队提醒',
+      'check-text': '当前编队还有空位，建议补满后再出战。',
+      'check-label': '不再提醒',
+      import: '引用方式',
+      'import-desc': '调用 <code>confirm(options)</code> 返回 Promise：点确认得到 <code>true</code>；点取消、关闭键、遮罩或按 Esc 得到 <code>false</code>。options 为 string 时视为只传入 options.message。确认框可以叠在别的弹窗上面。'
+    },
+    wipe: {
+      title: 'Wipe 扫屏转场',
+      usage: '基础用法',
+      play: '播放转场',
+      color: '颜色',
+      red: '红',
+      blue: '蓝',
+      green: '绿',
+      purple: '紫',
+      covered: '盖满时切换内容',
+      next: '下一页',
+      page: '页码',
+      import: '引用方式',
+      'import-desc': '调用 <code>wipe(options)</code> 返回 Promise，揭开后完成。整屏盖满时调用 <code>onCovered</code>，它返回的 Promise 完成后才揭开；<code>onCovered</code> 出错时照常揭开，之后 Promise 以这个错误失败。options 为 string 时视为只传入 options.text。系统开启减弱动效时改为淡入淡出。'
+    },
     modal: {
       title: 'Modal 对话框',
       usage: '基础用法',
       open: '打开 Modal',
       'modal-title': '提示',
       'modal-text': '这是一段信息',
+      'form-title': '编辑资料',
+      nickname: '昵称',
+      'nickname-placeholder': '最多 16 个字',
+      signature: '签名',
+      'signature-placeholder': '介绍一下自己',
+      saved: '已保存：',
       fullscreen: '全屏模式'
     },
     drawer: {
@@ -936,6 +983,28 @@ export default {
     }
   },
   option: {
+    confirm: {
+      title: '标题。dialog 显示在标题栏；band 里标题是主句，message 变成下面的灰色说明',
+      message: '正文，或返回 VNode 的渲染函数',
+      type: '样式：band = 全屏横条，dialog = 带标题栏的弹窗',
+      confirmText: '确认键文字',
+      cancelText: '取消键文字',
+      'confirm-default': '确认',
+      'cancel-default': '取消',
+      showCancel: '是否显示取消键；false = 只有确认键',
+      danger: '危险操作：确认键的勾改成红色，焦点默认放在取消键上',
+      checkbox: '勾选行的文字；不传就没有勾选行',
+      checked: '勾选行的初始状态',
+      onCheck: '关闭时回调勾选行的最终状态（确认、取消都会调用）',
+      width: '弹窗宽度，同 z-modal 的 width',
+      customClass: '加在弹窗根元素上的类名',
+      maskClosable: '点遮罩是否关闭（关闭 = 取消）'
+    },
+    wipe: {
+      text: '中线横带上的字；不传就只有横带',
+      color: '第一层箭头的颜色，第二、三层是它压暗到 50%、25%',
+      onCovered: '整屏盖满后调用，用来在底下切换页面；返回 Promise 时等它完成再揭开'
+    },
     message: {
       message: '消息文字',
       type: '主题',
@@ -945,6 +1014,9 @@ export default {
     }
   },
   method: {
+    confirm: {
+      close: '关掉所有还开着的确认框，都按取消（false）结算，如 confirm.close()'
+    },
     message: {
       success: '显示 success 主题的 message，参数与 message options 一致',
       warning: '显示 warning 主题的 message，参数与 message options 一致',

@@ -5,8 +5,18 @@
     <div class="component-preview">
       <div class="component-preview-line">
         <z-button @click="visible = !visible">{{ $t('component.modal.open') }}</z-button>
-        <z-modal v-model="visible" :title="$t('component.modal.modal-title')" @cancel="visible = false" @confirm="visible = false">
-          <span>{{ $t('component.modal.modal-text') }}</span>
+        <span v-if="saved" class="modal-saved">{{ saved }}</span>
+        <z-modal v-model="visible" :title="$t('component.modal.form-title')" @cancel="visible = false" @confirm="save">
+          <div class="modal-form">
+            <label class="modal-form__row">
+              <span class="modal-form__label">{{ $t('component.modal.nickname') }}</span>
+              <z-input v-model="form.nickname" :placeholder="$t('component.modal.nickname-placeholder')" maxlength="16"></z-input>
+            </label>
+            <label class="modal-form__row">
+              <span class="modal-form__label">{{ $t('component.modal.signature') }}</span>
+              <z-textarea v-model="form.signature" :placeholder="$t('component.modal.signature-placeholder')" maxlength="60"></z-textarea>
+            </label>
+          </div>
         </z-modal>
       </div>
       <source-code :code="codes.general" collapse></source-code>
@@ -31,21 +41,38 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import { $t } from '@/locale'
 
 const visible = ref(false)
 const visible2 = ref(false)
+const form = reactive({ nickname: '', signature: '' })
+const saved = ref('')
+const save = () => {
+  saved.value = `${$t('component.modal.saved')}${form.nickname || '-'}`
+  visible.value = false
+}
 const codes = computed(() => ({
   general: `<z-button @click="visible = !visible">${$t('component.modal.open')}</z-button>
-<z-modal v-model="visible" title="${$t('component.modal.modal-title')}">
-  <span>${$t('component.modal.modal-text')}</span>
+<z-modal v-model="visible" title="${$t('component.modal.form-title')}" @cancel="visible = false" @confirm="save">
+  <label>
+    <span>${$t('component.modal.nickname')}</span>
+    <z-input v-model="form.nickname" placeholder="${$t('component.modal.nickname-placeholder')}" maxlength="16"></z-input>
+  </label>
+  <label>
+    <span>${$t('component.modal.signature')}</span>
+    <z-textarea v-model="form.signature" placeholder="${$t('component.modal.signature-placeholder')}" maxlength="60"></z-textarea>
+  </label>
 </z-modal>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, reactive } from 'vue'
 
 const visible = ref(false)
+const form = reactive({ nickname: '', signature: '' })
+const save = () => {
+  visible.value = false
+}
 <\/script>`,
   fullscreen: `<z-button @click="visible = !visible">${$t('component.modal.open')}</z-button>
 <z-modal v-model="visible" title="${$t('component.modal.modal-title')}" fullscreen>
@@ -164,3 +191,25 @@ const modalEvents = computed(() => [{
   desc: $t('event.modal.closed')
 }])
 </script>
+
+<style scoped>
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 14px;
+}
+.modal-form__row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.modal-form__label {
+  font-size: 14px;
+  color: #b3b3b3;
+}
+.modal-saved {
+  margin-left: 16px;
+  color: #999;
+}
+</style>

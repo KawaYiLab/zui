@@ -64,6 +64,12 @@ export function trackAnchor(anchor: HTMLElement | null | undefined, floating: HT
 export function raiseMessages() {
   if (!supportsPopover || typeof document === 'undefined') return
   const host = overlayHost()
+  document.querySelectorAll<HTMLElement>('.z-wipe-host').forEach((wrap) => {
+    const el = wrap.firstElementChild as HTMLElement | null
+    hidePopover(el)
+    if (host && wrap.parentNode !== host) host.appendChild(wrap)
+    showPopover(el)
+  })
   document.querySelectorAll<HTMLElement>('.z-message[popover]').forEach((el) => {
     if (!isOpen(el) || el.classList.contains('hidden')) return
     el.classList.add('is-raised')
@@ -103,6 +109,10 @@ export function rehomeMessages(fromEl: HTMLElement | null | undefined) {
   if (!fromEl || typeof document === 'undefined') return
   const host = overlayHost()
   if (!host || host === fromEl) return
+  fromEl.querySelectorAll<HTMLElement>(':scope > .z-wipe-host').forEach((wrap) => {
+    host.appendChild(wrap)
+    showPopover(wrap.firstElementChild as HTMLElement | null)
+  })
   fromEl.querySelectorAll<HTMLElement>(':scope > .z-message').forEach((el) => {
     if (el.classList.contains('hidden')) return
     el.classList.add('is-raised')

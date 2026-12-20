@@ -26,6 +26,8 @@ import CardView from '@/views/component/card.vue'
 import ModalView from '@/views/component/modal.vue'
 import DrawerView from '@/views/component/drawer.vue'
 import MessageView from '@/views/component/message.vue'
+import ConfirmView from '@/views/component/confirm.vue'
+import WipeView from '@/views/component/wipe.vue'
 import ProgressView from '@/views/component/progress.vue'
 import TableView from '@/views/component/table.vue'
 import FormView from '@/views/component/form.vue'
@@ -164,9 +166,19 @@ const routes = [
         component: DrawerView
       },
       {
+        name: 'component-wipe',
+        path: 'wipe',
+        component: WipeView
+      },
+      {
         name: 'component-message',
         path: 'message',
         component: MessageView
+      },
+      {
+        name: 'component-confirm',
+        path: 'confirm',
+        component: ConfirmView
       },
       {
         name: 'component-progress',

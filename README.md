@@ -1,6 +1,6 @@
 # Zui
 
-Zui一套模仿绝区零ui界面的 Vue 3 组件库。fork自 [ChrisChan13/zenless-ui](https://github.com/ChrisChan13/zenless-ui)
+Zui是一套模仿绝区零ui界面的 Vue 3 组件库。fork自 [ChrisChan13/zenless-ui](https://github.com/ChrisChan13/zenless-ui)
 
 示例站点：[https://interk.net/zui/](https://interk.net/zui/)
 

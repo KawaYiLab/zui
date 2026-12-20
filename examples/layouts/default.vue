@@ -83,7 +83,9 @@
           <z-menu-item name="component-tooltip">{{ $t('layout.menu.tooltip') }}</z-menu-item>
           <z-menu-item name="component-message">{{ $t('layout.menu.message') }}</z-menu-item>
           <z-menu-item name="component-modal">{{ $t('layout.menu.modal') }}</z-menu-item>
+          <z-menu-item name="component-confirm">{{ $t('layout.menu.confirm') }}</z-menu-item>
           <z-menu-item name="component-drawer">{{ $t('layout.menu.drawer') }}</z-menu-item>
+          <z-menu-item name="component-wipe">{{ $t('layout.menu.wipe') }}</z-menu-item>
           <div class="side-nav__group">{{ $t('layout.menu.other') }}</div>
           <z-menu-item name="component-scrollbar">{{ $t('layout.menu.scrollbar') }}</z-menu-item>
           <z-menu-item name="component-backtop">{{ $t('layout.menu.backtop') }}</z-menu-item>

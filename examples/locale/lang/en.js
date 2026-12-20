@@ -64,7 +64,9 @@ export default {
       tooltip: 'Tooltip',
       message: 'Message',
       modal: 'Modal',
+      confirm: 'Confirm',
       drawer: 'Drawer',
+      wipe: 'Wipe',
       other: 'Other',
       scrollbar: 'Scrollbar',
       backtop: 'Backtop',
@@ -465,12 +467,57 @@ export default {
       'warning-text': 'Warning, this is a warning message.',
       'error-text': 'Oops, this is a error message.'
     },
+    confirm: {
+      title: 'Confirm',
+      usage: 'Usage',
+      open: 'Open Confirm',
+      'basic-title': 'Leave this page?',
+      'basic-text': 'Unsaved changes will be lost',
+      confirmed: 'Confirmed',
+      cancelled: 'Cancelled',
+      dialog: 'Dialog Style',
+      'dialog-title': 'Leave this page',
+      'dialog-text': 'Unsaved changes will be lost.\nUploaded images stay in your drafts, so you can keep editing later.',
+      alert: 'Single Button',
+      'alert-text': 'Too many requests. Please try again later.',
+      danger: 'Dangerous Action',
+      'danger-title': 'Delete your account?',
+      'danger-text': 'Your account and all its data will be permanently deleted. This cannot be undone',
+      'danger-ok': 'Delete',
+      checkbox: 'Checkbox',
+      'check-title': 'Squad reminder',
+      'check-text': 'Your squad has open slots. Consider filling them before deploying.',
+      'check-label': "Don't show again",
+      import: 'Import Confirm',
+      'import-desc': '<code>confirm(options)</code> returns a Promise: <code>true</code> for the confirm button; <code>false</code> for cancel, the close button, the mask or Esc. If "options" is a string, it equals to "options.message". A confirm can stack on top of other dialogs.'
+    },
+    wipe: {
+      title: 'Wipe',
+      usage: 'Usage',
+      play: 'Play Wipe',
+      color: 'Color',
+      red: 'Red',
+      blue: 'Blue',
+      green: 'Green',
+      purple: 'Purple',
+      covered: 'Swap Content While Covered',
+      next: 'Next Page',
+      page: 'Page',
+      import: 'Import Wipe',
+      'import-desc': '<code>wipe(options)</code> returns a Promise that resolves once the screen is revealed. <code>onCovered</code> is called when the screen is fully covered, and the reveal waits for the Promise it returns. If <code>onCovered</code> throws, the screen is still revealed and the Promise then rejects with that error. If "options" is a string, it equals to "options.text". With reduced motion on, it plays a fade instead.'
+    },
     modal: {
       title: 'Modal',
       usage: 'Usage',
       open: 'Open Modal',
       'modal-title': 'Title',
       'modal-text': 'This is a message.',
+      'form-title': 'Edit profile',
+      nickname: 'Nickname',
+      'nickname-placeholder': 'Up to 16 characters',
+      signature: 'Bio',
+      'signature-placeholder': 'Tell us about yourself',
+      saved: 'Saved: ',
       fullscreen: 'Fullscreen'
     },
     drawer: {
@@ -930,6 +977,28 @@ export default {
     }
   },
   option: {
+    confirm: {
+      title: 'title. In dialog it goes in the title bar; in band it is the main line and message becomes the grey detail line',
+      message: 'message text, or a render function returning a VNode',
+      type: 'style: band = full-width banner, dialog = dialog with a title bar',
+      confirmText: 'confirm button text',
+      cancelText: 'cancel button text',
+      'confirm-default': 'Confirm',
+      'cancel-default': 'Cancel',
+      showCancel: 'whether to show the cancel button; false = confirm only',
+      danger: 'dangerous action: red check on the confirm button, focus starts on cancel',
+      checkbox: 'checkbox row text; no row when omitted',
+      checked: 'initial state of the checkbox',
+      onCheck: 'called with the final checkbox state when the dialog closes (both confirm and cancel)',
+      width: 'dialog width, same as z-modal width',
+      customClass: 'class added to the dialog root element',
+      maskClosable: 'whether clicking the mask closes it (closing = cancel)'
+    },
+    wipe: {
+      text: 'text on the center band; without it only the band shows',
+      color: 'color of the first chevron layer; the second and third layers are it darkened to 50% and 25%',
+      onCovered: 'called once the screen is fully covered, to swap the page underneath; the reveal waits for the Promise it returns'
+    },
     message: {
       message: 'message text',
       type: 'message type',
@@ -939,6 +1008,9 @@ export default {
     }
   },
   method: {
+    confirm: {
+      close: 'closes every open confirm, each resolving as cancelled (false), e.g. confirm.close()'
+    },
     message: {
       success: 'display a success message, same with message options',
       warning: 'display a warning message, same with message options',

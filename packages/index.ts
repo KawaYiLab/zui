@@ -37,6 +37,8 @@ import ZCard from 'zui/card/index'
 import ZModal from 'zui/modal/index'
 import ZDrawer from 'zui/drawer/index'
 import ZMessage, { useMessage } from 'zui/message/index'
+import { useConfirm, setConfirmAppContext } from 'zui/confirm/index'
+import { useWipe } from 'zui/wipe/index'
 import ZProgress from 'zui/progress/index'
 import ZTable from 'zui/table/index'
 import ZTableColumn from 'zui/table-column/index'
@@ -92,6 +94,7 @@ const install = (app: App, opts: ZenlessInstallOptions = {}) => {
   const ctx = createZenlessContext(opts)
   app.provide(zenlessContextKey, ctx)
   setLastInstalledContext(ctx)
+  setConfirmAppContext(app._context)
   components.forEach((component) => {
     component.install?.(app)
   })
@@ -135,6 +138,8 @@ export { ZCard }
 export { ZModal }
 export { ZDrawer }
 export { useMessage }
+export { useConfirm }
+export { useWipe }
 export { ZProgress }
 export { ZTable }
 export { ZTableColumn }

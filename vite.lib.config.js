@@ -15,6 +15,7 @@ export default defineConfig({
       entryRoot: r('./'),
       outDir: r('./types'),
       include: ['packages/**/*.ts', 'packages/**/*.vue', 'src/**/*.ts'],
+      compilerOptions: { removeComments: true },
       cleanVueFileName: true
     })
   ],

@@ -54,3 +54,34 @@ export interface MessageFn {
   warning(message: string | MessageOptions): MessageClose
   error(message: string | MessageOptions): MessageClose
 }
+
+export type ConfirmType = 'band' | 'dialog'
+
+export interface ConfirmOptions {
+  type?: ConfirmType
+  title?: string
+  message: string | (() => VNodeChild)
+  confirmText?: string
+  cancelText?: string
+  showCancel?: boolean
+  danger?: boolean
+  checkbox?: string
+  checked?: boolean
+  onCheck?: (checked: boolean) => void
+  width?: string | number
+  customClass?: string
+  maskClosable?: boolean
+}
+
+export interface ConfirmFn {
+  (options: string | ConfirmOptions): Promise<boolean>
+  close: () => void
+}
+
+export interface WipeOptions {
+  text?: string
+  color?: string
+  onCovered?: () => unknown
+}
+
+export type WipeFn = (options?: string | WipeOptions) => Promise<void>
