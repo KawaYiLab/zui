@@ -21,6 +21,7 @@
 </template>
 
 <script setup lang="ts">
+import ZButton from '../button/button.vue'
 import { computed, ref, watch } from 'vue'
 import { prefixNumber } from '@src/utils/index'
 import { useZenless } from 'zui/index'
@@ -60,7 +61,9 @@ const localeText = (key: 'prev' | 'next' | 'label') => zenless?.locale?.data?.pa
 const prevLabel = computed(() => props.prevText || localeText('prev'))
 const nextLabel = computed(() => props.nextText || localeText('next'))
 const navLabel = computed(() => localeText('label') || '分页')
-const emits = defineEmits(['change'])
+const emits = defineEmits<{
+  change: [page: number]
+}>()
 
 watch([modelValue, pageTotal], () => {
   if (!(props.total > 0)) return
@@ -87,6 +90,6 @@ const onNextPage = () => {
 }
 </script>
 
-<style scoped>
+<style>
 @import './pagination.scss';
 </style>

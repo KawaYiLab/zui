@@ -90,8 +90,8 @@
         content: none;
       }
     }
-    :deep([class*=z-icon-]+*),
-    :deep(*+[class*=z-icon-]) {
+    [class*=z-icon-]+*,
+    *+[class*=z-icon-] {
       margin-left: 5px;
     }
     &+.z-link {

@@ -31,7 +31,7 @@
           :aria-labelledby="inline && (title || $slots.title) ? titleId : undefined"
           :tabindex="inline ? undefined : -1"
           :style="{
-            width: `${width}${typeof width === 'number' ? 'px' : ''}`
+            width: width == null ? undefined : `${width}${typeof width === 'number' ? 'px' : ''}`
           }"
           @keydown="onKeydown"
         >
@@ -109,8 +109,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed, nextTick, onMounted, onBeforeUnmount, onUnmounted, onActivated, onDeactivated, type PropType } from 'vue'
-import { useZId, oneOf } from '@src/utils'
+import ZButton from '../button/button.vue'
+import ZScrollbar from '../scrollbar/scrollbar.vue'
+import { ref, watch, computed, nextTick, onMounted, onBeforeUnmount, onUnmounted, onActivated, onDeactivated } from 'vue'
+import { useZId } from '@src/utils'
+import { modalProps } from './props'
 import { translate } from '@src/utils/locale'
 import { lockScroll, unlockScroll } from './scroll-lock'
 import { raiseMessages, pushModal, removeModal, rehomeMessages, isModalOpen } from '@src/utils/popover'
@@ -123,56 +126,7 @@ defineOptions({
 })
 
 const zenless = useZenless()
-const props = defineProps({
-  title: String,
-  mode: {
-    type: String as PropType<'modal' | 'drawer' | 'model'>,
-    default: 'modal',
-    validator: oneOf(['modal', 'drawer', 'model'])
-  },
-  titleEn: String,
-  inline: Boolean,
-  teleport: {
-    type: [String, Boolean],
-    default: false
-  },
-  width: [String, Number],
-  mask: {
-    type: Boolean,
-    default: true
-  },
-  maskClosable: {
-    type: Boolean,
-    default: true
-  },
-  closable: {
-    type: Boolean,
-    default: true
-  },
-  fullscreen: Boolean,
-  well: {
-    type: Boolean,
-    default: true
-  },
-  showFooter: {
-    type: Boolean,
-    default: true
-  },
-  escapeFallback: {
-    type: Boolean,
-    default: true
-  },
-  scroll: {
-    type: Boolean,
-    default: true
-  },
-  showCancel: {
-    type: Boolean,
-    default: true
-  },
-  cancelText: String,
-  confirmText: String
-})
+const props = defineProps(modalProps)
 const modelValue = defineModel<boolean>({
   type: Boolean,
   default: false
@@ -532,6 +486,6 @@ const handleConfirm = () => {
 }
 </script>
 
-<style scoped>
+<style>
 @import './modal.scss';
 </style>

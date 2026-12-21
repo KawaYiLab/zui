@@ -1,4 +1,5 @@
-import { ref, inject } from 'vue'
+import { ref, inject, computed, toRaw } from 'vue'
+import enDict from './lang/en'
 
 export const i18nContextKey = Symbol('i18nContextKey')
 
@@ -19,5 +20,9 @@ export default {
 }
 
 export const useI18n = () => inject(i18nContextKey)
+export const useLang = () => {
+  const ctx = useI18n()
+  return computed(() => (toRaw(ctx?.value) === enDict ? 'en' : 'zh'))
+}
 export { default as en } from './lang/en'
 export { default as zhCn } from './lang/zh-cn'

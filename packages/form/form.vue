@@ -28,7 +28,9 @@ const props = defineProps({
 })
 
 const zenless = useZenless()
-const emit = defineEmits(['submit'])
+const emit = defineEmits<{
+  submit: [evt: Event]
+}>()
 const handleSubmit = (evt: Event) => emit('submit', evt)
 
 provide(formContextKey, {
@@ -36,6 +38,6 @@ provide(formContextKey, {
 })
 </script>
 
-<style scoped>
+<style>
 @import './form.scss';
 </style>

@@ -215,7 +215,7 @@
       cursor: not-allowed;
       color: var(--z-text-disabled);
       > .z-button__icon,
-      > .z-button__content :deep([class*=z-icon-]) {
+      > .z-button__content [class*=z-icon-] {
         color: var(--z-text-disabled) !important;
       }
     }
@@ -226,14 +226,14 @@
     &.z-button--disabled.z-button--coloured {
       color: var(--z-black);
       > .z-button__icon,
-      > .z-button__content :deep([class*=z-icon-]) {
+      > .z-button__content [class*=z-icon-] {
         color: var(--z-black) !important;
       }
     }
     &.z-button--disabled.z-button--plain:not(.z-button--coloured) {
       color: var(--z-button-disabled-color);
       > .z-button__icon,
-      > .z-button__content :deep([class*=z-icon-]) {
+      > .z-button__content [class*=z-icon-] {
         color: var(--z-button-disabled-color) !important;
       }
     }
@@ -243,7 +243,7 @@
       &:not(.is-fading) {
         &,
         > .z-button__icon,
-        > .z-button__content :deep([class*=z-icon-]) {
+        > .z-button__content [class*=z-icon-] {
           color: var(--z-on-light) !important;
         }
       }
@@ -277,8 +277,8 @@
       display: flex;
       align-items: center;
       letter-spacing: 0;
-      :deep([class*=z-icon-]+*),
-      :deep(*+[class*=z-icon-]) {
+      [class*=z-icon-]+*,
+      *+[class*=z-icon-] {
         margin-left: 5px;
       }
     }

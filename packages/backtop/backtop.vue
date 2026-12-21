@@ -17,6 +17,7 @@
 </template>
 
 <script setup lang="ts">
+import ZButton from '../button/button.vue'
 import { ref, watch, type PropType } from 'vue'
 import { useZenless } from 'zui/index'
 import { translate } from '@src/utils/locale'
@@ -98,7 +99,7 @@ const handleBacktopClick = () => {
 
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 @layer zui {
   .z-backtop {
     position: fixed;
@@ -106,20 +107,20 @@ const handleBacktopClick = () => {
     bottom: 40px;
     z-index: 10;
   }
-  .z-backtop :deep(.z-button__icon.z-icon-g-arrow-flat-top) {
+  .z-backtop .z-button__icon.z-icon-g-arrow-flat-top {
     width: 28px;
     height: 8px;
     -webkit-mask-size: 100% 100%;
     mask-size: 100% 100%;
   }
   .z-backtop-enter-active {
-    transition: opacity $z-duration-base ease-out,
-                translate $z-duration-slow $z-ease-spring,
-                scale $z-duration-slow $z-ease-spring;
+    transition: opacity var(--z-duration-base) ease-out,
+                translate var(--z-duration-slow) var(--z-ease-spring),
+                scale var(--z-duration-slow) var(--z-ease-spring);
   }
   .z-backtop-leave-active {
-    transition: opacity $z-duration-fast $z-ease-in,
-                scale $z-duration-fast $z-ease-in;
+    transition: opacity var(--z-duration-fast) var(--z-ease-in),
+                scale var(--z-duration-fast) var(--z-ease-in);
   }
   .z-backtop-enter-from {
     opacity: 0;

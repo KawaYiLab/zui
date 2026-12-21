@@ -8,6 +8,7 @@ import SlotTable from '@/components/slot-table.vue'
 import EventTable from '@/components/event-table.vue'
 import MethodTable from '@/components/method-table.vue'
 import App from '@/App.vue'
+import '@/styles/pages.scss'
 import router from '@/router'
 import i18n from '@/locale'
 

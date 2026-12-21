@@ -463,6 +463,6 @@ provide(dropdownContextKey, {
 })
 </script>
 
-<style scoped>
+<style>
 @import './dropdown.scss';
 </style>

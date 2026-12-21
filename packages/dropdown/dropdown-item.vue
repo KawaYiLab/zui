@@ -54,6 +54,6 @@ const handleClick = (viaKeyboard?: boolean) => {
 }
 </script>
 
-<style scoped>
+<style>
 @import './dropdown-item.scss';
 </style>

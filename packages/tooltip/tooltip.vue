@@ -154,6 +154,6 @@ onBeforeUnmount(() => {
 })
 </script>
 
-<style scoped>
+<style>
 @import './tooltip.scss';
 </style>

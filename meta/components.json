@@ -1,0 +1,2689 @@
+{
+  "components": [
+    {
+      "name": "ZScrollbar",
+      "tag": "z-scrollbar",
+      "file": "packages/scrollbar/scrollbar.vue",
+      "props": [
+        {
+          "name": "fixed",
+          "type": "boolean | { x?: boolean | undefined; y?: boolean | undefined; }",
+          "default": "{ y: true }"
+        },
+        {
+          "name": "hideScroll",
+          "type": "boolean"
+        },
+        {
+          "name": "resizable",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "scrollTarget",
+          "type": "HTMLElement | null"
+        }
+      ]
+    },
+    {
+      "name": "ZButton",
+      "tag": "z-button",
+      "file": "packages/button/button.vue",
+      "props": [
+        {
+          "name": "size",
+          "type": "'extra' | 'large' | 'small' | 'mini'",
+          "values": [
+            "extra",
+            "large",
+            "small",
+            "mini"
+          ]
+        },
+        {
+          "name": "type",
+          "type": "'default' | 'primary' | 'success' | 'danger' | 'warning' | 'info' | 'ether' | 'fire' | 'electric' | 'ice' | 'physical'",
+          "values": [
+            "default",
+            "primary",
+            "success",
+            "danger",
+            "warning",
+            "info",
+            "ether",
+            "fire",
+            "electric",
+            "ice",
+            "physical"
+          ]
+        },
+        {
+          "name": "icon",
+          "type": "string | Record<string, string>"
+        },
+        {
+          "name": "loading",
+          "type": "boolean"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "plain",
+          "type": "boolean"
+        },
+        {
+          "name": "round",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "circle",
+          "type": "boolean"
+        },
+        {
+          "name": "hollow",
+          "type": "boolean"
+        },
+        {
+          "name": "nativeType",
+          "type": "'button' | 'submit' | 'reset'",
+          "values": [
+            "button",
+            "submit",
+            "reset"
+          ],
+          "default": "'button'"
+        },
+        {
+          "name": "highlight",
+          "type": "boolean"
+        }
+      ],
+      "events": [
+        {
+          "name": "click",
+          "signature": "(event: \"click\", evt: MouseEvent): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZIcon",
+      "tag": "z-icon",
+      "file": "packages/icon/icon.vue",
+      "props": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "type": "string | number"
+        },
+        {
+          "name": "color",
+          "type": "string"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "ZLink",
+      "tag": "z-link",
+      "file": "packages/link/link.vue",
+      "props": [
+        {
+          "name": "type",
+          "type": "string",
+          "default": "'default'"
+        },
+        {
+          "name": "highlight",
+          "type": "boolean"
+        },
+        {
+          "name": "underline",
+          "type": "boolean"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "href",
+          "type": "string"
+        },
+        {
+          "name": "icon",
+          "type": "string"
+        }
+      ],
+      "events": [
+        {
+          "name": "click",
+          "signature": "(event: \"click\", evt: MouseEvent | KeyboardEvent): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZCollapse",
+      "tag": "z-collapse",
+      "file": "packages/collapse/collapse.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "null | string | number | CollapseName[]"
+        },
+        {
+          "name": "accordion",
+          "type": "boolean"
+        },
+        {
+          "name": "plain",
+          "type": "boolean"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: CollapseName | CollapseName[] | null | undefined): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", activeNames: CollapseName[]): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZCollapseItem",
+      "tag": "z-collapse-item",
+      "file": "packages/collapse/collapse-item.vue",
+      "props": [
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string | number"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "icon",
+          "type": "string"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "title",
+          "type": "{}"
+        },
+        {
+          "name": "extra",
+          "type": "{}"
+        },
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZMenu",
+      "tag": "z-menu",
+      "file": "packages/menu/menu.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "string | number"
+        },
+        {
+          "name": "align",
+          "type": "string",
+          "default": "'center'"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: string | number | undefined): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", name: string | number): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZMenuItem",
+      "tag": "z-menu-item",
+      "file": "packages/menu/menu-item.vue",
+      "props": [
+        {
+          "name": "name",
+          "type": "string | number"
+        },
+        {
+          "name": "icon",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZBacktop",
+      "tag": "z-backtop",
+      "file": "packages/backtop/backtop.vue",
+      "props": [
+        {
+          "name": "target",
+          "type": "null | HTMLElement"
+        },
+        {
+          "name": "visibleHeight",
+          "type": "number",
+          "default": "200"
+        },
+        {
+          "name": "right",
+          "type": "number",
+          "default": "60"
+        },
+        {
+          "name": "bottom",
+          "type": "number",
+          "default": "40"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "ZBadge",
+      "tag": "z-badge",
+      "file": "packages/badge/badge.vue",
+      "props": [
+        {
+          "name": "type",
+          "type": "'default' | 'primary' | 'success' | 'danger' | 'warning' | 'info' | 'ether' | 'fire' | 'electric' | 'ice' | 'physical'",
+          "values": [
+            "default",
+            "primary",
+            "success",
+            "danger",
+            "warning",
+            "info",
+            "ether",
+            "fire",
+            "electric",
+            "ice",
+            "physical"
+          ]
+        },
+        {
+          "name": "isDot",
+          "type": "boolean"
+        },
+        {
+          "name": "value",
+          "type": "string | number"
+        },
+        {
+          "name": "isNew",
+          "type": "boolean"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZTabs",
+      "tag": "z-tabs",
+      "file": "packages/tabs/tabs.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "string | number"
+        },
+        {
+          "name": "placement",
+          "type": "'bottom' | 'top' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+          "values": [
+            "bottom",
+            "top",
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: TabName | undefined): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", name: TabName): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZTabPanel",
+      "tag": "z-tab-panel",
+      "file": "packages/tabs/tab-panel.vue",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string | number"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "lazy",
+          "type": "boolean"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "any"
+        },
+        {
+          "name": "label",
+          "type": "any"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZTooltip",
+      "tag": "z-tooltip",
+      "file": "packages/tooltip/tooltip.vue",
+      "props": [
+        {
+          "name": "content",
+          "type": "string"
+        },
+        {
+          "name": "placement",
+          "type": "'right' | 'bottom' | 'top' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'left' | 'left-top' | 'left-bottom' | 'right-top' | 'right-bottom'",
+          "values": [
+            "right",
+            "bottom",
+            "top",
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right",
+            "left",
+            "left-top",
+            "left-bottom",
+            "right-top",
+            "right-bottom"
+          ]
+        },
+        {
+          "name": "visible",
+          "type": "boolean"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        },
+        {
+          "name": "content",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZRadio",
+      "tag": "z-radio",
+      "file": "packages/radio/radio.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "string | number | boolean"
+        },
+        {
+          "name": "value",
+          "type": "string | number"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "'extra' | 'large' | 'small' | 'mini'",
+          "values": [
+            "extra",
+            "large",
+            "small",
+            "mini"
+          ]
+        },
+        {
+          "name": "mode",
+          "type": "'radio' | 'checkbox'",
+          "values": [
+            "radio",
+            "checkbox"
+          ],
+          "default": "'radio'"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "shape",
+          "type": "'button' | 'label'",
+          "values": [
+            "button",
+            "label"
+          ],
+          "default": "'label'"
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean"
+        },
+        {
+          "name": "label",
+          "type": "string | number"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: RadioGroupValue | undefined): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", value: RadioGroupValue | undefined): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZRadioGroup",
+      "tag": "z-radio-group",
+      "file": "packages/radio/radio-group.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "string | number | boolean | RadioValue[]"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "'extra' | 'large' | 'small' | 'mini'",
+          "values": [
+            "extra",
+            "large",
+            "small",
+            "mini"
+          ]
+        },
+        {
+          "name": "min",
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "type": "number"
+        },
+        {
+          "name": "mode",
+          "type": "'radio' | 'checkbox'",
+          "values": [
+            "radio",
+            "checkbox"
+          ],
+          "default": "'radio'"
+        },
+        {
+          "name": "direction",
+          "type": "'horizontal' | 'vertical'",
+          "values": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "'horizontal'"
+        },
+        {
+          "name": "gap",
+          "type": "string | number"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: RadioGroupValue | undefined): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", value: RadioGroupValue | undefined): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZRadioButton",
+      "tag": "z-radio-button",
+      "file": "packages/radio/radio-button.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "string | number | boolean"
+        },
+        {
+          "name": "value",
+          "type": "string | number"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "'extra' | 'large' | 'small' | 'mini'",
+          "values": [
+            "extra",
+            "large",
+            "small",
+            "mini"
+          ]
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean"
+        },
+        {
+          "name": "label",
+          "type": "string | number"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: RadioGroupValue | undefined): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", value: RadioGroupValue | undefined): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZCheckbox",
+      "tag": "z-checkbox",
+      "file": "packages/checkbox/checkbox.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "string | number | boolean"
+        },
+        {
+          "name": "value",
+          "type": "string | number"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "'extra' | 'large' | 'small' | 'mini'",
+          "values": [
+            "extra",
+            "large",
+            "small",
+            "mini"
+          ]
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean"
+        },
+        {
+          "name": "label",
+          "type": "string | number"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: RadioGroupValue | undefined): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", value: RadioGroupValue | undefined): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZCheckboxGroup",
+      "tag": "z-checkbox-group",
+      "file": "packages/checkbox/checkbox-group.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "RadioValue[]"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "'extra' | 'large' | 'small' | 'mini'",
+          "values": [
+            "extra",
+            "large",
+            "small",
+            "mini"
+          ]
+        },
+        {
+          "name": "min",
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "type": "number"
+        },
+        {
+          "name": "direction",
+          "type": "'horizontal' | 'vertical'",
+          "values": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "'horizontal'"
+        },
+        {
+          "name": "gap",
+          "type": "string | number"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: RadioGroupValue | undefined): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", value: RadioGroupValue | undefined): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZCheckboxButton",
+      "tag": "z-checkbox-button",
+      "file": "packages/checkbox/checkbox-button.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "string | number | boolean"
+        },
+        {
+          "name": "value",
+          "type": "string | number"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "'extra' | 'large' | 'small' | 'mini'",
+          "values": [
+            "extra",
+            "large",
+            "small",
+            "mini"
+          ]
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean"
+        },
+        {
+          "name": "label",
+          "type": "string | number"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: RadioGroupValue | undefined): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", value: RadioGroupValue | undefined): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZSlider",
+      "tag": "z-slider",
+      "file": "packages/slider/slider.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "number",
+          "default": "0"
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": "0"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "100"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "default": "1"
+        },
+        {
+          "name": "tooltip",
+          "type": "boolean | ((value: number) => string | number)"
+        },
+        {
+          "name": "showValue",
+          "type": "boolean"
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: number): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", value: number): void"
+        },
+        {
+          "name": "input",
+          "signature": "(event: \"input\", value: number): void"
+        }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "ZSwitch",
+      "tag": "z-switch",
+      "file": "packages/switch/switch.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "value",
+          "type": "string | number"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string"
+        },
+        {
+          "name": "tabindex",
+          "type": "string | number"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: boolean): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", value: boolean): void"
+        }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "ZInput",
+      "tag": "z-input",
+      "file": "packages/input/input.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "string | number"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "default": "'text'"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "rows",
+          "type": "string | number"
+        },
+        {
+          "name": "tabindex",
+          "type": "string | number"
+        },
+        {
+          "name": "maxlength",
+          "type": "string | number"
+        },
+        {
+          "name": "minlength",
+          "type": "string | number"
+        },
+        {
+          "name": "placeholder",
+          "type": "string"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "'extra' | 'large' | 'small' | 'mini'",
+          "values": [
+            "extra",
+            "large",
+            "small",
+            "mini"
+          ]
+        },
+        {
+          "name": "prefixIcon",
+          "type": "string"
+        },
+        {
+          "name": "suffixIcon",
+          "type": "string"
+        },
+        {
+          "name": "autocomplete",
+          "type": "string",
+          "default": "'off'"
+        },
+        {
+          "name": "autofocus",
+          "type": "boolean"
+        },
+        {
+          "name": "readonly",
+          "type": "boolean"
+        },
+        {
+          "name": "textAlign",
+          "type": "'center' | 'right' | 'left' | '-moz-initial' | 'inherit' | 'initial' | 'revert' | 'revert-layer' | 'unset' | '-khtml-center' | '-khtml-left' | '-khtml-right' | '-moz-center' | '-moz-left' | '-moz-right' | '-webkit-center' | '-webkit-left' | '-webkit-match-parent' | '-webkit-right' | 'end' | 'justify' | 'match-parent' | 'start'",
+          "values": [
+            "center",
+            "right",
+            "left",
+            "-moz-initial",
+            "inherit",
+            "initial",
+            "revert",
+            "revert-layer",
+            "unset",
+            "-khtml-center",
+            "-khtml-left",
+            "-khtml-right",
+            "-moz-center",
+            "-moz-left",
+            "-moz-right",
+            "-webkit-center",
+            "-webkit-left",
+            "-webkit-match-parent",
+            "-webkit-right",
+            "end",
+            "justify",
+            "match-parent",
+            "start"
+          ]
+        },
+        {
+          "name": "autoSize",
+          "type": "boolean"
+        },
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string"
+        },
+        {
+          "name": "ariaInvalid",
+          "type": "boolean | 'true' | 'false' | 'grammar' | 'spelling'"
+        },
+        {
+          "name": "inputmode",
+          "type": "'search' | 'text' | 'none' | 'tel' | 'url' | 'email' | 'numeric' | 'decimal'",
+          "values": [
+            "search",
+            "text",
+            "none",
+            "tel",
+            "url",
+            "email",
+            "numeric",
+            "decimal"
+          ]
+        },
+        {
+          "name": "enterkeyhint",
+          "type": "'done' | 'search' | 'enter' | 'go' | 'next' | 'previous' | 'send'",
+          "values": [
+            "done",
+            "search",
+            "enter",
+            "go",
+            "next",
+            "previous",
+            "send"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: string | number | undefined): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", value: string): void"
+        },
+        {
+          "name": "input",
+          "signature": "(event: \"input\", value: string): void"
+        },
+        {
+          "name": "focus",
+          "signature": "(event: \"focus\", evt: FocusEvent): void"
+        },
+        {
+          "name": "blur",
+          "signature": "(event: \"blur\", evt: FocusEvent): void"
+        },
+        {
+          "name": "clear",
+          "signature": "(event: \"clear\", value: string): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "prepend",
+          "type": "{}"
+        },
+        {
+          "name": "prefix",
+          "type": "{}"
+        },
+        {
+          "name": "suffix",
+          "type": "{}"
+        },
+        {
+          "name": "append",
+          "type": "{}"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "focus",
+          "type": "() => void | undefined"
+        },
+        {
+          "name": "blur",
+          "type": "() => void | undefined"
+        },
+        {
+          "name": "input",
+          "type": "HTMLInputElement | null"
+        },
+        {
+          "name": "textarea",
+          "type": "HTMLTextAreaElement | null"
+        }
+      ]
+    },
+    {
+      "name": "ZTextarea",
+      "tag": "z-textarea",
+      "file": "packages/textarea/textarea.vue",
+      "props": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "rows",
+          "type": "string | number"
+        },
+        {
+          "name": "tabindex",
+          "type": "string | number"
+        },
+        {
+          "name": "maxlength",
+          "type": "string | number"
+        },
+        {
+          "name": "minlength",
+          "type": "string | number"
+        },
+        {
+          "name": "placeholder",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "type": "'extra' | 'large' | 'small' | 'mini'",
+          "values": [
+            "extra",
+            "large",
+            "small",
+            "mini"
+          ]
+        },
+        {
+          "name": "autocomplete",
+          "type": "string",
+          "default": "'off'"
+        },
+        {
+          "name": "autofocus",
+          "type": "boolean"
+        },
+        {
+          "name": "readonly",
+          "type": "boolean"
+        },
+        {
+          "name": "textAlign",
+          "type": "'center' | 'right' | 'left' | '-moz-initial' | 'inherit' | 'initial' | 'revert' | 'revert-layer' | 'unset' | '-khtml-center' | '-khtml-left' | '-khtml-right' | '-moz-center' | '-moz-left' | '-moz-right' | '-webkit-center' | '-webkit-left' | '-webkit-match-parent' | '-webkit-right' | 'end' | 'justify' | 'match-parent' | 'start'",
+          "values": [
+            "center",
+            "right",
+            "left",
+            "-moz-initial",
+            "inherit",
+            "initial",
+            "revert",
+            "revert-layer",
+            "unset",
+            "-khtml-center",
+            "-khtml-left",
+            "-khtml-right",
+            "-moz-center",
+            "-moz-left",
+            "-moz-right",
+            "-webkit-center",
+            "-webkit-left",
+            "-webkit-match-parent",
+            "-webkit-right",
+            "end",
+            "justify",
+            "match-parent",
+            "start"
+          ]
+        },
+        {
+          "name": "autoSize",
+          "type": "boolean"
+        },
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string"
+        },
+        {
+          "name": "ariaInvalid",
+          "type": "boolean | 'true' | 'false' | 'grammar' | 'spelling'"
+        },
+        {
+          "name": "inputmode",
+          "type": "'search' | 'text' | 'none' | 'tel' | 'url' | 'email' | 'numeric' | 'decimal'",
+          "values": [
+            "search",
+            "text",
+            "none",
+            "tel",
+            "url",
+            "email",
+            "numeric",
+            "decimal"
+          ]
+        },
+        {
+          "name": "enterkeyhint",
+          "type": "'done' | 'search' | 'enter' | 'go' | 'next' | 'previous' | 'send'",
+          "values": [
+            "done",
+            "search",
+            "enter",
+            "go",
+            "next",
+            "previous",
+            "send"
+          ]
+        },
+        {
+          "name": "modelValue",
+          "type": "string | number"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: string | number | undefined): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", value: string): void"
+        },
+        {
+          "name": "input",
+          "signature": "(event: \"input\", value: string): void"
+        },
+        {
+          "name": "focus",
+          "signature": "(event: \"focus\", evt: FocusEvent): void"
+        },
+        {
+          "name": "blur",
+          "signature": "(event: \"blur\", evt: FocusEvent): void"
+        }
+      ],
+      "slots": [],
+      "exposed": [
+        {
+          "name": "focus",
+          "type": "() => void | undefined"
+        },
+        {
+          "name": "blur",
+          "type": "() => void | undefined"
+        },
+        {
+          "name": "textarea",
+          "type": "HTMLTextAreaElement | null"
+        }
+      ]
+    },
+    {
+      "name": "ZSelect",
+      "tag": "z-select",
+      "file": "packages/select/select.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "string | number | boolean",
+          "default": "\"\""
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "placeholder",
+          "type": "string"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "'extra' | 'large' | 'small' | 'mini'",
+          "values": [
+            "extra",
+            "large",
+            "small",
+            "mini"
+          ]
+        },
+        {
+          "name": "emptyText",
+          "type": "string"
+        },
+        {
+          "name": "filterable",
+          "type": "boolean"
+        },
+        {
+          "name": "noMatchText",
+          "type": "string"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: SelectValue): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", value: SelectValue): void"
+        },
+        {
+          "name": "clear",
+          "signature": "(event: \"clear\"): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "empty",
+          "type": "{}"
+        },
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZOption",
+      "tag": "z-option",
+      "file": "packages/select/option.vue",
+      "props": [
+        {
+          "name": "label",
+          "type": "string | number | boolean"
+        },
+        {
+          "name": "value",
+          "type": "string | number | boolean"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZDropdown",
+      "tag": "z-dropdown",
+      "file": "packages/dropdown/dropdown.vue",
+      "props": [
+        {
+          "name": "trigger",
+          "type": "'click' | 'hover'",
+          "values": [
+            "click",
+            "hover"
+          ],
+          "default": "'hover'"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "'extra' | 'large' | 'small' | 'mini'",
+          "values": [
+            "extra",
+            "large",
+            "small",
+            "mini"
+          ]
+        },
+        {
+          "name": "hideOnCommand",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "direction",
+          "type": "'auto' | 'up' | 'down'",
+          "values": [
+            "auto",
+            "up",
+            "down"
+          ],
+          "default": "'auto'"
+        },
+        {
+          "name": "align",
+          "type": "'end' | 'start'",
+          "values": [
+            "end",
+            "start"
+          ],
+          "default": "'end'"
+        },
+        {
+          "name": "maxHeight",
+          "type": "string | number"
+        },
+        {
+          "name": "eager",
+          "type": "boolean"
+        },
+        {
+          "name": "popupRole",
+          "type": "'menu' | 'listbox'",
+          "values": [
+            "menu",
+            "listbox"
+          ],
+          "default": "'menu'"
+        },
+        {
+          "name": "virtualFocus",
+          "type": "boolean"
+        }
+      ],
+      "events": [
+        {
+          "name": "trigger",
+          "signature": "(event: \"trigger\", visible: boolean): void"
+        },
+        {
+          "name": "command",
+          "signature": "(event: \"command\", command: any): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        },
+        {
+          "name": "dropdown",
+          "type": "{}"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "open",
+          "type": "() => Promise<void>"
+        },
+        {
+          "name": "close",
+          "type": "() => void"
+        },
+        {
+          "name": "highlight",
+          "type": "(which: FocusTarget) => void"
+        }
+      ]
+    },
+    {
+      "name": "ZDropdownItem",
+      "tag": "z-dropdown-item",
+      "file": "packages/dropdown/dropdown-item.vue",
+      "props": [
+        {
+          "name": "command",
+          "type": "string | number | boolean"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "active",
+          "type": "boolean"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZPagination",
+      "tag": "z-pagination",
+      "file": "packages/pagination/pagination.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "number",
+          "default": "1"
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "default": "10"
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "default": "0"
+        },
+        {
+          "name": "prevText",
+          "type": "string"
+        },
+        {
+          "name": "nextText",
+          "type": "string"
+        },
+        {
+          "name": "minimal",
+          "type": "boolean"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: number): void"
+        },
+        {
+          "name": "change",
+          "signature": "(event: \"change\", page: number): void"
+        }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "ZCard",
+      "tag": "z-card",
+      "file": "packages/card/card.vue",
+      "props": [
+        {
+          "name": "image",
+          "type": "string"
+        },
+        {
+          "name": "avatar",
+          "type": "string"
+        },
+        {
+          "name": "nickname",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "content",
+          "type": "string"
+        },
+        {
+          "name": "aspect",
+          "type": "string | number"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZModal",
+      "tag": "z-modal",
+      "file": "packages/modal/modal.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "mode",
+          "type": "'modal' | 'drawer'",
+          "values": [
+            "modal",
+            "drawer"
+          ],
+          "default": "'modal'"
+        },
+        {
+          "name": "titleEn",
+          "type": "string"
+        },
+        {
+          "name": "inline",
+          "type": "boolean"
+        },
+        {
+          "name": "teleport",
+          "type": "string | boolean",
+          "default": "false"
+        },
+        {
+          "name": "width",
+          "type": "string | number"
+        },
+        {
+          "name": "mask",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "maskClosable",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "fullscreen",
+          "type": "boolean"
+        },
+        {
+          "name": "well",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "showFooter",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "escapeFallback",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "scroll",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "showCancel",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "cancelText",
+          "type": "string"
+        },
+        {
+          "name": "confirmText",
+          "type": "string"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: boolean): void"
+        },
+        {
+          "name": "open",
+          "signature": "(event: \"open\"): void"
+        },
+        {
+          "name": "close",
+          "signature": "(event: \"close\"): void"
+        },
+        {
+          "name": "closed",
+          "signature": "(event: \"closed\"): void"
+        },
+        {
+          "name": "cancel",
+          "signature": "(event: \"cancel\"): void"
+        },
+        {
+          "name": "confirm",
+          "signature": "(event: \"confirm\"): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "title",
+          "type": "{}"
+        },
+        {
+          "name": "default",
+          "type": "{}"
+        },
+        {
+          "name": "footer",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZDrawer",
+      "tag": "z-drawer",
+      "file": "packages/drawer/drawer.vue",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "titleEn",
+          "type": "string"
+        },
+        {
+          "name": "inline",
+          "type": "boolean"
+        },
+        {
+          "name": "teleport",
+          "type": "string | boolean",
+          "default": "false"
+        },
+        {
+          "name": "width",
+          "type": "string | number"
+        },
+        {
+          "name": "mask",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "maskClosable",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "fullscreen",
+          "type": "boolean"
+        },
+        {
+          "name": "well",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "showFooter",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "escapeFallback",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "scroll",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "showCancel",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "cancelText",
+          "type": "string"
+        },
+        {
+          "name": "confirmText",
+          "type": "string"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(event: \"update:modelValue\", value: boolean): void"
+        },
+        {
+          "name": "open",
+          "signature": "(event: \"open\"): void"
+        },
+        {
+          "name": "close",
+          "signature": "(event: \"close\"): void"
+        },
+        {
+          "name": "closed",
+          "signature": "(event: \"closed\"): void"
+        },
+        {
+          "name": "cancel",
+          "signature": "(event: \"cancel\"): void"
+        },
+        {
+          "name": "confirm",
+          "signature": "(event: \"confirm\"): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "title",
+          "type": "{}"
+        },
+        {
+          "name": "default",
+          "type": "{}"
+        },
+        {
+          "name": "footer",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZMessage",
+      "tag": "z-message",
+      "file": "packages/message/message.vue",
+      "props": [
+        {
+          "name": "message",
+          "type": "string | object"
+        },
+        {
+          "name": "type",
+          "type": "'warning' | 'error'",
+          "values": [
+            "warning",
+            "error"
+          ]
+        },
+        {
+          "name": "placement",
+          "type": "'bottom' | 'top'",
+          "values": [
+            "bottom",
+            "top"
+          ],
+          "default": "'top'"
+        },
+        {
+          "name": "icon",
+          "type": "boolean | 'warning' | 'info' | 'error'"
+        }
+      ],
+      "events": [
+        {
+          "name": "loop",
+          "signature": "(event: \"loop\", ms: number): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZProgress",
+      "tag": "z-progress",
+      "file": "packages/progress/progress.vue",
+      "props": [
+        {
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "type": "string | number"
+        },
+        {
+          "name": "percent",
+          "type": "number"
+        },
+        {
+          "name": "color",
+          "type": "string"
+        },
+        {
+          "name": "arrow",
+          "type": "boolean"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZTable",
+      "tag": "z-table",
+      "file": "packages/table/table.vue",
+      "props": [
+        {
+          "name": "data",
+          "type": "Record<string, unknown>[]"
+        },
+        {
+          "name": "border",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "emptyText",
+          "type": "string"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "empty",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZTableColumn",
+      "tag": "z-table-column",
+      "file": "packages/table/table-column.ts",
+      "props": [
+        {
+          "name": "prop",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "width",
+          "type": "string | number"
+        },
+        {
+          "name": "align",
+          "type": "'center' | 'right' | 'left'",
+          "values": [
+            "center",
+            "right",
+            "left"
+          ]
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "TableColumnScope"
+        },
+        {
+          "name": "header",
+          "type": "Pick<TableColumnScope, \"column\">"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZForm",
+      "tag": "z-form",
+      "file": "packages/form/form.vue",
+      "props": [
+        {
+          "name": "inline",
+          "type": "boolean"
+        },
+        {
+          "name": "labelWidth",
+          "type": "string | number"
+        },
+        {
+          "name": "labelPosition",
+          "type": "'right' | 'top' | 'left'",
+          "values": [
+            "right",
+            "top",
+            "left"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "submit",
+          "signature": "(event: \"submit\", evt: Event): void"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZFormItem",
+      "tag": "z-form-item",
+      "file": "packages/form/form-item.vue",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "required",
+          "type": "boolean"
+        },
+        {
+          "name": "labelWidth",
+          "type": "string | number"
+        },
+        {
+          "name": "hint",
+          "type": "string"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "label",
+          "type": "{}"
+        },
+        {
+          "name": "default",
+          "type": "{}"
+        },
+        {
+          "name": "error",
+          "type": "{}"
+        },
+        {
+          "name": "hint",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZPattern",
+      "tag": "z-pattern",
+      "file": "packages/pattern/pattern.vue",
+      "props": [
+        {
+          "name": "type",
+          "type": "'stripes' | 'squares' | 'rhombus' | 'dots'",
+          "values": [
+            "stripes",
+            "squares",
+            "rhombus",
+            "dots"
+          ]
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "ZMarquee",
+      "tag": "z-marquee",
+      "file": "packages/marquee/marquee.vue",
+      "props": [
+        {
+          "name": "fixed",
+          "type": "boolean"
+        },
+        {
+          "name": "paused",
+          "type": "boolean"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    }
+  ],
+  "options": {
+    "MessageOptions": [
+      {
+        "name": "message",
+        "type": "string | (() => VNodeChild)",
+        "required": true
+      },
+      {
+        "name": "type",
+        "type": "'warning' | 'error'",
+        "values": [
+          "warning",
+          "error"
+        ]
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "default": "3000"
+      },
+      {
+        "name": "placement",
+        "type": "'bottom' | 'top'",
+        "values": [
+          "bottom",
+          "top"
+        ],
+        "default": "'top'"
+      },
+      {
+        "name": "key",
+        "type": "string"
+      },
+      {
+        "name": "customClass",
+        "type": "string"
+      },
+      {
+        "name": "icon",
+        "type": "string | false"
+      },
+      {
+        "name": "onClose",
+        "type": "() => void"
+      }
+    ],
+    "ConfirmOptions": [
+      {
+        "name": "type",
+        "type": "'band' | 'dialog'",
+        "values": [
+          "band",
+          "dialog"
+        ],
+        "default": "'band'"
+      },
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "message",
+        "type": "string | (() => VNodeChild)",
+        "required": true
+      },
+      {
+        "name": "confirmText",
+        "type": "string"
+      },
+      {
+        "name": "cancelText",
+        "type": "string"
+      },
+      {
+        "name": "showCancel",
+        "type": "boolean",
+        "default": "true"
+      },
+      {
+        "name": "danger",
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "checkbox",
+        "type": "string"
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "default": "false"
+      },
+      {
+        "name": "onCheck",
+        "type": "(checked: boolean) => void"
+      },
+      {
+        "name": "width",
+        "type": "string | number"
+      },
+      {
+        "name": "customClass",
+        "type": "string"
+      },
+      {
+        "name": "maskClosable",
+        "type": "boolean",
+        "default": "true"
+      }
+    ],
+    "WipeOptions": [
+      {
+        "name": "text",
+        "type": "string"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "default": "'#606060'"
+      },
+      {
+        "name": "onCovered",
+        "type": "() => unknown"
+      }
+    ]
+  },
+  "tokens": [
+    {
+      "name": "--z-color-black",
+      "value": "#000"
+    },
+    {
+      "name": "--z-color-white",
+      "value": "#fff"
+    },
+    {
+      "name": "--z-color-primary",
+      "value": "#008bff"
+    },
+    {
+      "name": "--z-color-success",
+      "value": "#00cc0d"
+    },
+    {
+      "name": "--z-color-danger",
+      "value": "#c01c00"
+    },
+    {
+      "name": "--z-color-warning",
+      "value": "#ffc300"
+    },
+    {
+      "name": "--z-color-info",
+      "value": "#ccc"
+    },
+    {
+      "name": "--z-color-ether",
+      "value": "#fe427e"
+    },
+    {
+      "name": "--z-color-fire",
+      "value": "#ff5522"
+    },
+    {
+      "name": "--z-color-electric",
+      "value": "#2eb6ff"
+    },
+    {
+      "name": "--z-color-ice",
+      "value": "#98eff0"
+    },
+    {
+      "name": "--z-color-physical",
+      "value": "#f0d12a"
+    },
+    {
+      "name": "--z-round-border-radius",
+      "value": "9999px"
+    },
+    {
+      "name": "--z-ease-out",
+      "value": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    {
+      "name": "--z-ease-in",
+      "value": "cubic-bezier(0.55, 0, 1, 0.45)"
+    },
+    {
+      "name": "--z-ease-spring",
+      "value": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+    },
+    {
+      "name": "--z-duration-fast",
+      "value": "120ms"
+    },
+    {
+      "name": "--z-duration-base",
+      "value": "200ms"
+    },
+    {
+      "name": "--z-duration-slow",
+      "value": "320ms"
+    },
+    {
+      "name": "--z-button-disabled-color",
+      "value": "#2e2e2e"
+    },
+    {
+      "name": "--z-link-disabled-color",
+      "value": "#666"
+    },
+    {
+      "name": "--z-collapse-content-color",
+      "value": "#c6c6c6"
+    },
+    {
+      "name": "--z-collapse-plain-header-background",
+      "value": "#222"
+    },
+    {
+      "name": "--z-black",
+      "value": "#000"
+    },
+    {
+      "name": "--z-ring",
+      "value": "#313131"
+    },
+    {
+      "name": "--z-ring-hl",
+      "value": "rgb(74, 74, 74)"
+    },
+    {
+      "name": "--z-light-a",
+      "value": "#ffde00"
+    },
+    {
+      "name": "--z-on-light",
+      "value": "#000"
+    },
+    {
+      "name": "--z-text",
+      "value": "#fff"
+    },
+    {
+      "name": "--z-text-disabled",
+      "value": "#666"
+    },
+    {
+      "name": "--z-text-pressed",
+      "value": "#808080"
+    },
+    {
+      "name": "--z-text-dim",
+      "value": "#4d4d4d"
+    },
+    {
+      "name": "--z-text-dim-2",
+      "value": "#404040"
+    },
+    {
+      "name": "--z-title",
+      "value": "#c5c5c5"
+    },
+    {
+      "name": "--z-placeholder",
+      "value": "#383838"
+    },
+    {
+      "name": "--z-field-fill",
+      "value": "#1a1a1a"
+    },
+    {
+      "name": "--z-row",
+      "value": "#202020"
+    },
+    {
+      "name": "--z-separator",
+      "value": "rgb(25, 25, 25)"
+    },
+    {
+      "name": "--z-separator-alpha",
+      "value": "rgba(50, 50, 50, 0.48)"
+    },
+    {
+      "name": "--z-panel",
+      "value": "#323232"
+    },
+    {
+      "name": "--z-panel-black",
+      "value": "rgba(0, 0, 0, 0.6280091534)"
+    },
+    {
+      "name": "--z-track",
+      "value": "#222222"
+    },
+    {
+      "name": "--z-track-fill",
+      "value": "#a4a4a4"
+    },
+    {
+      "name": "--z-scrollbar-ring",
+      "value": "#313031"
+    },
+    {
+      "name": "--z-scrollbar-fg",
+      "value": "#808080"
+    },
+    {
+      "name": "--z-switch-off",
+      "value": "#313131"
+    },
+    {
+      "name": "--z-switch-on",
+      "value": "#54ad00"
+    },
+    {
+      "name": "--z-tick",
+      "value": "#00cc0e"
+    },
+    {
+      "name": "--z-tips",
+      "value": "#ffdb00"
+    },
+    {
+      "name": "--z-count",
+      "value": "#fedf4c"
+    },
+    {
+      "name": "--z-error-text",
+      "value": "#ad3e31"
+    },
+    {
+      "name": "--z-error-bg",
+      "value": "#801200"
+    },
+    {
+      "name": "--z-lock-fill",
+      "value": "#131313"
+    },
+    {
+      "name": "--z-selection",
+      "value": "#0862e1"
+    },
+    {
+      "name": "--z-tint-hover",
+      "value": "0.961"
+    },
+    {
+      "name": "--z-tint-pressed",
+      "value": "0.784"
+    },
+    {
+      "name": "--z-dim-overlay",
+      "value": "0.733"
+    },
+    {
+      "name": "--z-dim-knob",
+      "value": "0.573"
+    },
+    {
+      "name": "--z-light-leg",
+      "value": "750ms"
+    },
+    {
+      "name": "--z-ease-pulse-grow",
+      "value": "cubic-bezier(0.333, 0, 0.667, 0.029)"
+    },
+    {
+      "name": "--z-ease-pulse-return",
+      "value": "cubic-bezier(0.333, 0.925, 0.667, 1)"
+    },
+    {
+      "name": "--z-pulse-duration",
+      "value": "300ms"
+    },
+    {
+      "name": "--z-release-duration",
+      "value": "133ms"
+    },
+    {
+      "name": "--z-focus-width",
+      "value": "3px"
+    },
+    {
+      "name": "--z-ease-unity",
+      "value": "cubic-bezier(0.333, 0, 0.667, 1)"
+    },
+    {
+      "name": "--z-tint-fade",
+      "value": "100ms"
+    },
+    {
+      "name": "--z-fade-duration",
+      "value": "167ms"
+    },
+    {
+      "name": "--z-font-impact",
+      "value": "\"Z Impact\", Impact, Haettenschweiler, \"Arial Narrow Bold\", sans-serif"
+    }
+  ],
+  "icons": [
+    "home",
+    "search",
+    "loading",
+    "error",
+    "success",
+    "check",
+    "close",
+    "undo",
+    "plus",
+    "circle-plus",
+    "minus",
+    "circle-minus",
+    "arrow-left",
+    "arrow-right",
+    "arrow-top",
+    "arrow-bottom",
+    "caret-left",
+    "caret-right",
+    "caret-top",
+    "caret-bottom",
+    "info",
+    "bold",
+    "italic",
+    "visible",
+    "invisible"
+  ]
+}

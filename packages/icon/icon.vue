@@ -32,6 +32,6 @@ const iconStyle = computed(() => {
 })
 </script>
 
-<style scoped>
+<style>
 @import './icon.scss';
 </style>

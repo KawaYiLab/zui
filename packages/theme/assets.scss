@@ -1,0 +1,7 @@
+@layer zui {
+  :where(:root) {
+    @each $path in $z-shared-assets {
+      #{z-asset-var($path)}: #{z-asset-url($path)};
+    }
+  }
+}

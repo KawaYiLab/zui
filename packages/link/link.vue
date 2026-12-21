@@ -43,7 +43,9 @@ const props = defineProps({
   icon: String
 })
 
-const emit = defineEmits<{ click: [evt: MouseEvent | KeyboardEvent] }>()
+const emit = defineEmits<{
+  click: [evt: MouseEvent | KeyboardEvent]
+}>()
 const clickLinkHandler = (e: MouseEvent | KeyboardEvent) => {
   if (!props.disabled && !props.href) {
     emit('click', e)
@@ -51,6 +53,6 @@ const clickLinkHandler = (e: MouseEvent | KeyboardEvent) => {
 }
 </script>
 
-<style scoped>
+<style>
 @import './link.scss';
 </style>

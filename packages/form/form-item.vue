@@ -77,6 +77,6 @@ const labelStyle = computed(() => {
 })
 </script>
 
-<style scoped>
+<style>
 @import './form.scss';
 </style>

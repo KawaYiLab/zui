@@ -54,43 +54,10 @@
           :class="['side-nav', { 'show': menuVisible }]"
           @change="onMenuChange"
         >
-          <z-menu-item name="getting-started">{{ $t('layout.menu.getting-started') }}</z-menu-item>
-          <div class="side-nav__group">{{ $t('layout.menu.general') }}</div>
-          <z-menu-item name="component-icon">{{ $t('layout.menu.icon') }}</z-menu-item>
-          <z-menu-item name="component-button">{{ $t('layout.menu.button') }}</z-menu-item>
-          <z-menu-item name="component-link">{{ $t('layout.menu.link') }}</z-menu-item>
-          <div class="side-nav__group">{{ $t('layout.menu.navigation') }}</div>
-          <z-menu-item name="component-menu">{{ $t('layout.menu.menu') }}</z-menu-item>
-          <z-menu-item name="component-tabs">{{ $t('layout.menu.tabs') }}</z-menu-item>
-          <z-menu-item name="component-dropdown">{{ $t('layout.menu.dropdown') }}</z-menu-item>
-          <z-menu-item name="component-pagination">{{ $t('layout.menu.pagination') }}</z-menu-item>
-          <div class="side-nav__group">{{ $t('layout.menu.data-entry') }}</div>
-          <z-menu-item name="component-radio">{{ $t('layout.menu.radio') }}</z-menu-item>
-          <z-menu-item name="component-checkbox">{{ $t('layout.menu.checkbox') }}</z-menu-item>
-          <z-menu-item name="component-input">{{ $t('layout.menu.input') }}</z-menu-item>
-          <z-menu-item name="component-textarea">{{ $t('layout.menu.textarea') }}</z-menu-item>
-          <z-menu-item name="component-select">{{ $t('layout.menu.select') }}</z-menu-item>
-          <z-menu-item name="component-switch">{{ $t('layout.menu.switch') }}</z-menu-item>
-          <z-menu-item name="component-slider">{{ $t('layout.menu.slider') }}</z-menu-item>
-          <z-menu-item name="component-form">{{ $t('layout.menu.form') }}</z-menu-item>
-          <div class="side-nav__group">{{ $t('layout.menu.data-display') }}</div>
-          <z-menu-item name="component-table">{{ $t('layout.menu.table') }}</z-menu-item>
-          <z-menu-item name="component-progress">{{ $t('layout.menu.progress') }}</z-menu-item>
-          <z-menu-item name="component-badge">{{ $t('layout.menu.badge') }}</z-menu-item>
-          <z-menu-item name="component-card">{{ $t('layout.menu.card') }}</z-menu-item>
-          <z-menu-item name="component-collapse">{{ $t('layout.menu.collapse') }}</z-menu-item>
-          <div class="side-nav__group">{{ $t('layout.menu.feedback') }}</div>
-          <z-menu-item name="component-tooltip">{{ $t('layout.menu.tooltip') }}</z-menu-item>
-          <z-menu-item name="component-message">{{ $t('layout.menu.message') }}</z-menu-item>
-          <z-menu-item name="component-modal">{{ $t('layout.menu.modal') }}</z-menu-item>
-          <z-menu-item name="component-confirm">{{ $t('layout.menu.confirm') }}</z-menu-item>
-          <z-menu-item name="component-drawer">{{ $t('layout.menu.drawer') }}</z-menu-item>
-          <z-menu-item name="component-wipe">{{ $t('layout.menu.wipe') }}</z-menu-item>
-          <div class="side-nav__group">{{ $t('layout.menu.other') }}</div>
-          <z-menu-item name="component-scrollbar">{{ $t('layout.menu.scrollbar') }}</z-menu-item>
-          <z-menu-item name="component-backtop">{{ $t('layout.menu.backtop') }}</z-menu-item>
-          <z-menu-item name="component-pattern">{{ $t('layout.menu.pattern') }}</z-menu-item>
-          <z-menu-item name="component-marquee">{{ $t('layout.menu.marquee') }}</z-menu-item>
+          <template v-for="item in nav" :key="item.group">
+            <div class="side-nav__group">{{ $t(`layout.menu.${item.group}`) }}</div>
+            <z-menu-item v-for="page in item.pages" :key="page" :name="routeNameOf(page)">{{ $t(`layout.menu.${page}`) }}</z-menu-item>
+          </template>
         </z-menu>
         <router-view></router-view>
       </div>
@@ -112,6 +79,7 @@ import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useZenless, locale } from 'zui'
 import * as i18n from '@/locale'
+import { nav, routeNameOf } from '@/pages'
 import logo from '@/assets/interknot-logo.png'
 
 const router = useRouter()

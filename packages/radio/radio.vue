@@ -47,11 +47,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, onBeforeUnmount, onMounted, ref, watch, watchEffect, type PropType } from 'vue'
-import type { ZenlessSize } from '@src/types'
-import { generateId, oneOf } from '@src/utils'
-import { radioModes, radioShapes, radioGroupContextKey, type RadioMode, type RadioShape, type RadioGroupValue, type RadioValue } from './constants'
-import { zenlessSizes } from '../constants'
+import { computed, inject, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
+import { generateId } from '@src/utils'
+import { radioGroupContextKey, type RadioGroupValue, type RadioValue } from './constants'
+import { radioProps } from './props'
 import { useZenless } from 'zui/index'
 
 defineOptions({
@@ -60,28 +59,7 @@ defineOptions({
 
 const zenless = useZenless()
 const radioGroup = inject(radioGroupContextKey, null)
-const props = defineProps({
-  modelValue: [String, Number, Boolean],
-  value: [String, Number],
-  disabled: Boolean,
-  size: {
-    type: String as PropType<ZenlessSize>,
-    validator: oneOf(zenlessSizes)
-  },
-  mode: {
-    type: String as PropType<RadioMode>,
-    default: 'radio',
-    validator: oneOf(radioModes)
-  },
-  name: String,
-  shape: {
-    type: String as PropType<RadioShape>,
-    default: 'label',
-    validator: oneOf(radioShapes)
-  },
-  indeterminate: Boolean,
-  label: [String, Number]
-})
+const props = defineProps(radioProps)
 const radioRef = ref<HTMLInputElement | null>(null)
 const actualValue = computed(() => props.value ?? generateId())
 const radioSize = computed(() => (
@@ -144,7 +122,10 @@ onBeforeUnmount(() => {
   stopSegObserver()
 })
 
-const emit = defineEmits(['update:modelValue', 'change'])
+const emit = defineEmits<{
+  'update:modelValue': [value: RadioGroupValue | undefined]
+  change: [value: RadioGroupValue | undefined]
+}>()
 
 const modelValue = computed<RadioGroupValue | undefined>({
   get() {
@@ -180,6 +161,6 @@ const modelValue = computed<RadioGroupValue | undefined>({
 })
 </script>
 
-<style scoped>
+<style>
 @import './radio.scss';
 </style>

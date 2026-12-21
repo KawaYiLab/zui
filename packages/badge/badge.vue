@@ -57,6 +57,6 @@ watch(() => props.isDot, (on) => {
 })
 </script>
 
-<style scoped>
+<style>
 @import './badge.scss';
 </style>

@@ -16,6 +16,7 @@
 <script setup>
 import { ref, watchEffect } from 'vue'
 import Prism from 'prismjs'
+import 'prismjs/components/prism-typescript'
 
 defineOptions({
   name: 'SourceCode'

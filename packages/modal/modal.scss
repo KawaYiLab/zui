@@ -355,7 +355,7 @@
           flex-direction: column;
         }
       }
-      :deep(.z-scrollbar__view) {
+      .z-scrollbar__view {
         width: 100%;
       }
     }
@@ -446,7 +446,7 @@
       align-items: center;
       gap: 13px;
       padding: 0 23px;
-      :deep(.z-button + .z-button) {
+      .z-button + .z-button {
         margin-left: 0;
       }
     }
@@ -671,7 +671,7 @@
         border-radius: 0;
       }
       .z-modal__body {
-        :deep(.z-scrollbar__view) {
+        .z-scrollbar__view {
           padding: 20px 40px;
           display: flex;
           flex-direction: column;

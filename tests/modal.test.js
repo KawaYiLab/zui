@@ -4,6 +4,7 @@ import { ZModal, useMessage } from 'zui'
 import { page, userEvent } from 'vitest/browser'
 import { mount, wait, expectNoA11yViolations, active } from './helpers'
 import ModalDemo from './fixtures/ModalDemo.vue'
+import ModalPropsDemo from './fixtures/ModalPropsDemo.vue'
 import StackDemo from './fixtures/StackDemo.vue'
 
 const openModal = async () => {
@@ -189,5 +190,42 @@ describe('ZModal', () => {
     await openModal()
     await wait(400)
     await expectNoA11yViolations()
+  })
+})
+
+describe('ZModal 属性', () => {
+  const openWith = async (attrs = {}) => {
+    const screen = await mount(ModalPropsDemo, { attrs })
+    await screen.getByRole('button', { name: '打开弹窗' }).click()
+    const dialog = page.getByRole('dialog', { name: '编辑资料' })
+    await expect.element(dialog).toBeVisible()
+    return { screen, dialog }
+  }
+
+  test('取消、确认按钮只发事件，不自己关闭弹窗', async () => {
+    const { screen, dialog } = await openWith()
+    await dialog.getByRole('button', { name: '取消' }).click()
+    await dialog.getByRole('button', { name: '确认' }).click()
+    await expect.element(screen.getByTestId('log')).toHaveTextContent('cancel|confirm')
+    await expect.element(dialog).toBeVisible()
+  })
+
+  test('show-footer 为 false 时没有按钮区', async () => {
+    const { dialog } = await openWith({ showFooter: false })
+    expect(dialog.element().querySelector('.z-modal__footer')).toBe(null)
+  })
+
+  test('closable 和 mask-closable 都关掉时，Esc 不关闭弹窗', async () => {
+    const { screen, dialog } = await openWith({ closable: false, maskClosable: false })
+    await userEvent.keyboard('{Escape}')
+    await wait(300)
+    await expect.element(dialog).toBeVisible()
+    expect(screen.getByTestId('log').element().textContent).toBe('')
+  })
+
+  test('width 传数字按 px 计算', async () => {
+    const { dialog } = await openWith({ width: 420 })
+    const wrap = dialog.element().querySelector('.z-modal__wrap')
+    expect(wrap.style.width).toBe('420px')
   })
 })

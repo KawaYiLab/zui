@@ -152,6 +152,6 @@ onBeforeUnmount(() => {
 defineExpose({ reveal })
 </script>
 
-<style scoped>
+<style>
 @import './wipe.scss';
 </style>

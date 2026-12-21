@@ -91,6 +91,18 @@ describe('ZSelect', () => {
     await expect.element(combo).toHaveValue('Beijing')
   })
 
+  test('原生表单提交的是选项的值，不是显示文字', async () => {
+    const { screen, combo } = await setup({ name: 'city' })
+    await combo.click()
+    await option('Beijing').click()
+    await expect.element(screen.getByTestId('value')).toHaveTextContent('bj')
+    await expect.element(combo).toHaveValue('Beijing')
+    expect(combo.element().hasAttribute('name')).toBe(false)
+    const fields = document.querySelectorAll('input[name="city"]')
+    expect(fields.length).toBe(1)
+    expect(fields[0].value).toBe('bj')
+  })
+
   test('展开状态没有 axe 检出的无障碍问题', async () => {
     const { combo } = await setup()
     await combo.click()

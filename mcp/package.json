@@ -1,0 +1,43 @@
+{
+  "name": "@kawayilab/zui-mcp",
+  "version": "1.1.0",
+  "description": "zui 组件库的 MCP 服务器：查组件 API、示例和主题变量，检查模板写法",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://interk.net/zui/#/guide/ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KawaYiLab/zui.git",
+    "directory": "mcp"
+  },
+  "keywords": [
+    "mcp",
+    "vue",
+    "zui"
+  ],
+  "bin": {
+    "zui-mcp": "./server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "src",
+    "data"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "data": "node ../scripts/build-docs.mjs --mcp data",
+    "pretest": "npm run data",
+    "test": "node --test",
+    "prepack": "npm run data"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.0.0",
+    "@vue/compiler-dom": "^3.5.0",
+    "zod": "^4.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

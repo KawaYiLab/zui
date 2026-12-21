@@ -1,6 +1,6 @@
 {
   "name": "@kawayilab/zui",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "仿绝区零界面的 Vue 3 组件库，fork 自 ChrisChan13/zenless-ui",
   "license": "MIT",
   "type": "module",
@@ -25,6 +25,7 @@
   "main": "./lib/zui.js",
   "module": "./lib/zui.js",
   "types": "./types/packages/index.d.ts",
+  "web-types": "./web-types.json",
   "exports": {
     ".": {
       "types": "./types/packages/index.d.ts",
@@ -36,7 +37,10 @@
   },
   "files": [
     "lib",
-    "types"
+    "types",
+    "docs",
+    "web-types.json",
+    "AGENTS.md"
   ],
   "sideEffects": [
     "*.css"
@@ -51,7 +55,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "vue-tsc --noEmit",
-    "prepack": "npm run build:lib"
+    "prepack": "npm run build:lib && npm run docs",
+    "meta": "node scripts/build-meta.mjs",
+    "docs": "node scripts/build-docs.mjs"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
@@ -69,6 +75,7 @@
     "vitest": "^4.1.12",
     "vitest-browser-vue": "^2.1.0",
     "vue": "^3.5.0",
+    "vue-component-meta": "^3.4.4",
     "vue-router": "^5.0.0",
     "vue-tsc": "^3.1.0"
   }

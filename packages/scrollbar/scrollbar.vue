@@ -104,6 +104,6 @@ defineExpose({
 })
 </script>
 
-<style scoped>
+<style>
 @import './scrollbar.scss';
 </style>

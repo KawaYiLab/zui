@@ -1,5 +1,18 @@
+$z-reset-blocks: backtop, badge, button, card, checkbox, collapse, confirm, dropdown, form, icon, input, link,
+  marquee, menu, message, modal, pagination, pattern, progress, radio, scrollbar, select, slider, switch, tab,
+  textarea, tooltip, wipe;
+$z-own: '';
+@each $b in $z-reset-blocks {
+  $one: '[class^="z-#{$b}"], [class*=" z-#{$b}"]';
+  @if $z-own == '' {
+    $z-own: $one;
+  } @else {
+    $z-own: '#{$z-own}, #{$one}';
+  }
+}
+
 @layer zui {
-  :where([class^="z-"], [class*=" z-"]) {
+  :where(#{$z-own}) {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -10,8 +23,8 @@
     box-sizing: border-box;
   }
 
-  :is(button, input, textarea, select):where([class^="z-"], [class*=" z-"]),
-  :where([class^="z-"], [class*=" z-"]) :is(button, input, textarea, select) {
+  :is(button, input, textarea, select):where(#{$z-own}),
+  :where(#{$z-own}) :is(button, input, textarea, select) {
     font-family: inherit;
   }
 }

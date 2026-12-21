@@ -76,6 +76,6 @@ const handleClick = () => {
 }
 </script>
 
-<style scoped>
+<style>
 @import './collapse.scss';
 </style>

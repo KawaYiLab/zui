@@ -29,9 +29,22 @@ createApp(App).use(Zui, { isBold: true }).mount('#app')
 
 组件的样式按 `border-box` 计算尺寸，页面需要有全局样式 `*, *::before, *::after { box-sizing: border-box; }`。
 
+组件样式都在 `@layer zui` 里，页面上不分层的样式总能覆盖它。项目用 Tailwind 这类分层样式时，在入口 CSS 的最前面声明图层顺序，把 `zui` 放在工具类之前，工具类才能覆盖组件样式：
+
+```css
+@layer theme, base, zui, components, utilities;
+```
+
 组件不指定正文字体，沿用页面的字体；文档站用的游戏字体不随包发布。
 
 也可以只引入用到的组件：`import { ZButton, useMessage } from '@kawayilab/zui'`。
+
+每个组件都导出属性和实例类型，命名同 Element Plus：`ButtonProps`、`ButtonInstance`、`InputInstance` 等。
+
+## 给 AI 用
+
+- 包里的 `docs/` 有每个组件的 Markdown 文档，内容和装的版本一致；`AGENTS.md` 写了用 zui 时要注意的约定。
+- 文档站提供 [llms.txt](https://interk.net/zui/llms.txt) 和 [llms-full.txt](https://interk.net/zui/llms-full.txt)。
 
 在 Nuxt 中使用时，在 `.client.ts` 插件里注册，组件依赖浏览器环境。
 

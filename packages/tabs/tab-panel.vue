@@ -13,7 +13,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, inject, computed, onUnmounted, reactive, useSlots, onMounted, watch, getCurrentInstance } from 'vue'
+import { ref, inject, computed, onUnmounted, reactive, onMounted, watch, getCurrentInstance, type VNode } from 'vue'
 import { tabsContextKey, type TabPanelEntry } from './constants'
 import { generateId } from '@src/utils'
 
@@ -21,13 +21,16 @@ defineOptions({
   name: 'ZTabPanel'
 })
 
-const slots = useSlots()
 const props = defineProps({
   label: String,
   name: [String, Number],
   disabled: Boolean,
   lazy: Boolean
 })
+const slots = defineSlots<{
+  default?(): VNode[]
+  label?(): VNode[]
+}>()
 const tabs = inject(tabsContextKey)!
 const name = computed(() => props.name ?? generateId())
 const isActive = computed(() => {
@@ -56,6 +59,6 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped>
+<style>
 @import './tabs.scss';
 </style>

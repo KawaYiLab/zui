@@ -11,36 +11,15 @@
 
 <script setup lang="ts">
 import { computed, provide } from 'vue'
-import type { PropType } from 'vue'
-import type { ZenlessSize } from '@src/types'
-import { useZId, oneOf } from '@src/utils'
-import { radioModes, radioGroupContextKey, type RadioMode, type RadioGroupValue } from './constants'
-import { zenlessSizes } from '../constants'
+import { useZId } from '@src/utils'
+import { radioGroupContextKey, type RadioGroupValue } from './constants'
+import { radioGroupProps } from './props'
 
 defineOptions({
   name: 'ZRadioGroup'
 })
 
-const props = defineProps({
-  disabled: Boolean,
-  size: {
-    type: String as PropType<ZenlessSize>,
-    validator: oneOf(zenlessSizes)
-  },
-  min: Number,
-  max: Number,
-  mode: {
-    type: String as PropType<RadioMode>,
-    default: 'radio',
-    validator: oneOf(radioModes)
-  },
-  direction: {
-    type: String as PropType<'horizontal' | 'vertical'>,
-    default: 'horizontal',
-    validator: oneOf(['horizontal', 'vertical'])
-  },
-  gap: [String, Number]
-})
+const props = defineProps(radioGroupProps)
 
 const gapValue = computed(() => (
   props.gap == null || props.gap === '' ? null : (typeof props.gap === 'number' ? `${props.gap}px` : props.gap)
@@ -48,7 +27,9 @@ const gapValue = computed(() => (
 
 const modelValue = defineModel<RadioGroupValue>()
 
-const emit = defineEmits(['change'])
+const emit = defineEmits<{
+  change: [value: RadioGroupValue | undefined]
+}>()
 const changeEvent = (value: RadioGroupValue | undefined) => {
   modelValue.value = value
   emit('change', value)
@@ -64,6 +45,6 @@ provide(radioGroupContextKey, {
 })
 </script>
 
-<style scoped>
+<style>
 @import './radio-group.scss';
 </style>

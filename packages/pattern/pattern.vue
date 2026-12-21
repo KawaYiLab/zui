@@ -26,6 +26,6 @@ defineProps({
 })
 </script>
 
-<style scoped>
+<style>
 @import './pattern.scss';
 </style>

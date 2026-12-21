@@ -17,7 +17,9 @@ const props = defineProps({
   plain: Boolean
 })
 const modelValue = defineModel<CollapseName | CollapseName[] | null>()
-const emit = defineEmits(['change'])
+const emit = defineEmits<{
+  change: [activeNames: CollapseName[]]
+}>()
 
 const activeItems = ref<CollapseName[]>([])
 
@@ -57,6 +59,6 @@ provide(collapseContextKey, {
 })
 </script>
 
-<style scoped>
+<style>
 @import './collapse.scss';
 </style>

@@ -3,7 +3,7 @@
 @use 'sass:list';
 @layer zui {
 
-  $z-input-band-duration: z-div($z-pulse-duration, 2);
+  $z-input-band-duration: calc(var(--z-pulse-duration) / 2);
   $z-input-on: 'min(1, var(--z-input-grow) * 1000)';
 
   @mixin z-input-ring-vars($h, $step) {

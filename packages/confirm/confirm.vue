@@ -112,6 +112,6 @@ const settle = (confirmed: boolean) => {
 defineExpose({ close: () => settle(false) })
 </script>
 
-<style scoped>
+<style>
 @import './confirm.scss';
 </style>

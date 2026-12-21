@@ -27,8 +27,7 @@
         :class="['z-select__input', { 'is-readonly': searching }]"
         :readonly="!searching"
         :size="size"
-        :name="name"
-        :value="searching ? query : displayValue"
+        :model-value="searching ? query : displayValue"
         :disabled="disabled"
         :clearable="clearable && !searching"
         :placeholder="searching && hasValue ? String(displayValue) : placeholder"
@@ -55,10 +54,14 @@
         </z-scrollbar>
       </template>
     </z-dropdown>
+    <input v-if="name" type="hidden" :name="name" :value="hiddenValue" :disabled="disabled">
   </div>
 </template>
 
 <script setup lang="ts">
+import ZDropdown from '../dropdown/dropdown.vue'
+import ZInput from '../input/input.vue'
+import ZScrollbar from '../scrollbar/scrollbar.vue'
 import { ref, provide, computed, nextTick, type PropType } from 'vue'
 import { zenlessSizes } from '../constants'
 import { selectContextKey, type SelectValue } from './constants'
@@ -99,6 +102,7 @@ const displayValue = computed(() => {
 const isEmpty = computed(() => Object.keys(options.value).length === 0)
 const defaultEmptyText = computed(() => zenless?.locale?.data?.select?.empty || zhCn.data.select?.empty)
 const hasValue = computed(() => isValidValue(modelValue.value) && modelValue.value !== '')
+const hiddenValue = computed(() => (hasValue.value ? String(modelValue.value) : ''))
 
 const dropdownRef = ref<{
   open: () => Promise<void>
@@ -173,6 +177,6 @@ provide(selectContextKey, {
 })
 </script>
 
-<style scoped>
+<style>
 @import './select.scss';
 </style>

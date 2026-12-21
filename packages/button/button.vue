@@ -110,7 +110,9 @@ const iconReleaseStyle = computed(() => {
   return { '--z-release-rest': color }
 })
 
-const emit = defineEmits<{ click: [evt: MouseEvent] }>()
+const emit = defineEmits<{
+  click: [evt: MouseEvent]
+}>()
 
 const clickButtonHandler = (e: MouseEvent) => {
   emit('click', e)
@@ -174,6 +176,6 @@ onBeforeUnmount(() => {
 })
 </script>
 
-<style scoped>
+<style>
 @import './button.scss';
 </style>

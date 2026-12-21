@@ -181,6 +181,6 @@ const onKeydown = (e: KeyboardEvent) => {
 onBeforeUnmount(detach)
 </script>
 
-<style scoped>
+<style>
 @import './slider.scss';
 </style>

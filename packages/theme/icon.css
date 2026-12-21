@@ -6,7 +6,7 @@
 }
 
 @layer zui {
-  [class^="z-icon-"], [class*=" z-icon-"] {
+  :where([class^="z-icon-"], [class*=" z-icon-"]) {
     font-family: 'material_symbols';
     font-weight: normal;
     font-style: normal;
@@ -22,79 +22,79 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  .z-icon-home::before {
+  :where(.z-icon-home)::before {
     content: '\e88a';
   }
-  .z-icon-search::before {
+  :where(.z-icon-search)::before {
     content: '\e8b6';
   }
-  .z-icon-loading::before {
+  :where(.z-icon-loading)::before {
     content: '\e2e7';
   }
-  .z-icon-error::before {
+  :where(.z-icon-error)::before {
     content: '\e5c9';
   }
-  .z-icon-success::before {
+  :where(.z-icon-success)::before {
     content: '\e86c';
   }
-  .z-icon-check::before {
+  :where(.z-icon-check)::before {
     content: '\e5ca';
   }
-  .z-icon-close::before {
+  :where(.z-icon-close)::before {
     content: '\e5cd';
   }
-  .z-icon-undo::before {
+  :where(.z-icon-undo)::before {
     content: '\e166';
   }
-  .z-icon-plus::before {
+  :where(.z-icon-plus)::before {
     content: '\e145';
   }
-  .z-icon-circle-plus::before {
+  :where(.z-icon-circle-plus)::before {
     content: '\e147';
   }
-  .z-icon-minus::before {
+  :where(.z-icon-minus)::before {
     content: '\e15b';
   }
-  .z-icon-circle-minus::before {
+  :where(.z-icon-circle-minus)::before {
     content: '\e644';
   }
-  .z-icon-arrow-left::before {
+  :where(.z-icon-arrow-left)::before {
     content: '\e314';
   }
-  .z-icon-arrow-right::before {
+  :where(.z-icon-arrow-right)::before {
     content: '\e315';
   }
-  .z-icon-arrow-top::before {
+  :where(.z-icon-arrow-top)::before {
     content: '\e316';
   }
-  .z-icon-arrow-bottom::before {
+  :where(.z-icon-arrow-bottom)::before {
     content: '\e313';
   }
-  .z-icon-caret-left::before {
+  :where(.z-icon-caret-left)::before {
     content: '\e5de';
   }
-  .z-icon-caret-right::before {
+  :where(.z-icon-caret-right)::before {
     content: '\e5df';
   }
-  .z-icon-caret-top::before {
+  :where(.z-icon-caret-top)::before {
     content: '\e5c7';
   }
-  .z-icon-caret-bottom::before {
+  :where(.z-icon-caret-bottom)::before {
     content: '\e5c5';
   }
-  .z-icon-info::before {
+  :where(.z-icon-info)::before {
     content: '\e88e';
   }
-  .z-icon-bold::before {
+  :where(.z-icon-bold)::before {
     content: '\e238';
   }
-  .z-icon-italic::before {
+  :where(.z-icon-italic)::before {
     content: '\e23f';
   }
-  .z-icon-visible::before {
+  :where(.z-icon-visible)::before {
     content:'\e8f4';
   }
-  .z-icon-invisible::before {
+  :where(.z-icon-invisible)::before {
     content:'\e8f5';
   }
 }

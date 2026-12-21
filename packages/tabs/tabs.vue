@@ -57,7 +57,9 @@ defineProps({
 const panels = ref<TabPanelEntry[]>([])
 const modelValue = defineModel<TabName>()
 
-const emit = defineEmits(['change'])
+const emit = defineEmits<{
+  change: [name: TabName]
+}>()
 const uid = useZId('z-tabs')
 const headerRef = ref<HTMLElement | null>(null)
 
@@ -116,6 +118,6 @@ provide(tabsContextKey, {
 })
 </script>
 
-<style scoped>
+<style>
 @import './tabs.scss';
 </style>

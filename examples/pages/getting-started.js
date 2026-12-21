@@ -1,0 +1,22 @@
+export default [
+  { type: 'title', key: 'getting-started.title' },
+  { type: 'content', key: 'getting-started.brief' },
+  { type: 'header', key: 'getting-started.install' },
+  { type: 'content', key: 'getting-started.install-desc' },
+  { type: 'code', name: 'getting-started/install', lang: 'bash' },
+  { type: 'content', key: 'getting-started.css-desc' },
+  { type: 'code', name: 'getting-started/css', lang: 'css' },
+  { type: 'header', key: 'getting-started.import' },
+  { type: 'content', key: 'getting-started.import-desc' },
+  { type: 'code', name: 'getting-started/import', lang: 'js' },
+  { type: 'header', key: 'getting-started.config' },
+  { type: 'content', key: 'getting-started.config-desc' },
+  { type: 'code', name: 'getting-started/globals', lang: 'js' },
+  { type: 'content', key: 'getting-started.config-part' },
+  { type: 'code', name: 'getting-started/set-globals', lang: 'js' },
+  { type: 'header', key: 'getting-started.i18n' },
+  { type: 'content', key: 'getting-started.i18n-desc' },
+  { type: 'code', name: 'getting-started/i18n', lang: 'js' },
+  { type: 'header', key: 'getting-started.notes' },
+  { type: 'content', key: 'getting-started.notes-desc' }
+]

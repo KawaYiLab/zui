@@ -39,6 +39,9 @@
       @blur="handleBlur"
       @change="handleChange"
       @input="handleInput"
+      @compositionstart="handleCompositionStart"
+      @compositionupdate="handleCompositionUpdate"
+      @compositionend="handleCompositionEnd"
     ></textarea>
     <template v-else>
       <div v-if="$slots.prepend" class="z-input__prepend">
@@ -75,6 +78,9 @@
         @blur="handleBlur"
         @change="handleChange"
         @input="handleInput"
+        @compositionstart="handleCompositionStart"
+        @compositionupdate="handleCompositionUpdate"
+        @compositionend="handleCompositionEnd"
       >
       <div v-if="showPwdVisible || showClear || $slots.suffix || suffixIcon" class="z-input__suffix" @mousedown.prevent>
         <i v-if="showPwdVisible"
@@ -107,54 +113,20 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch, type CSSProperties, type InputHTMLAttributes, type PropType } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch, type InputHTMLAttributes } from 'vue'
 import { useZenless } from 'zui/index'
-import { zenlessSizes } from '../constants'
 import calcTextareaHeight from '@src/utils/textarea-height'
-import { isValidValue, oneOf } from '@src/utils/index'
-import type { ZenlessSize } from '@src/types'
+import { isValidValue } from '@src/utils/index'
 import { translate } from '@src/utils/locale'
 import { formItemContextKey } from '../form/constants'
+import { inputProps } from './props'
 
 defineOptions({
   name: 'ZInput'
 })
 
 const zenless = useZenless()
-const props = defineProps({
-  value: [String, Number],
-  type: {
-    type: String,
-    default: 'text'
-  },
-  name: String,
-  disabled: Boolean,
-  rows: [String, Number],
-  tabindex: [String, Number],
-  maxlength: [String, Number],
-  minlength: [String, Number],
-  placeholder: String,
-  clearable: Boolean,
-  size: {
-    type: String as PropType<ZenlessSize>,
-    validator: oneOf(zenlessSizes)
-  },
-  prefixIcon: String,
-  suffixIcon: String,
-  autocomplete: {
-    type: String,
-    default: 'off'
-  },
-  autofocus: Boolean,
-  readonly: Boolean,
-  textAlign: String as PropType<CSSProperties['textAlign']>,
-  autoSize: Boolean,
-  id: String,
-  ariaLabel: String,
-  ariaInvalid: [Boolean, String] as PropType<InputHTMLAttributes['aria-invalid']>,
-  inputmode: String as PropType<InputHTMLAttributes['inputmode']>,
-  enterkeyhint: String as PropType<InputHTMLAttributes['enterKeyHint']>
-})
+const props = defineProps(inputProps)
 
 const modelValue = defineModel<string | number>({
   type: [String, Number]
@@ -175,7 +147,7 @@ const textareaHeight = ref<number>()
 const focused = ref(!props.disabled && !props.readonly && props.autofocus)
 const hovering = ref(false)
 const showClear = computed(() => (
-  props.clearable && (modelValue.value || props.value) && !props.disabled &&
+  props.clearable && modelValue.value && !props.disabled &&
   (props.readonly ? (focused.value || hovering.value) : true)
 ))
 const showSuffix = computed(() => (
@@ -183,7 +155,7 @@ const showSuffix = computed(() => (
 ))
 const passwordVisible = ref(false)
 const showPwdVisible = computed(() => (
-  props.type === 'password' && ((modelValue.value || props.value) || !props.disabled && !props.readonly && (focused.value || hovering.value))
+  props.type === 'password' && (modelValue.value || !props.disabled && !props.readonly && (focused.value || hovering.value))
 ))
 const emit = defineEmits<{
   focus: [evt: FocusEvent]
@@ -213,12 +185,6 @@ const syncValue = (value: string | number) => {
   setInputValue(value)
   nextTick(resizeTextarea)
 }
-watch(() => props.value, (value) => {
-  if (!isValidValue(value)) return
-  syncValue(value)
-}, {
-  immediate: true
-})
 watch(modelValue, (value) => {
   if (!isValidValue(value)) return
   syncValue(value)
@@ -277,7 +243,25 @@ const handleBlur = (evt: FocusEvent) => {
 const handleChange = (evt: Event) => {
   emit('change', (evt.target as HTMLInputElement).value)
 }
+const isComposing = ref(false)
+const isKorean = (text: string) => /[\uAC00-\uD7AF\u3130-\u318F]/.test(text)
+const handleCompositionStart = () => {
+  isComposing.value = true
+}
+const handleCompositionUpdate = (evt: CompositionEvent) => {
+  const text = (evt.target as HTMLInputElement).value
+  isComposing.value = !isKorean(text.slice(-1))
+}
+const handleCompositionEnd = (evt: CompositionEvent) => {
+  if (!isComposing.value) return
+  isComposing.value = false
+  handleInput(evt)
+}
 const handleInput = (evt: Event) => {
+  if (isComposing.value) {
+    resizeTextarea()
+    return
+  }
   const value = (evt.target as HTMLInputElement).value
   modelValue.value = value
   emit('input', value)
@@ -307,6 +291,6 @@ const handleClear = () => {
 }
 </script>
 
-<style scoped>
+<style>
 @import './input.scss';
 </style>

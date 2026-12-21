@@ -26,21 +26,21 @@
     .z-select__input.z-input {
       --z-pulse-px: #{z-pulse-px(10, dd78, $h)};
       @include z-surface(dd78, $h);
-      :deep(.z-input__inner) {
+      .z-input__inner {
         padding: 0 0 0 (math.round(z-u(36, dd78, $h)) - 1px);
       }
-      :deep(.z-input__suffix) {
+      .z-input__suffix {
         padding-right: 0;
         margin-left: 0;
       }
-      :deep(.z-input__clear) {
+      .z-input__clear {
         margin-left: z-div($h - $disc, 2);
         margin-right: z-div($h - $disc, 2) - 1px;
       }
-      :deep(.z-input__clear:not(:last-child)) {
+      .z-input__clear:not(:last-child) {
         margin-right: 0;
       }
-      :deep(.z-input__clear + .z-select__arrow) {
+      .z-input__clear + .z-select__arrow {
         margin-left: max(4px, z-snap(z-u(12, dd78, $h)));
       }
       .z-select__arrow {
@@ -81,20 +81,20 @@
     }
     &:not(.is-disabled) &__input.z-input {
       cursor: pointer;
-      :deep(.z-input__inner) {
+      .z-input__inner {
         cursor: pointer;
       }
     }
-    &.is-searching &__input.z-input :deep(.z-input__inner) {
+    &.is-searching &__input.z-input .z-input__inner {
       cursor: text;
     }
-    &__input :deep(.z-input__inner) {
+    &__input .z-input__inner {
       text-overflow: ellipsis;
     }
-    &.is-italic &__input :deep(.z-input__inner) {
+    &.is-italic &__input .z-input__inner {
       font-style: italic;
     }
-    &:not(.is-disabled) &__input :deep(.z-input__inner::placeholder) {
+    &:not(.is-disabled) &__input .z-input__inner::placeholder {
       color: #545454;
     }
     &__options {

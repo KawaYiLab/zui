@@ -24,6 +24,6 @@ defineProps({
 })
 </script>
 
-<style scoped>
+<style>
 @import './marquee.scss';
 </style>

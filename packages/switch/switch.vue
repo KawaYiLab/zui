@@ -46,12 +46,14 @@ const props = defineProps({
 const actualValue = computed(() => props.value ?? generateId())
 const modelValue = defineModel<boolean>({ default: false })
 
-const emit = defineEmits(['change'])
+const emit = defineEmits<{
+  change: [value: boolean]
+}>()
 const handleChange = () => {
   emit('change', modelValue.value)
 }
 </script>
 
-<style scoped>
+<style>
 @import './switch.scss';
 </style>

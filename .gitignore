@@ -3,3 +3,5 @@ dist
 lib
 types
 tests/__screenshots__
+/docs
+/web-types.json

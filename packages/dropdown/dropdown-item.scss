@@ -18,7 +18,7 @@
     @include touch-friendly;
     &:focus-visible,
     &.is-highlighted {
-      @include z-focus-light($offset: -$z-focus-width);
+      @include z-focus-light($offset: calc(-1 * var(--z-focus-width)));
     }
     &:active:not(.is-disabled):not(.is-active):not(.selected) {
       color: var(--z-text-pressed);

@@ -29,6 +29,14 @@ export default {
     },
     menu: {
       text: '菜单'
+    },
+    token: {
+      name: '变量',
+      value: '默认值'
+    },
+    browser: {
+      name: '浏览器',
+      version: '最低版本'
     }
   },
   layout: {
@@ -71,7 +79,13 @@ export default {
       scrollbar: 'Scrollbar 滚动视图',
       backtop: 'Backtop 回到顶部',
       pattern: 'Pattern 图案',
-      marquee: 'Marquee 跑马灯'
+      marquee: 'Marquee 跑马灯',
+      guide: '指南',
+      usage: '按需引入和类型',
+      theming: '主题',
+      nuxt: '在 Nuxt 中使用',
+      browser: '浏览器支持',
+      ai: 'AI'
     },
     float: {
       italic: '全局斜体',
@@ -82,7 +96,7 @@ export default {
     title: '快速上手',
     brief: 'zui 是一套仿 <i><b>绝区零</b></i> 界面的 Vue 3 组件库，fork 自 <a href="https://github.com/ChrisChan13/zenless-ui" target="_blank" rel="noopener">ChrisChan13/zenless-ui</a>，尺寸、颜色和动画按游戏客户端的实测值重做。',
     install: '安装',
-    'install-desc': '通过 npm 安装，需要 Vue 3.4 及以上版本：',
+    'install-desc': '通过 npm 安装，需要 Vue 3.5 及以上版本：',
     'css-desc': '组件的样式按<code>border-box</code>计算尺寸，页面需要有以下全局样式：',
     import: '引入 zui',
     'import-desc': '在<code>main.js</code>中注册组件并引入样式：',
@@ -607,7 +621,9 @@ export default {
       direction: '面板展开方向；auto 时根据可用空间决定',
       'max-height': '面板最大高度，数字按 px 计算，超出后在面板内滚动',
       eager: '首次展开前就渲染面板（处于隐藏状态）',
-      'popup-role': '面板的无障碍角色'
+      'popup-role': '面板的无障碍角色',
+      disabled: '禁用状态，禁用后不会展开',
+      'virtual-focus': '焦点留在触发器上，方向键只标出当前项，回车选中。用于可以输入的触发器，如 ZSelect 的搜索模式'
     },
     'dropdown-item': {
       command: '指令',
@@ -643,14 +659,17 @@ export default {
       disabled: '禁用状态',
       size: '尺寸',
       name: '原生 name 属性',
-      indeterminate: '半选状态'
+      indeterminate: '半选状态',
+      label: '不用默认插槽时显示的文字'
     },
     'checkbox-group': {
       'v-model': '绑定值，选中的 checkbox 的 value',
       disabled: '禁用状态',
       size: '尺寸',
       min: '可选数量最小值',
-      max: '可选数量最大值'
+      max: '可选数量最大值',
+      direction: '排列方向',
+      gap: '子项间距，数字按 px 计算'
     },
     input: {
       'v-model': '绑定值',
@@ -675,7 +694,9 @@ export default {
       inputmode: '原生 inputmode 属性',
       enterkeyhint: '原生 enterkeyhint 属性',
       'aria-label': '原生 input 的 aria-label',
-      'aria-invalid': '原生 input 的 aria-invalid'
+      'aria-invalid': '原生 input 的 aria-invalid',
+      rows: '原生属性',
+      'auto-size': '自适应内容高度'
     },
     textarea: {
       'v-model': '绑定值',
@@ -693,11 +714,16 @@ export default {
       readonly: '原生属性',
       'text-align': '输入框文字对齐方式',
       'text-align-values': '同 css 中 text-align 的值',
-      'auto-size': '自适应内容高度'
+      'auto-size': '自适应内容高度',
+      id: '原生 input 的 id，供 label 的 for 属性关联',
+      'aria-label': '原生 input 的 aria-label',
+      'aria-invalid': '原生 input 的 aria-invalid',
+      inputmode: '原生 inputmode 属性',
+      enterkeyhint: '原生 enterkeyhint 属性'
     },
     select: {
       'v-model': '绑定值',
-      name: '选择器的 name 属性',
+      name: '原生表单提交时的字段名，提交的是选中项的值',
       disabled: '是否禁用',
       placeholder: '占位符',
       clearable: '是否可清空',
@@ -753,7 +779,8 @@ export default {
     'table-column': {
       prop: '对应列内容的字段名',
       label: '显示的标题',
-      width: '对应列的宽度'
+      width: '对应列的宽度',
+      align: '表头和单元格的对齐方式，默认居中'
     },
     progress: {
       type: '进度条类型',
@@ -811,7 +838,8 @@ export default {
       scroll: '正文外包一层 z-scrollbar；false 时正文铺满弹窗剩余高度，需自行处理滚动',
       teleport: '把弹窗的 DOM 移到指定位置，传选择器，如 body。打开的弹窗在浏览器顶层，层级不受位置影响',
       inline: '嵌入页面：原地渲染并铺满父元素，没有遮罩、入场动画、滚动锁定、焦点管理和 Esc 关闭',
-      'escape-fallback': '焦点不在任何元素上时，由最上层的弹窗响应 Esc'
+      'escape-fallback': '焦点不在任何元素上时，由最上层的弹窗响应 Esc',
+      width: '弹窗宽度，数字按 px 计算'
     },
     drawer: {
       'v-model': '是否显示 drawer',
@@ -825,7 +853,14 @@ export default {
       'cancel-text': '取消按钮的文字',
       'cancel-text-default': '取消',
       'confirm-text': '确认按钮的文字',
-      'confirm-text-default': '确认'
+      'confirm-text-default': '确认',
+      'title-en': '标题后的英文小标签，如 GENERAL',
+      inline: '嵌入页面：原地渲染并铺满父元素，没有遮罩、入场动画、滚动锁定、焦点管理和 Esc 关闭',
+      teleport: '把弹窗的 DOM 移到指定位置，传选择器，如 body。打开的弹窗在浏览器顶层，层级不受位置影响',
+      well: '正文放在深色圆角内容区中；false 时正文直接放在弹窗底板上',
+      'escape-fallback': '焦点不在任何元素上时，由最上层的弹窗响应 Esc',
+      scroll: '正文外包一层 z-scrollbar；false 时正文铺满弹窗剩余高度，需自行处理滚动',
+      width: '抽屉宽度，数字按 px 计算'
     },
     scrollbar: {
       fixed: '设置内容不超过 container 时是否显示滚动条，\n可单独设置 x 轴和 y 轴',
@@ -844,6 +879,29 @@ export default {
     marquee: {
       fixed: '是否铺满整个窗口并垫在页面最底下（全站背景）；默认铺满最近的定位父元素',
       paused: '是否暂停字带滚动，例如全屏弹窗盖住时'
+    },
+    'radio-button': {
+      'v-model': '绑定值，选中的 radio 的 value',
+      value: 'radio input 的 value',
+      disabled: '禁用状态',
+      size: '尺寸',
+      name: '原生 name 属性',
+      label: '不用默认插槽时显示的文字'
+    },
+    'checkbox-button': {
+      'v-model': '绑定值，选中的 checkbox 的 value',
+      value: 'checkbox input 的 value',
+      disabled: '禁用状态',
+      size: '尺寸',
+      name: '原生 name 属性',
+      indeterminate: '半选状态',
+      label: '不用默认插槽时显示的文字'
+    },
+    message: {
+      message: '消息内容',
+      type: '类型',
+      placement: '显示位置：top 在屏幕上方，bottom 在屏幕下方',
+      icon: '左侧图标。true 按 type 选择，也可以传 info、warning、error；false 不显示'
     }
   },
   slot: {
@@ -896,6 +954,69 @@ export default {
       default: 'drawer 的内容',
       title: 'drawer 标题区的内容',
       footer: 'drawer 按钮操作区的内容'
+    },
+    scrollbar: {
+      default: '滚动区域里的内容'
+    },
+    button: {
+      default: '按钮文字'
+    },
+    link: {
+      default: '链接文字'
+    },
+    collapse: {
+      default: 'z-collapse-item 列表'
+    },
+    menu: {
+      default: 'z-menu-item 列表'
+    },
+    'menu-item': {
+      default: '菜单项的内容，不传时显示 title'
+    },
+    badge: {
+      default: '徽标附着的内容'
+    },
+    tabs: {
+      default: 'z-tab-panel 列表'
+    },
+    radio: {
+      default: '选项的文字，不传时显示 label'
+    },
+    'radio-group': {
+      default: 'z-radio 或 z-radio-button 列表'
+    },
+    'radio-button': {
+      default: '选项的文字，不传时显示 label'
+    },
+    checkbox: {
+      default: '选项的文字，不传时显示 label'
+    },
+    'checkbox-group': {
+      default: 'z-checkbox 或 z-checkbox-button 列表'
+    },
+    'checkbox-button': {
+      default: '选项的文字，不传时显示 label'
+    },
+    option: {
+      default: '选项的内容，不传时显示 label'
+    },
+    'dropdown-item': {
+      default: '菜单项的内容'
+    },
+    card: {
+      default: '卡片正文下方的自定义内容'
+    },
+    message: {
+      default: '自定义消息内容，例如带图标的文字'
+    },
+    progress: {
+      default: '环形进度条中间的内容'
+    },
+    form: {
+      default: 'z-form-item 列表'
+    },
+    pattern: {
+      default: '显示在图案上面的内容'
     }
   },
   event: {
@@ -976,10 +1097,28 @@ export default {
       open: 'drawer 打开的回调',
       close: 'drawer 关闭的回调，关闭按钮 或 遮罩层 触发',
       cancel: 'drawer 取消的回调',
-      confirm: 'drawer 确认的回调'
+      confirm: 'drawer 确认的回调',
+      closed: '离场动画结束、页面解除滚动锁定后触发'
     },
     form: {
       submit: '提交表单时触发（按回车等），浏览器的原生提交已被阻止'
+    },
+    button: {
+      click: '点击按钮时触发'
+    },
+    link: {
+      click: '点击链接时触发；禁用或设置了 href 时不触发'
+    },
+    'radio-button': {
+      change: '绑定值变化时触发的回调',
+      'change-params': '选中的 radio 的 value 值'
+    },
+    'checkbox-button': {
+      change: '绑定值变化时触发的回调',
+      'change-params': '选中的 checkbox 的 value 值'
+    },
+    message: {
+      loop: '文字太长需要滚动时触发，参数是滚完一圈的毫秒数，useMessage 据此延长显示时间'
     }
   },
   option: {
@@ -989,8 +1128,8 @@ export default {
       type: '样式：band = 全屏横条，dialog = 带标题栏的弹窗',
       confirmText: '确认键文字',
       cancelText: '取消键文字',
-      'confirm-default': '确认',
-      'cancel-default': '取消',
+      'confirmText-default': '确认',
+      'cancelText-default': '取消',
       showCancel: '是否显示取消键；false = 只有确认键',
       danger: '危险操作：确认键的勾改成红色，焦点默认放在取消键上',
       checkbox: '勾选行的文字；不传就没有勾选行',
@@ -1010,7 +1149,10 @@ export default {
       type: '主题',
       duration: '显示时间，毫秒',
       icon: '左侧图标。true 按 type 选择，也可以指定图标，false 不显示；不设置时，纯文字消息显示图标，自定义内容不显示',
-      placement: '显示位置'
+      placement: '显示位置',
+      key: '判断是不是同一条消息：重复触发时不叠加，只重新计时',
+      customClass: '加在消息根元素上的类名',
+      onClose: '消息收起并从页面移除后调用'
     }
   },
   method: {
@@ -1018,7 +1160,6 @@ export default {
       close: '关掉所有还开着的确认框，都按取消（false）结算，如 confirm.close()'
     },
     message: {
-      success: '显示 success 主题的 message，参数与 message options 一致',
       warning: '显示 warning 主题的 message，参数与 message options 一致',
       error: '显示 error 主题的 message，参数与 message options 一致'
     },
@@ -1032,6 +1173,44 @@ export default {
       blur: '使输入框失去焦点',
       input: '原生 input 元素',
       textarea: 'type 为 textarea 时的原生 textarea 元素'
+    },
+    scrollbar: {
+      scrollTarget: '实际滚动的元素，可以传给 z-backtop 的 target'
+    },
+    dropdown: {
+      open: '展开下拉列表',
+      close: '收起下拉列表',
+      highlight: '标出某一项，参数为 first、last、next、prev 或 initial'
+    }
+  },
+  guide: {
+    usage: {
+      title: '按需引入和类型',
+      partial: '全局注册部分组件',
+      sfc: '在单文件组件里引入',
+      types: 'TypeScript',
+      layers: 'Tailwind'
+    },
+    theming: {
+      title: '主题',
+      global: '全局修改',
+      scoped: '局部修改',
+      tokens: '变量列表'
+    },
+    nuxt: {
+      title: '在 Nuxt 中使用',
+      config: 'nuxt.config.ts',
+      plugin: 'plugins/zui.client.ts',
+      ssr: '服务端渲染'
+    },
+    browser: {
+      title: '浏览器支持'
+    },
+    ai: {
+      title: 'AI',
+      llms: 'llms.txt',
+      'llms-links': '<ul><li><a href="llms.txt" target="_blank">llms.txt</a></li><li><a href="llms-full.txt" target="_blank">llms-full.txt</a></li><li><a href="components/button.md" target="_blank">components/button.md</a></li></ul>',
+      package: 'npm包内文件'
     }
   }
 }

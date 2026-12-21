@@ -1,0 +1,19 @@
+{
+  "name": "zui-package-smoke",
+  "private": true,
+  "type": "module",
+  "description": "用 npm pack 出来的 @kawayilab/zui 装进一个最小的 Vite 项目，检查包能装、能引入、能打包，类型能用。CI 里运行，见 .github/workflows/test-zui.yml",
+  "scripts": {
+    "check": "node check-package.mjs",
+    "treeshake": "node check-treeshake.mjs",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0",
+    "vue": "^3.5.0",
+    "vue-tsc": "^3.1.0"
+  }
+}

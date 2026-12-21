@@ -67,6 +67,6 @@ const trackStyle = computed(() => {
 })
 </script>
 
-<style scoped>
+<style>
 @import './progress.scss';
 </style>

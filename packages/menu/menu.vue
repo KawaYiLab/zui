@@ -15,6 +15,7 @@
 </template>
 
 <script setup lang="ts">
+import ZScrollbar from '../scrollbar/scrollbar.vue'
 import { ref, provide } from 'vue'
 import { menuContextKey } from './constants'
 
@@ -29,7 +30,9 @@ defineProps({
   }
 })
 const modelValue = defineModel<string | number>()
-const emit = defineEmits(['change'])
+const emit = defineEmits<{
+  change: [name: string | number]
+}>()
 
 const handleItemClick = (name: string | number) => {
   if (modelValue.value === name) return
@@ -61,6 +64,6 @@ provide(menuContextKey, {
 })
 </script>
 
-<style scoped>
+<style>
 @import './menu.scss';
 </style>

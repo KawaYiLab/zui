@@ -107,6 +107,6 @@ onBeforeUnmount(() => {
 })
 </script>
 
-<style scoped>
+<style>
 @import './message.scss';
 </style>

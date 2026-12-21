@@ -1,15 +1,11 @@
-import * as Vue from 'vue'
+import { useId } from 'vue'
 
 let _uniqueId = 0
 export const generateId = (): number => {
   return ++_uniqueId
 }
 
-export const useZId = (prefix: string): string => {
-  const useId = (Vue as { useId?: () => string }).useId
-  const id = typeof useId === 'function' ? useId() : generateId()
-  return `${prefix}-${id}`
-}
+export const useZId = (prefix: string): string => `${prefix}-${useId()}`
 
 export const isValidValue = <T>(value: T): value is NonNullable<T> => {
   return value !== undefined && value !== null && !Number.isNaN(value)

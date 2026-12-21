@@ -29,6 +29,14 @@ export default {
     },
     menu: {
       text: 'MENU'
+    },
+    token: {
+      name: 'Variable',
+      value: 'Default'
+    },
+    browser: {
+      name: 'Browser',
+      version: 'Minimum version'
     }
   },
   layout: {
@@ -71,7 +79,13 @@ export default {
       scrollbar: 'Scrollbar',
       backtop: 'Backtop',
       pattern: 'Pattern',
-      marquee: 'Marquee'
+      marquee: 'Marquee',
+      guide: 'Guide',
+      usage: 'Imports and Types',
+      theming: 'Theming',
+      nuxt: 'Nuxt',
+      browser: 'Browser Support',
+      ai: 'AI'
     },
     float: {
       italic: 'Global Italic',
@@ -82,7 +96,7 @@ export default {
     title: 'Getting Started',
     brief: 'zui is a Vue 3 UI library inspired by <i><b>Zenless Zone Zero</b></i>, forked from <a href="https://github.com/ChrisChan13/zenless-ui" target="_blank" rel="noopener">ChrisChan13/zenless-ui</a>. Sizes, colors and animations are rebuilt from measurements of the game client.',
     install: 'Installation',
-    'install-desc': 'Install it from npm. Vue 3.4 or later is required:',
+    'install-desc': 'Install it from npm. Vue 3.5 or later is required:',
     'css-desc': 'Component styles assume<code>border-box</code>sizing. Add this global style to your page:',
     import: 'Import zui',
     'import-desc': 'Register the components and import the stylesheet in<code>main.js</code>:',
@@ -602,7 +616,9 @@ export default {
       direction: 'Direction the panel opens in. auto picks one based on the available space',
       'max-height': 'Maximum panel height. Numbers are in px; the panel scrolls when content exceeds it',
       eager: 'Renders the panel (hidden) before it is first opened',
-      'popup-role': 'ARIA role of the panel'
+      'popup-role': 'ARIA role of the panel',
+      disabled: 'Disables the dropdown so it does not open',
+      'virtual-focus': 'Keeps focus on the trigger; arrow keys only mark the current item and Enter selects it. For triggers you type into, such as ZSelect with filterable'
     },
     'dropdown-item': {
       command: 'a command to dispatched',
@@ -638,14 +654,17 @@ export default {
       disabled: 'disabled checkbox',
       size: `checkbox's size`,
       name: `native checkbox input's name`,
-      indeterminate: `same as native\ncheckbox's indeterminate`
+      indeterminate: `same as native\ncheckbox's indeterminate`,
+      label: 'Text shown when the default slot is empty'
     },
     'checkbox-group': {
       'v-model': `binding value, checked\ncheckbox's input value`,
       disabled: 'disabled checkboxes',
       size: `checkboxes' size`,
       min: 'minimum number of\ncheckbox checked',
-      max: 'maximum number of\ncheckbox checked'
+      max: 'maximum number of\ncheckbox checked',
+      direction: 'Layout direction',
+      gap: 'Gap between items. Numbers are in px'
     },
     input: {
       'v-model': 'binding value',
@@ -670,7 +689,9 @@ export default {
       inputmode: 'Native inputmode attribute',
       enterkeyhint: 'Native enterkeyhint attribute',
       'aria-label': 'aria-label of the native input',
-      'aria-invalid': 'aria-invalid of the native input'
+      'aria-invalid': 'aria-invalid of the native input',
+      rows: `native input's rows`,
+      'auto-size': 'adaptive height of textarea'
     },
     textarea: {
       'v-model': 'binding value',
@@ -687,11 +708,16 @@ export default {
       readonly: `native input's readonly`,
       'text-align': `textarea's text alignment`,
       'text-align-values': 'same as text-align in CSS',
-      'auto-size': 'adaptive height of textarea'
+      'auto-size': 'adaptive height of textarea',
+      id: `id of the native input, for use with a label's for attribute`,
+      'aria-label': 'aria-label of the native input',
+      'aria-invalid': 'aria-invalid of the native input',
+      inputmode: 'Native inputmode attribute',
+      enterkeyhint: 'Native enterkeyhint attribute'
     },
     select: {
       'v-model': 'binding value',
-      name: `selector input's name`,
+      name: 'field name for native form submission; submits the selected value',
       disabled: 'disabled selector',
       placeholder: `selector's placeholder`,
       clearable: 'clearable selector',
@@ -747,7 +773,8 @@ export default {
     'table-column': {
       prop: `field's name`,
       label: `column's label`,
-      width: `column's width`
+      width: `column's width`,
+      align: 'Alignment of the header and cells; centered by default'
     },
     progress: {
       type: `progress bar's type`,
@@ -805,7 +832,8 @@ export default {
       scroll: 'Wraps the body in z-scrollbar. When false, the body fills the remaining height and handles its own scrolling',
       teleport: 'Moves the dialog element elsewhere in the DOM. Pass a selector such as body. An open dialog is always in the browser top layer, so this is not needed for stacking',
       inline: 'Embeds the dialog in the page: renders in place and fills its parent, without mask, enter animation, scroll lock, focus management or Esc to close',
-      'escape-fallback': 'When nothing has focus, the topmost dialog responds to Esc'
+      'escape-fallback': 'When nothing has focus, the topmost dialog responds to Esc',
+      width: 'Dialog width; numbers are in px'
     },
     drawer: {
       'v-model': 'binding value, visibility of drawer',
@@ -819,7 +847,14 @@ export default {
       'cancel-text': `cancel button's text`,
       'cancel-text-default': 'Cancel',
       'confirm-text': `confirm button's text`,
-      'confirm-text-default': 'OK'
+      'confirm-text-default': 'OK',
+      'title-en': 'Small English label after the title, such as GENERAL',
+      inline: 'Embeds the dialog in the page: renders in place and fills its parent, without mask, enter animation, scroll lock, focus management or Esc to close',
+      teleport: 'Moves the dialog element elsewhere in the DOM. Pass a selector such as body. An open dialog is always in the browser top layer, so this is not needed for stacking',
+      well: 'Places the body in a dark rounded well. When false, the body sits directly on the dialog',
+      'escape-fallback': 'When nothing has focus, the topmost dialog responds to Esc',
+      scroll: 'Wraps the body in z-scrollbar. When false, the body fills the remaining height and handles its own scrolling',
+      width: 'Drawer width; numbers are in px'
     },
     scrollbar: {
       fixed: `whether to display the scrollbar when the content\ndoesn't overflow the container, allow to\nset the x axis scrollbar or y axis scrollbar separately`,
@@ -838,6 +873,32 @@ export default {
     marquee: {
       fixed: 'Cover the whole window behind the page (site background); by default it fills the nearest positioned parent',
       paused: 'Pause the scrolling bands, e.g. while a fullscreen dialog covers them'
+    },
+    'radio-button': {
+      'v-model': `binding value,
+chosen radio's input value`,
+      value: `radio input's value`,
+      disabled: 'disabled radio',
+      size: `radio's size`,
+      name: `native radio input's name`,
+      label: 'Text shown when the default slot is empty'
+    },
+    'checkbox-button': {
+      'v-model': `binding value, checked
+checkbox's input value`,
+      value: `checkbox input's value`,
+      disabled: 'disabled checkbox',
+      size: `checkbox's size`,
+      name: `native checkbox input's name`,
+      indeterminate: `same as native
+checkbox's indeterminate`,
+      label: 'Text shown when the default slot is empty'
+    },
+    message: {
+      message: 'Message text',
+      type: 'Message type',
+      placement: 'Where the message appears: top or bottom of the screen',
+      icon: 'Icon on the left. true picks one by type; you can also pass info, warning or error; false hides it'
     }
   },
   slot: {
@@ -890,6 +951,69 @@ export default {
       default: `drawer's content`,
       title: `drawer's title`,
       footer: `drawer's footer`
+    },
+    scrollbar: {
+      default: 'Content inside the scroll area'
+    },
+    button: {
+      default: 'Button text'
+    },
+    link: {
+      default: 'Link text'
+    },
+    collapse: {
+      default: 'z-collapse-item elements'
+    },
+    menu: {
+      default: 'z-menu-item elements'
+    },
+    'menu-item': {
+      default: 'Item content; falls back to title'
+    },
+    badge: {
+      default: 'Content the badge is attached to'
+    },
+    tabs: {
+      default: 'z-tab-panel elements'
+    },
+    radio: {
+      default: 'Option text; falls back to label'
+    },
+    'radio-group': {
+      default: 'z-radio or z-radio-button elements'
+    },
+    'radio-button': {
+      default: 'Option text; falls back to label'
+    },
+    checkbox: {
+      default: 'Option text; falls back to label'
+    },
+    'checkbox-group': {
+      default: 'z-checkbox or z-checkbox-button elements'
+    },
+    'checkbox-button': {
+      default: 'Option text; falls back to label'
+    },
+    option: {
+      default: 'Option content; falls back to label'
+    },
+    'dropdown-item': {
+      default: 'Item content'
+    },
+    card: {
+      default: 'Custom content below the card text'
+    },
+    message: {
+      default: 'Custom message content, such as text with an icon'
+    },
+    progress: {
+      default: 'Content in the middle of the circle'
+    },
+    form: {
+      default: 'z-form-item elements'
+    },
+    pattern: {
+      default: 'Content shown on top of the pattern'
     }
   },
   event: {
@@ -970,10 +1094,28 @@ export default {
       open: 'triggers when drawer opened',
       close: 'triggers when drawer closed, triggered by close button or drawer mask',
       cancel: 'triggers when drawer canceled',
-      confirm: 'triggers when drawer confirmed'
+      confirm: 'triggers when drawer confirmed',
+      closed: 'Emitted after the leave animation finishes and the page scroll is unlocked'
     },
     form: {
       submit: 'Emitted when the form is submitted (for example by pressing Enter). The native submission is prevented'
+    },
+    button: {
+      click: 'Triggers when the button is clicked'
+    },
+    link: {
+      click: 'Triggers when the link is clicked; not emitted when disabled or when href is set'
+    },
+    'radio-button': {
+      change: 'triggers when radio selected',
+      'change-params': `value of chosen radio's input value`
+    },
+    'checkbox-button': {
+      change: 'triggers when checkbox checked',
+      'change-params': `value of checked checkbox's input value`
+    },
+    message: {
+      loop: 'Triggers when the text is too long and scrolls; the parameter is the time in ms for one pass, which useMessage adds to the display time'
     }
   },
   option: {
@@ -983,8 +1125,8 @@ export default {
       type: 'style: band = full-width banner, dialog = dialog with a title bar',
       confirmText: 'confirm button text',
       cancelText: 'cancel button text',
-      'confirm-default': 'Confirm',
-      'cancel-default': 'Cancel',
+      'confirmText-default': 'Confirm',
+      'cancelText-default': 'Cancel',
       showCancel: 'whether to show the cancel button; false = confirm only',
       danger: 'dangerous action: red check on the confirm button, focus starts on cancel',
       checkbox: 'checkbox row text; no row when omitted',
@@ -1004,7 +1146,10 @@ export default {
       type: 'message type',
       duration: 'display duration, millisecond',
       icon: 'Icon on the left. true picks one by type; you can also name one; false hides it. When unset, text messages show an icon and custom content does not',
-      placement: 'Where the message appears'
+      placement: 'Where the message appears',
+      key: 'Identifies the same message: repeated calls restart the timer instead of stacking',
+      customClass: 'Class added to the message root element',
+      onClose: 'Called after the message closes and is removed from the page'
     }
   },
   method: {
@@ -1012,7 +1157,6 @@ export default {
       close: 'closes every open confirm, each resolving as cancelled (false), e.g. confirm.close()'
     },
     message: {
-      success: 'display a success message, same with message options',
       warning: 'display a warning message, same with message options',
       error: 'display an error message, same with message options'
     },
@@ -1026,6 +1170,44 @@ export default {
       blur: 'Removes focus from the input',
       input: 'The native input element',
       textarea: 'The native textarea element when type is textarea'
+    },
+    scrollbar: {
+      scrollTarget: 'The element that scrolls; pass it to the target of z-backtop'
+    },
+    dropdown: {
+      open: 'Opens the dropdown',
+      close: 'Closes the dropdown',
+      highlight: 'Marks an item: first, last, next, prev or initial'
+    }
+  },
+  guide: {
+    usage: {
+      title: 'Imports and Types',
+      partial: 'Registering some components',
+      sfc: 'Importing in a single-file component',
+      types: 'TypeScript',
+      layers: 'Tailwind'
+    },
+    theming: {
+      title: 'Theming',
+      global: 'Global override',
+      scoped: 'Scoped override',
+      tokens: 'Variables'
+    },
+    nuxt: {
+      title: 'Nuxt',
+      config: 'nuxt.config.ts',
+      plugin: 'plugins/zui.client.ts',
+      ssr: 'Server-side rendering'
+    },
+    browser: {
+      title: 'Browser Support'
+    },
+    ai: {
+      title: 'AI',
+      llms: 'llms.txt',
+      'llms-links': '<ul><li><a href="en/llms.txt" target="_blank">llms.txt</a></li><li><a href="en/llms-full.txt" target="_blank">llms-full.txt</a></li><li><a href="en/components/button.md" target="_blank">components/button.md</a></li></ul>',
+      package: 'Files in the npm package'
     }
   }
 }

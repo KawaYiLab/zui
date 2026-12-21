@@ -57,6 +57,6 @@ const imageAspect = computed(() => {
 })
 </script>
 
-<style scoped>
+<style>
 @import './card.scss';
 </style>

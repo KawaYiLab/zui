@@ -51,6 +51,6 @@ const handleClick = () => {
 }
 </script>
 
-<style scoped>
+<style>
 @import './menu.scss';
 </style>

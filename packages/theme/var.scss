@@ -2,6 +2,7 @@
 @use 'sass:color';
 @use 'sass:list';
 @use 'sass:map';
+@use 'sass:string';
 
 $z-color-black: #000;
 $z-color-white: #fff;
@@ -516,7 +517,7 @@ $z-close-types: (danger, fire);
 }
 
 $z-light-leg: 750ms;
-$z-light-animation: z_light $z-light-leg linear infinite alternate;
+$z-light-animation: z_light var(--z-light-leg) linear infinite alternate;
 $z-light: var(--z-light, #{$z-light-static});
 @mixin z-light($props: background-color) {
   @each $p in $props {
@@ -528,7 +529,7 @@ $z-light: var(--z-light, #{$z-light-static});
 $z-ease-pulse-grow: cubic-bezier(0.333, 0, 0.667, 0.029);
 $z-ease-pulse-return: cubic-bezier(0.333, 0.925, 0.667, 1);
 $z-pulse-duration: 300ms;
-$z-pulse-animation: z_pulse $z-pulse-duration linear 1;
+$z-pulse-animation: z_pulse var(--z-pulse-duration) linear 1;
 $z-press-scale-animation: z_press_scale 700ms linear infinite;
 $z-pulse: calc(var(--z-pulse, 0) * var(--z-pulse-px, 0px));
 @function z-pulse-px($grow, $family, $height) {
@@ -554,11 +555,11 @@ $z-pulse: calc(var(--z-pulse, 0) * var(--z-pulse-px, 0px));
 $z-field-focus: $z-light;
 
 $z-release-duration: 133ms;
-$z-release-animation: z_light_release $z-release-duration linear 1 forwards;
-$z-release-text-animation: z_light_release_text $z-release-duration linear 1 forwards;
+$z-release-animation: z_light_release var(--z-release-duration) linear 1 forwards;
+$z-release-text-animation: z_light_release_text var(--z-release-duration) linear 1 forwards;
 
 $z-focus-width: 3px;
-@mixin z-focus-light($width: $z-focus-width, $offset: 0px, $also: null) {
+@mixin z-focus-light($width: var(--z-focus-width), $offset: 0px, $also: null) {
   outline: $width solid $z-light;
   outline-offset: $offset;
   @if $also { animation: $z-light-animation, $also; } @else { animation: $z-light-animation; }
@@ -567,7 +568,7 @@ $z-focus-width: 3px;
   outline: $width solid $z-on-light;
   outline-offset: -$width;
 }
-@mixin z-focus-forced-colors($width: $z-focus-width, $offset: 0px) {
+@mixin z-focus-forced-colors($width: var(--z-focus-width), $offset: 0px) {
   outline: $width solid transparent;
   outline-offset: $offset;
 }
@@ -590,8 +591,63 @@ $z-label-ratio: 0.41;
 
 $z-asset-root: 'zui/theme/assets/';
 $z-font-impact: 'Z Impact', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-@function z-asset($path) {
+$z-shared-assets: (
+  'knob.png',
+  'button/icons/back.png',
+  'button/icons/help.png',
+  'button/icons/info.png',
+  'button/icons/minus.png',
+  'button/icons/plus.png',
+  'button/icons/search.png',
+  'choice/seg-cap-mid-l.png',
+  'choice/seg-cap-mid-r.png',
+  'choice/seg-cap-round-l.png',
+  'choice/seg-cap-round-r.png',
+  'choice/seg-cap-slant-l.png',
+  'choice/seg-cap-slant-r.png',
+  'display/backdrop-line.png',
+  'display/badge-hint-sheet-fill.webp',
+  'display/badge-hint-sheet-shape.webp',
+  'display/band-dots.png',
+  'display/dots-dialog-frame-mask.png',
+  'display/pager-arrow.png',
+  'display/progress-arrow.png',
+  'icons/arrow01.png',
+  'icons/arrow03.png',
+  'icons/close.png',
+  'nav/leaf-first-l.png',
+  'nav/leaf-first-r.png',
+  'nav/leaf-last-l.png',
+  'nav/leaf-last-r.png',
+  'nav/leaf-mid-l.png',
+  'nav/leaf-mid-r.png',
+  'overlay/band-glyph-big.png',
+  'overlay/band-glyph-small.png',
+  'overlay/close-face.png',
+  'overlay/close-face-line.png',
+  'overlay/close-leaf.png',
+  'overlay/close-leaf-halo.png',
+  'overlay/close-ring.png',
+  'overlay/close-ring-line.png',
+  'overlay/dialog-band-dots.png',
+);
+@function z-asset-url($path) {
   @return url('#{$z-asset-root}#{$path}');
+}
+@function z-asset-var($path) {
+  $name: string.slice($path, 1, string.index($path, '.') - 1);
+  $slash: string.index($name, '/');
+  @while $slash {
+    $name: string.slice($name, 1, $slash - 1) + '-' + string.slice($name, $slash + 1);
+    $slash: string.index($name, '/');
+  }
+  @return --z-img-#{$name};
+}
+@function z-asset($path) {
+  @if list.index($z-shared-assets, $path) {
+    @return var(#{z-asset-var($path)});
+  }
+  @return z-asset-url($path);
 }
 @mixin z-mask-forced-colors($color: CanvasText) {
   @media (forced-colors: active) {

@@ -151,6 +151,84 @@ export default {
   install
 }
 
+type ComponentPropsOf<T> = T extends new (...args: any) => { $props: infer P } ? NonNullable<P> : never
+export type ScrollbarProps = ComponentPropsOf<typeof ZScrollbar>
+export type ScrollbarInstance = InstanceType<typeof ZScrollbar>
+export type IconProps = ComponentPropsOf<typeof ZIcon>
+export type IconInstance = InstanceType<typeof ZIcon>
+export type ButtonProps = ComponentPropsOf<typeof ZButton>
+export type ButtonInstance = InstanceType<typeof ZButton>
+export type LinkProps = ComponentPropsOf<typeof ZLink>
+export type LinkInstance = InstanceType<typeof ZLink>
+export type CollapseProps = ComponentPropsOf<typeof ZCollapse>
+export type CollapseInstance = InstanceType<typeof ZCollapse>
+export type CollapseItemProps = ComponentPropsOf<typeof ZCollapseItem>
+export type CollapseItemInstance = InstanceType<typeof ZCollapseItem>
+export type MenuProps = ComponentPropsOf<typeof ZMenu>
+export type MenuInstance = InstanceType<typeof ZMenu>
+export type MenuItemProps = ComponentPropsOf<typeof ZMenuItem>
+export type MenuItemInstance = InstanceType<typeof ZMenuItem>
+export type BacktopProps = ComponentPropsOf<typeof ZBacktop>
+export type BacktopInstance = InstanceType<typeof ZBacktop>
+export type BadgeProps = ComponentPropsOf<typeof ZBadge>
+export type BadgeInstance = InstanceType<typeof ZBadge>
+export type TabsProps = ComponentPropsOf<typeof ZTabs>
+export type TabsInstance = InstanceType<typeof ZTabs>
+export type TabPanelProps = ComponentPropsOf<typeof ZTabPanel>
+export type TabPanelInstance = InstanceType<typeof ZTabPanel>
+export type TooltipProps = ComponentPropsOf<typeof ZTooltip>
+export type TooltipInstance = InstanceType<typeof ZTooltip>
+export type RadioProps = ComponentPropsOf<typeof ZRadio>
+export type RadioInstance = InstanceType<typeof ZRadio>
+export type RadioGroupProps = ComponentPropsOf<typeof ZRadioGroup>
+export type RadioGroupInstance = InstanceType<typeof ZRadioGroup>
+export type RadioButtonProps = ComponentPropsOf<typeof ZRadioButton>
+export type RadioButtonInstance = InstanceType<typeof ZRadioButton>
+export type CheckboxProps = ComponentPropsOf<typeof ZCheckbox>
+export type CheckboxInstance = InstanceType<typeof ZCheckbox>
+export type CheckboxGroupProps = ComponentPropsOf<typeof ZCheckboxGroup>
+export type CheckboxGroupInstance = InstanceType<typeof ZCheckboxGroup>
+export type CheckboxButtonProps = ComponentPropsOf<typeof ZCheckboxButton>
+export type CheckboxButtonInstance = InstanceType<typeof ZCheckboxButton>
+export type SliderProps = ComponentPropsOf<typeof ZSlider>
+export type SliderInstance = InstanceType<typeof ZSlider>
+export type SwitchProps = ComponentPropsOf<typeof ZSwitch>
+export type SwitchInstance = InstanceType<typeof ZSwitch>
+export type InputProps = ComponentPropsOf<typeof ZInput>
+export type InputInstance = InstanceType<typeof ZInput>
+export type TextareaProps = ComponentPropsOf<typeof ZTextarea>
+export type TextareaInstance = InstanceType<typeof ZTextarea>
+export type SelectProps = ComponentPropsOf<typeof ZSelect>
+export type SelectInstance = InstanceType<typeof ZSelect>
+export type OptionProps = ComponentPropsOf<typeof ZOption>
+export type OptionInstance = InstanceType<typeof ZOption>
+export type DropdownProps = ComponentPropsOf<typeof ZDropdown>
+export type DropdownInstance = InstanceType<typeof ZDropdown>
+export type DropdownItemProps = ComponentPropsOf<typeof ZDropdownItem>
+export type DropdownItemInstance = InstanceType<typeof ZDropdownItem>
+export type PaginationProps = ComponentPropsOf<typeof ZPagination>
+export type PaginationInstance = InstanceType<typeof ZPagination>
+export type CardProps = ComponentPropsOf<typeof ZCard>
+export type CardInstance = InstanceType<typeof ZCard>
+export type ModalProps = ComponentPropsOf<typeof ZModal>
+export type ModalInstance = InstanceType<typeof ZModal>
+export type DrawerProps = ComponentPropsOf<typeof ZDrawer>
+export type DrawerInstance = InstanceType<typeof ZDrawer>
+export type ProgressProps = ComponentPropsOf<typeof ZProgress>
+export type ProgressInstance = InstanceType<typeof ZProgress>
+export type TableProps = ComponentPropsOf<typeof ZTable>
+export type TableInstance = InstanceType<typeof ZTable>
+export type TableColumnProps = ComponentPropsOf<typeof ZTableColumn>
+export type TableColumnInstance = InstanceType<typeof ZTableColumn>
+export type FormProps = ComponentPropsOf<typeof ZForm>
+export type FormInstance = InstanceType<typeof ZForm>
+export type FormItemProps = ComponentPropsOf<typeof ZFormItem>
+export type FormItemInstance = InstanceType<typeof ZFormItem>
+export type PatternProps = ComponentPropsOf<typeof ZPattern>
+export type PatternInstance = InstanceType<typeof ZPattern>
+export type MarqueeProps = ComponentPropsOf<typeof ZMarquee>
+export type MarqueeInstance = InstanceType<typeof ZMarquee>
+
 declare module 'vue' {
   export interface GlobalComponents {
     ZMessage: typeof ZMessage

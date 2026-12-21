@@ -41,7 +41,7 @@
     &__scrollbar {
       flex: 1;
       margin: $menu-pad-y 0;
-      :deep(.z-scrollbar__view) {
+      .z-scrollbar__view {
         width: 100%;
       }
     }
@@ -103,8 +103,8 @@
         border-radius: var(--z-round-border-radius);
         background: var(--z-separator-alpha);
       }
-      :deep([class*=z-icon-]+*),
-      :deep(*+[class*=z-icon-]) {
+      [class*=z-icon-]+*,
+      *+[class*=z-icon-] {
         margin-left: 10px;
       }
       &:not(.is-active):not(.is-disabled):active {

@@ -94,6 +94,6 @@ const alignClass = (item: VNode) => {
 }
 </script>
 
-<style scoped>
+<style>
 @import './table.scss';
 </style>

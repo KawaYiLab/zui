@@ -1,7 +1,7 @@
 <template>
   <div style="padding: 40px; width: 360px">
     <z-form-item label="城市">
-      <z-select v-model="value" placeholder="选择城市" :filterable="filterable">
+      <z-select v-model="value" placeholder="选择城市" :filterable="filterable" :name="name">
         <z-option value="sh" label="Shanghai"></z-option>
         <z-option value="sz" label="Shenzhen"></z-option>
         <z-option value="bj" label="Beijing"></z-option>
@@ -16,6 +16,6 @@
 <script setup>
 import { ref } from 'vue'
 
-defineProps({ filterable: Boolean })
+defineProps({ filterable: Boolean, name: String })
 const value = ref('')
 </script>
