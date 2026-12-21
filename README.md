@@ -41,13 +41,6 @@ createApp(App).use(Zui, { isBold: true }).mount('#app')
 
 每个组件都导出属性和实例类型，命名同 Element Plus：`ButtonProps`、`ButtonInstance`、`InputInstance` 等。
 
-## 给 AI 用
-
-- 包里的 `docs/` 有每个组件的 Markdown 文档，内容和装的版本一致；`AGENTS.md` 写了用 zui 时要注意的约定。
-- 文档站提供 [llms.txt](https://interk.net/zui/llms.txt) 和 [llms-full.txt](https://interk.net/zui/llms-full.txt)。
-
-在 Nuxt 中使用时，在 `.client.ts` 插件里注册，组件依赖浏览器环境。
-
 ## 参与贡献
 
 - 问题和建议请提交 Issue。
