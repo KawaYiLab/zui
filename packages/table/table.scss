@@ -6,6 +6,7 @@
   $table-radius: 6px;
   $table-header-h: 34px;
   $table-row-h: 36px;
+  $table-scrollbar-w: 20px;
 
   .z-table {
     width: 100%;
@@ -63,6 +64,40 @@
       .z-table__header>.z-table__cell,
       tbody>.z-table__row:not(:last-child)>.z-table__cell {
         border-bottom: $table-line-w solid $table-line;
+      }
+    }
+    &--sticky,
+    &--scroll {
+      isolation: isolate;
+      .z-table__header>.z-table__cell {
+        position: sticky;
+        top: var(--z-table-sticky-top, 0px);
+        z-index: 10;
+      }
+    }
+    &--sticky.z-table--border {
+      overflow: clip;
+      .z-table__header>.z-table__cell {
+        top: calc(var(--z-table-sticky-top, 0px) + #{$table-line-w});
+        box-shadow: 0 (-$table-line-w) 0 $table-line;
+      }
+    }
+    &--scroll {
+      display: flex;
+      flex-direction: column;
+      >.z-scrollbar {
+        --z-scrollbar-inset: 4px;
+        height: auto;
+        min-height: 0;
+        &.is-overflow-y>.z-scrollbar__wrap>.z-scrollbar__view {
+          padding-right: $table-scrollbar-w;
+        }
+        &.is-overflow-x>.z-scrollbar__wrap>.z-scrollbar__view {
+          padding-bottom: $table-scrollbar-w;
+        }
+      }
+      &.z-table--border>.is-overflow-y .z-table__cell:last-child {
+        border-right: $table-line-w solid $table-line;
       }
     }
   }

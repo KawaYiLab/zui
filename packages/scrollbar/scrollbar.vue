@@ -1,5 +1,5 @@
 <template>
-  <div class="z-scrollbar">
+  <div :class="['z-scrollbar', { 'is-overflow-x': isOverflowX, 'is-overflow-y': isOverflowY }]">
     <div ref="wrapRef" class="z-scrollbar__wrap" @scroll="handleScroll">
       <div ref="resizeRef" class="z-scrollbar__view">
         <slot></slot>

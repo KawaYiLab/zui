@@ -328,6 +328,8 @@ export default {
     table: {
       title: 'Table 表格',
       usage: '基础用法',
+      sticky: '表头吸顶',
+      'max-height': '固定表头',
       'col-type': '信号类型',
       'col-name': '信号列表',
       'col-from': '频段类型',
@@ -774,7 +776,9 @@ export default {
       data: '显示的数据',
       border: '是否带有纵向边框',
       'empty-text': '空数据时显示的文本内容',
-      'empty-text-default': '暂无数据... \\[ o_x ]/'
+      'empty-text-default': '暂无数据... \\[ o_x ]/',
+      sticky: '滚动页面或外层滚动容器时，表头吸附在顶部。数字（按 px 计算）或 CSS 长度为离顶部的距离，用来避开固定的导航栏。设置了 max-height 时不起作用',
+      'max-height': '表格最大高度，数字按 px 计算，超出后在表格内滚动，表头固定在顶部'
     },
     'table-column': {
       prop: '对应列内容的字段名',

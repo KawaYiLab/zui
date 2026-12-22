@@ -326,6 +326,8 @@ export default {
     table: {
       title: 'Table',
       usage: 'Usage',
+      sticky: 'Sticky Header',
+      'max-height': 'Fixed Header',
       'col-type': 'Signal Type',
       'col-name': 'Signal',
       'col-from': 'Channel Type',
@@ -768,7 +770,9 @@ export default {
       data: `table's data`,
       border: `display table's vertical border`,
       'empty-text': 'displayed text when there is no data',
-      'empty-text-default': 'No Data... \\[ o_x ]/'
+      'empty-text-default': 'No Data... \\[ o_x ]/',
+      sticky: 'Keep the header at the top while the page or an outer scroll container scrolls. A number (px) or CSS length sets its distance from the top, to clear a fixed nav bar. Has no effect when max-height is set',
+      'max-height': 'Maximum table height. Numbers are in px; rows scroll inside the table when they exceed it, and the header stays at the top'
     },
     'table-column': {
       prop: `field's name`,

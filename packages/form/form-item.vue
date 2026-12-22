@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
 import { inject, computed, useSlots, provide, ref, type CSSProperties } from 'vue'
-import { useZId } from '@src/utils'
+import { toCssLength, useZId } from '@src/utils'
 import { useZenless } from 'zui/index'
 import { formContextKey, formItemContextKey } from './constants'
 
@@ -66,11 +66,10 @@ provide(formItemContextKey, {
   invalid: hasError
 })
 
-const toCssWidth = (w: string | number) => (typeof w === 'number' || /^\d+(\.\d+)?$/.test(w) ? `${w}px` : w)
 const labelStyle = computed(() => {
   const style: CSSProperties = {}
   const labelWidth = props.labelWidth ?? (form && form.props.labelWidth)
-  if (labelWidth || labelWidth === 0) style.width = toCssWidth(labelWidth)
+  if (labelWidth || labelWidth === 0) style.width = toCssLength(labelWidth)
   const labelPosition = form && form.props.labelPosition
   if (labelPosition) style.textAlign = isInline.value && labelPosition !== 'top' ? labelPosition : 'left'
   return style

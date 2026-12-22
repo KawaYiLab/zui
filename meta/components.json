@@ -2080,6 +2080,15 @@
         {
           "name": "emptyText",
           "type": "string"
+        },
+        {
+          "name": "sticky",
+          "type": "string | number | boolean",
+          "default": "false"
+        },
+        {
+          "name": "maxHeight",
+          "type": "string | number"
         }
       ],
       "events": [],

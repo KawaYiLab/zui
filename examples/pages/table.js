@@ -12,6 +12,22 @@ export default [
     name: 'table/general'
   },
   {
+    type: 'header',
+    key: 'component.table.sticky'
+  },
+  {
+    type: 'demo',
+    name: 'table/sticky'
+  },
+  {
+    type: 'header',
+    key: 'component.table.max-height'
+  },
+  {
+    type: 'demo',
+    name: 'table/max-height'
+  },
+  {
     type: 'api',
     name: 'ZTable'
   },

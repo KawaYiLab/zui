@@ -18,6 +18,7 @@ zui 是仿《绝区零》界面的 Vue 3 组件库，包名 `@kawayilab/zui`，�
   - `z-select` 只支持单选，多选用 `z-checkbox-group`。
   - 没有文字按钮，用 `z-link`。
   - `type="password"` 的 `z-input` 自带显示密码的按钮，不用加 `show-password`。
+  - `z-table` 冻结表头有两种写法：跟着页面滚动用 `sticky`（传数字避开固定的导航栏），表格限高、在表格内滚动用 `max-height`。没有 `height` 属性。
   - 下拉菜单的选项写在 `z-dropdown` 的 `#dropdown` 插槽里，用 `z-dropdown-item`，没有 `z-dropdown-menu`。
 - 组件样式都在 `@layer zui` 里。项目用 Tailwind 时，在入口 CSS 最前面写 `@layer theme, base, zui, components, utilities;`，工具类才能覆盖组件样式。
 - 换色改 CSS 变量（`--z-color-primary` 等），写在 `:root` 或容器上，见 `docs/guide/theming.md`。
