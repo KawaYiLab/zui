@@ -32,6 +32,6 @@ zui 是仿《绝区零》界面的 Vue 3 组件库，包名 `@kawayilab/zui`，�
 - 改了组件的属性、事件、插槽或暴露的方法之后：
   1. 运行 `npm run meta`，重新生成 `meta/components.json` 并提交。CI 会检查它和源码是否一致。
   2. 在 `examples/locale/lang/zh-cn.js` 和 `en.js` 里补说明：`attribute.<组件>.<属性>`、`slot.…`、`event.…`、`method.…`，组件名去掉 Z 写成短横线（`checkbox-group`）。文档站的 API 表、Markdown 文档和 MCP 都从这两处生成。
-- 文档页的结构在 `examples/pages/<页面>.js`。每个示例是 `examples/demos/<页面>/<名字>.vue` 一个文件，网页上既渲染它，也显示它的源码；英文文字不同时另写 `<名字>.en.vue`。组件页和指南页只放标题、示例、代码和表格，不写说明文字，示例和代码片段里不写注释。示例里从 `@kawayilab/zui` 引入，和使用方的写法一样。
+- 文档页的结构在 `examples/pages/<页面>.js`。每个示例是 `examples/demos/<页面>/<名字>.vue` 一个文件，网页上既渲染它，也显示它的源码；英文文字不同时另写 `<名字>.en.vue`。示例要在文档站上显示真实数据时另写 `<名字>.live.vue`（中英文共用）：网页渲染它，没有数据时渲染插槽里的 `<名字>.vue`，显示的源码仍是 `<名字>.vue`。组件页和指南页只放标题、示例、代码和表格，不写说明文字，示例和代码片段里不写注释。示例里从 `@kawayilab/zui` 引入，和使用方的写法一样。
 - `npm run dev` 本地看文档站，`npm test` 跑组件测试（第一次先 `npx playwright install chromium`），`npm run docs` 生成包里的 `docs/` 和 `web-types.json`。
 - MCP 服务器在 `mcp/`，`cd mcp && npm install && npm test`。
