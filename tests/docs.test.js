@@ -10,6 +10,7 @@ import AttributeTable from '@/components/attribute-table.vue'
 import SlotTable from '@/components/slot-table.vue'
 import EventTable from '@/components/event-table.vue'
 import MethodTable from '@/components/method-table.vue'
+import '@/styles/pages.scss'
 
 const demos = import.meta.glob(['../examples/demos/**/*.vue', '!../examples/demos/**/*.snippet.vue', '!../examples/demos/**/*.live.vue'], { eager: true, import: 'default' })
 
@@ -106,6 +107,7 @@ describe('Card 页的示例显示瀑布流的第一篇帖子', () => {
     const covers = [...screen.container.querySelectorAll('.z-card__image')]
     expect(covers.map((el) => el.getAttribute('src'))).toEqual([image('w_720'), image('w_720')])
     expect(covers[0].style.aspectRatio).toBe('692 / 904')
+    expect([...screen.container.querySelectorAll('.z-card')].map((el) => el.offsetWidth)).toEqual([312, 312])
     expect(screen.container.querySelector('.z-card__avatar img').getAttribute('src')).toBe(image('avatar'))
     expect(texts(screen, '.card-tag')).toEqual(['# 公告', '# 攻略', '# 委托'])
     expect(texts(screen, '.card-stats span')).toEqual(['浏览 1200', '点赞 34', '评论 5'])
