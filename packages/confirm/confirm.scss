@@ -28,12 +28,12 @@
   .z-modal__cancel,
   .z-modal__confirm {
     box-sizing: border-box;
-    flex: 0 1 189px;
-    min-width: 0;
+    flex: 0 1 auto;
+    min-width: min(189px, 100%);
     max-width: 100%;
   }
   .z-confirm--band .z-modal__cancel,
   .z-confirm--band .z-modal__confirm {
-    flex-basis: 174px;
+    min-width: min(174px, 100%);
   }
 }

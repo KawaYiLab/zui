@@ -135,7 +135,11 @@
   }
   .z-tab-panel {
     outline: none;
+    will-change: opacity;
     animation: z_fade_in var(--z-fade-duration) var(--z-ease-unity);
+    @include reduced-motion {
+      will-change: auto;
+    }
     &:focus-visible {
       border-radius: 6px;
       @include z-focus-light($offset: 4px, $also: z_fade_in $z-fade-duration $z-ease-unity);

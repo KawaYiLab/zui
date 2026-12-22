@@ -32,6 +32,12 @@
         > .z-form-item__content {
           justify-content: flex-end;
           gap: z-snap(14 * $z-form-ur);
+          > .z-button + .z-button,
+          > .z-link + .z-link,
+          > .z-tooltip + .z-tooltip,
+          > .z-dropdown + .z-dropdown {
+            margin-left: 0;
+          }
         }
         > .z-form-item__message {
           flex: 0 0 100%;

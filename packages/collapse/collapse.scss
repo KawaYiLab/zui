@@ -66,6 +66,12 @@
         font-size: 18px;
         cursor: default;
         @include z-control-text;
+        > .z-button + .z-button,
+        > .z-link + .z-link,
+        > .z-tooltip + .z-tooltip,
+        > .z-dropdown + .z-dropdown {
+          margin-left: 0;
+        }
       }
       &__fold {
         position: absolute;
@@ -103,6 +109,10 @@
       }
       &__wrap {
         display: none;
+        will-change: opacity;
+        @include reduced-motion {
+          will-change: auto;
+        }
       }
       &__content {
         padding: 10px 12px 13px 7px;

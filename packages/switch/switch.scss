@@ -48,6 +48,10 @@
       position: absolute;
       top: 50%;
       translate: -50% -50%;
+      will-change: opacity;
+      @include reduced-motion {
+        will-change: auto;
+      }
       color: var(--z-black);
       font-family: var(--z-font-impact);
       font-weight: 400;
