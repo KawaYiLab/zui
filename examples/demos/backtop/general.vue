@@ -1,5 +1,6 @@
 <template>
-  <z-backtop :target="scrollTarget"></z-backtop>
+  <span>查看屏幕最右下角按钮</span>
+  <z-backtop :target="scrollTarget" :visible-height="0"></z-backtop>
 </template>
 
 <script setup>

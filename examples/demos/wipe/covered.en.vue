@@ -1,6 +1,6 @@
 <template>
   <z-button @click="next">Next Page</z-button>
-  <span>{{ page }}</span>
+  <span style="margin-left: 16px; color: #999;">Page {{ page }}</span>
 </template>
 
 <script setup>

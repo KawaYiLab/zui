@@ -46,3 +46,33 @@
     </div>
   </div>
 </template>
+
+<style scoped>
+.box {
+  width: fit-content;
+}
+.top,
+.bottom {
+  display: flex;
+  justify-content: center;
+  padding: 0 100px;
+  clear: both;
+}
+.left,
+.right {
+  display: flex;
+  flex-direction: column;
+  width: 90px;
+}
+.left {
+  float: left;
+  align-items: flex-end;
+}
+.right {
+  float: right;
+}
+.left .z-tooltip,
+.right .z-tooltip {
+  margin: 5px 0;
+}
+</style>

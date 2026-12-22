@@ -2,7 +2,7 @@
   <z-tabs v-model="value">
     <z-tab-panel label="基础" name="basic">
       <template #label>
-        <span style="margin-right: 5px">技能</span>
+        <span style="margin-right: 5px">基础</span>
         <i class="z-icon-success"></i>
       </template>
       基础

@@ -1,6 +1,7 @@
 <template>
   <z-card
     v-if="post"
+    style="width: 312px;"
     :image="post.cover"
     :avatar="post.avatar"
     :nickname="post.author"
@@ -12,7 +13,10 @@
 </template>
 
 <script setup>
-import { useFirstPost } from '@/first-post'
+import { useFirstPost, withPost } from '@/first-post'
 
 const post = useFirstPost()
+defineExpose({
+  toSource: (source) => post.value ? withPost(source, post.value) : source
+})
 </script>

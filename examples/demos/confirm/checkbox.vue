@@ -1,6 +1,6 @@
 <template>
   <z-button @click="open">打开确认框</z-button>
-  <span class="confirm-result">{{ result }}</span>
+  <span style="margin-left: 16px; color: #999;">{{ result }}</span>
 </template>
 
 <script setup>

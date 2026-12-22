@@ -2,7 +2,7 @@
   <z-tabs v-model="value">
     <z-tab-panel label="Base Stats" name="basic">
       <template #label>
-        <span style="margin-right: 5px">Skills</span>
+        <span style="margin-right: 5px">Base Stats</span>
         <i class="z-icon-success"></i>
       </template>
       Base Stats

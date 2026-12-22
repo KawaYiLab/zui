@@ -1,6 +1,6 @@
 <template>
   <z-button @click="next">下一页</z-button>
-  <span>{{ page }}</span>
+  <span style="margin-left: 16px; color: #999;">页码 {{ page }}</span>
 </template>
 
 <script setup>

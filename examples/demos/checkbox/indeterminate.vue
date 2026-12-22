@@ -1,6 +1,7 @@
 <template>
-  <z-checkbox v-model="checkAll" :indeterminate="isIndeterminate" @change="handleCheckAll">全选</z-checkbox>
-
+  <div>
+    <z-checkbox v-model="checkAll" :indeterminate="isIndeterminate" @change="handleCheckAll">全选</z-checkbox>
+  </div>
   <z-checkbox-group v-model="checked" @change="handleItemCheck">
     <z-checkbox value="1">备选项</z-checkbox>
     <z-checkbox value="2">备选项</z-checkbox>

@@ -74,6 +74,15 @@
       &:not(:last-of-type) {
         margin-bottom: 10px;
       }
+      >div:not([class]) {
+        flex: 0 0 100%;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        &:not(:last-child) {
+          margin-bottom: 10px;
+        }
+      }
     }
   }
 }
