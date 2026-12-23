@@ -24,7 +24,8 @@ const locale: ZenlessLocale = {
       showPassword: 'Afficher le mot de passe',
       hidePassword: 'Masquer le mot de passe',
       close: 'Fermer',
-      backtop: 'Retour en haut'
+      backtop: 'Retour en haut',
+      loading: 'Chargement'
     }
   }
 }

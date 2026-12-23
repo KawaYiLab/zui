@@ -24,7 +24,8 @@ const locale: ZenlessLocale = {
       showPassword: '비밀번호 표시',
       hidePassword: '비밀번호 숨기기',
       close: '닫기',
-      backtop: '맨 위로'
+      backtop: '맨 위로',
+      loading: '로딩 중'
     }
   }
 }

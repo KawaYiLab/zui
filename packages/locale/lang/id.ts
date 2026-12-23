@@ -24,7 +24,8 @@ const locale: ZenlessLocale = {
       showPassword: 'Tampilkan kata sandi',
       hidePassword: 'Sembunyikan kata sandi',
       close: 'Tutup',
-      backtop: 'Kembali ke atas'
+      backtop: 'Kembali ke atas',
+      loading: 'Memuat'
     }
   }
 }

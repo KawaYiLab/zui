@@ -2266,6 +2266,73 @@
       "events": [],
       "slots": [],
       "exposed": []
+    },
+    {
+      "name": "ZBangboo",
+      "tag": "z-bangboo",
+      "file": "packages/bangboo/bangboo.vue",
+      "props": [
+        {
+          "name": "size",
+          "type": "string | number"
+        },
+        {
+          "name": "color",
+          "type": "'white' | 'black'",
+          "values": [
+            "white",
+            "black"
+          ],
+          "default": "'white'"
+        },
+        {
+          "name": "speed",
+          "type": "number"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "ZNowLoading",
+      "tag": "z-now-loading",
+      "file": "packages/now-loading/now-loading.vue",
+      "props": [
+        {
+          "name": "size",
+          "type": "string | number"
+        },
+        {
+          "name": "color",
+          "type": "'white' | 'black'",
+          "values": [
+            "white",
+            "black"
+          ],
+          "default": "'white'"
+        },
+        {
+          "name": "bangboo",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "speed",
+          "type": "number"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
     }
   ],
   "options": {

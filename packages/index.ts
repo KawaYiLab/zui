@@ -46,6 +46,8 @@ import ZForm from 'zui/form/index'
 import ZFormItem from 'zui/form-item/index'
 import ZPattern from 'zui/pattern/index'
 import ZMarquee from 'zui/marquee/index'
+import ZBangboo from 'zui/bangboo/index'
+import ZNowLoading from 'zui/now-loading/index'
 import './index.css'
 
 const components = [
@@ -87,7 +89,9 @@ const components = [
   ZForm,
   ZFormItem,
   ZPattern,
-  ZMarquee
+  ZMarquee,
+  ZBangboo,
+  ZNowLoading
 ]
 
 const install = (app: App, opts: ZenlessInstallOptions = {}) => {
@@ -147,6 +151,8 @@ export { ZForm }
 export { ZFormItem }
 export { ZPattern }
 export { ZMarquee }
+export { ZBangboo }
+export { ZNowLoading }
 export default {
   install
 }
@@ -228,6 +234,10 @@ export type PatternProps = ComponentPropsOf<typeof ZPattern>
 export type PatternInstance = InstanceType<typeof ZPattern>
 export type MarqueeProps = ComponentPropsOf<typeof ZMarquee>
 export type MarqueeInstance = InstanceType<typeof ZMarquee>
+export type BangbooProps = ComponentPropsOf<typeof ZBangboo>
+export type BangbooInstance = InstanceType<typeof ZBangboo>
+export type NowLoadingProps = ComponentPropsOf<typeof ZNowLoading>
+export type NowLoadingInstance = InstanceType<typeof ZNowLoading>
 
 declare module 'vue' {
   export interface GlobalComponents {
@@ -270,5 +280,7 @@ declare module 'vue' {
     ZFormItem: typeof ZFormItem
     ZPattern: typeof ZPattern
     ZMarquee: typeof ZMarquee
+    ZBangboo: typeof ZBangboo
+    ZNowLoading: typeof ZNowLoading
   }
 }

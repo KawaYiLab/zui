@@ -1,5 +1,5 @@
-$z-reset-blocks: backtop, badge, button, card, checkbox, collapse, confirm, dropdown, form, icon, input, link,
-  marquee, menu, message, modal, pagination, pattern, progress, radio, scrollbar, select, slider, switch, tab,
+$z-reset-blocks: backtop, badge, bangboo, button, card, checkbox, collapse, confirm, dropdown, form, icon, input, link,
+  marquee, menu, message, modal, now-loading, pagination, pattern, progress, radio, scrollbar, select, slider, switch, tab,
   textarea, tooltip, wipe;
 $z-own: '';
 @each $b in $z-reset-blocks {

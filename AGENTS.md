@@ -12,6 +12,7 @@ zui 是仿《绝区零》界面的 Vue 3 组件库，包名 `@kawayilab/zui`，�
 - 尺寸 `size` 只有 `extra`、`large`、`small`、`mini`，不传就是默认尺寸，没有 `default` 和 `medium`。
 - 颜色 `type`（按钮、徽标）可选 `default`、`primary`、`success`、`danger`、`warning`、`info`，以及属性色 `ether`、`fire`、`electric`、`ice`、`physical`。
 - 表单类组件、`z-modal`、`z-drawer`、`z-tabs`、`z-collapse`、`z-pagination` 都用 `v-model`。弹窗的开关也是 `v-model`，没有 `visible` 属性。
+- 整页加载用 `z-now-loading`；列表加载下一页、空状态的插图用 `z-bangboo`，表示加载中时传 `label`。两个都默认白色，浅色底上传 `color="black"`。
 - 消息提示和确认框是函数：`const message = useMessage()`、`const confirm = useConfirm()`。`await confirm({ title, message })` 得到 `true` 或 `false`。
 - 和 Element Plus 不同的地方：
   - `z-form` 没有校验，`model`、`rules`、`prop` 都不起作用。自己校验，把错误文字传给 `z-form-item` 的 `error`。

@@ -75,6 +75,8 @@ export default {
       confirm: 'Confirm 确认框',
       drawer: 'Drawer 抽屉',
       wipe: 'Wipe 扫屏转场',
+      'now-loading': 'NowLoading 加载动画',
+      bangboo: 'Bangboo 邦布',
       other: '其他组件',
       scrollbar: 'Scrollbar 滚动视图',
       backtop: 'Backtop 回到顶部',
@@ -566,6 +568,18 @@ export default {
       title: 'Marquee 跑马灯',
       usage: '基础用法',
       pause: '暂停滚动'
+    },
+    bangboo: {
+      title: 'Bangboo 邦布',
+      usage: '基础用法',
+      size: '不同尺寸',
+      color: '浅色底',
+      speed: '不同速度'
+    },
+    'now-loading': {
+      title: 'NowLoading 加载动画',
+      usage: '基础用法',
+      text: '单文字'
     }
   },
   attribute: {
@@ -883,6 +897,19 @@ export default {
     marquee: {
       fixed: '是否铺满整个窗口并垫在页面最底下（全站背景）；默认铺满最近的定位父元素',
       paused: '是否暂停字带滚动，例如全屏弹窗盖住时'
+    },
+    bangboo: {
+      size: '高度，数字按 px 计算，不传时为 80px',
+      color: '身体的颜色：white 用在深色底上，black 用在浅色底上',
+      speed: '跑动速度的倍数，不传时为 1（游戏里的速度）',
+      label: '给读屏软件的文字，如“加载中”；不传时读屏软件会跳过'
+    },
+    'now-loading': {
+      size: '高度，数字按 px 计算，不传时为 80px',
+      color: '文字和邦布的颜色：white 用在深色底上，black 用在浅色底上',
+      bangboo: '是否带邦布，false 时单文字',
+      speed: '动画速度的倍数，不传时为 1（游戏里的速度）',
+      label: '给读屏软件的文字，不传时用语言包里的“加载中”'
     },
     'radio-button': {
       'v-model': '绑定值，选中的 radio 的 value',

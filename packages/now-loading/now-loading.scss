@@ -1,0 +1,72 @@
+@layer zui {
+  .z-now-loading {
+    --z-now-loading-u: calc(var(--z-now-loading-size, 80px) / 114.34);
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: calc(var(--z-now-loading-u) * 380.65);
+    height: calc(var(--z-now-loading-u) * 114.34);
+    vertical-align: middle;
+    > .z-bangboo {
+      --z-bangboo-size: calc(var(--z-now-loading-u) * 113.08);
+      position: absolute;
+      right: calc(var(--z-now-loading-u) * 2.19);
+      bottom: calc(var(--z-now-loading-u) * 1.26);
+    }
+    &__text {
+      position: absolute;
+      right: calc(var(--z-now-loading-u) * 99.11);
+      bottom: calc(var(--z-now-loading-u) * 18.95);
+      width: calc(var(--z-now-loading-u) * 281.54);
+      height: calc(var(--z-now-loading-u) * 70.77);
+      background: z-asset('loading/now-loading.webp') 0 0 / 100% 100% no-repeat;
+      transform-origin: calc(100% - 0.77 * var(--z-now-loading-u)) calc(100% - 0.77 * var(--z-now-loading-u));
+      animation: z_now_loading_text calc(483.33ms / var(--z-bangboo-speed, 1)) linear infinite;
+    }
+    &--white &__text {
+      filter: invert(1);
+    }
+    &.is-text-only {
+      --z-now-loading-u: calc(var(--z-now-loading-size, 80px) / 70.77);
+      width: calc(var(--z-now-loading-u) * 281.54);
+      height: calc(var(--z-now-loading-u) * 70.77);
+    }
+    &.is-text-only &__text {
+      right: 0;
+      bottom: 0;
+    }
+  }
+
+  @keyframes z_now_loading_text {
+    0.000% { transform: translate(calc(1.00 * var(--z-now-loading-u)), calc(-1.00 * var(--z-now-loading-u))) rotate(-1.43deg); }
+    3.448% { transform: translate(calc(1.08 * var(--z-now-loading-u)), calc(-0.20 * var(--z-now-loading-u))) rotate(-1.36deg); }
+    6.897% { transform: translate(calc(1.22 * var(--z-now-loading-u)), calc(1.64 * var(--z-now-loading-u))) rotate(-1.13deg); }
+    10.345% { transform: translate(calc(1.30 * var(--z-now-loading-u)), calc(3.70 * var(--z-now-loading-u))) rotate(-0.69deg); }
+    13.793% { transform: translate(calc(0.30 * var(--z-now-loading-u)), calc(6.54 * var(--z-now-loading-u))) rotate(0.42deg); }
+    17.241% { transform: translate(calc(0.90 * var(--z-now-loading-u)), calc(9.93 * var(--z-now-loading-u))) rotate(1.40deg); }
+    20.690% { transform: translate(calc(0.90 * var(--z-now-loading-u)), calc(11.29 * var(--z-now-loading-u))) rotate(1.62deg); }
+    24.138% { transform: translate(calc(0.90 * var(--z-now-loading-u)), calc(11.80 * var(--z-now-loading-u))) rotate(1.68deg); }
+    27.586% { transform: translate(calc(1.41 * var(--z-now-loading-u)), calc(9.66 * var(--z-now-loading-u))) rotate(0.69deg); }
+    31.034% { transform: translate(calc(1.59 * var(--z-now-loading-u)), calc(7.53 * var(--z-now-loading-u))) rotate(0.10deg); }
+    34.483% { transform: translate(calc(1.69 * var(--z-now-loading-u)), calc(5.25 * var(--z-now-loading-u))) rotate(-0.45deg); }
+    37.931% { transform: translate(calc(1.77 * var(--z-now-loading-u)), calc(2.33 * var(--z-now-loading-u))) rotate(-0.91deg); }
+    41.379% { transform: translate(calc(1.80 * var(--z-now-loading-u)), calc(-0.40 * var(--z-now-loading-u))) rotate(-1.20deg); }
+    44.828% { transform: translate(calc(0.50 * var(--z-now-loading-u)), calc(-1.98 * var(--z-now-loading-u))) rotate(-1.46deg); }
+    48.276% { transform: translate(calc(1.00 * var(--z-now-loading-u)), calc(-2.80 * var(--z-now-loading-u))) rotate(-1.42deg); }
+    51.724% { transform: translate(calc(1.00 * var(--z-now-loading-u)), calc(-2.33 * var(--z-now-loading-u))) rotate(-1.31deg); }
+    55.172% { transform: translate(calc(1.00 * var(--z-now-loading-u)), calc(-1.03 * var(--z-now-loading-u))) rotate(-1.12deg); }
+    58.621% { transform: translate(calc(-0.21 * var(--z-now-loading-u)), calc(2.25 * var(--z-now-loading-u))) rotate(-0.60deg); }
+    62.069% { transform: translate(calc(-0.47 * var(--z-now-loading-u)), calc(4.78 * var(--z-now-loading-u))) rotate(0.23deg); }
+    65.517% { transform: translate(calc(-0.60 * var(--z-now-loading-u)), calc(6.96 * var(--z-now-loading-u))) rotate(0.93deg); }
+    68.966% { transform: translate(calc(-0.91 * var(--z-now-loading-u)), calc(9.12 * var(--z-now-loading-u))) rotate(1.38deg); }
+    72.414% { transform: translate(calc(-1.24 * var(--z-now-loading-u)), calc(11.11 * var(--z-now-loading-u))) rotate(1.68deg); }
+    75.862% { transform: translate(calc(-1.40 * var(--z-now-loading-u)), calc(12.00 * var(--z-now-loading-u))) rotate(1.80deg); }
+    79.310% { transform: translate(calc(-0.99 * var(--z-now-loading-u)), calc(10.27 * var(--z-now-loading-u))) rotate(0.57deg); }
+    82.759% { transform: translate(calc(-0.59 * var(--z-now-loading-u)), calc(8.55 * var(--z-now-loading-u))) rotate(-0.11deg); }
+    86.207% { transform: translate(calc(-0.19 * var(--z-now-loading-u)), calc(6.76 * var(--z-now-loading-u))) rotate(-0.47deg); }
+    89.655% { transform: translate(calc(0.18 * var(--z-now-loading-u)), calc(4.86 * var(--z-now-loading-u))) rotate(-0.81deg); }
+    93.103% { transform: translate(calc(0.54 * var(--z-now-loading-u)), calc(2.70 * var(--z-now-loading-u))) rotate(-1.12deg); }
+    96.552% { transform: translate(calc(0.86 * var(--z-now-loading-u)), calc(0.54 * var(--z-now-loading-u))) rotate(-1.35deg); }
+    100.000% { transform: translate(calc(1.00 * var(--z-now-loading-u)), calc(-1.00 * var(--z-now-loading-u))) rotate(-1.43deg); }
+  }
+}

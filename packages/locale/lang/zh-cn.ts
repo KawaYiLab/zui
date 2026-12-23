@@ -24,7 +24,8 @@ const locale: ZenlessLocale = {
       showPassword: '显示密码',
       hidePassword: '隐藏密码',
       close: '关闭',
-      backtop: '回到顶部'
+      backtop: '回到顶部',
+      loading: '加载中'
     }
   }
 }

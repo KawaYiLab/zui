@@ -1,6 +1,7 @@
 import aiPage from './ai.js'
 import backtopPage from './backtop.js'
 import badgePage from './badge.js'
+import bangbooPage from './bangboo.js'
 import browserPage from './browser.js'
 import buttonPage from './button.js'
 import cardPage from './card.js'
@@ -18,6 +19,7 @@ import marqueePage from './marquee.js'
 import menuPage from './menu.js'
 import messagePage from './message.js'
 import modalPage from './modal.js'
+import nowLoadingPage from './now-loading.js'
 import nuxtPage from './nuxt.js'
 import paginationPage from './pagination.js'
 import patternPage from './pattern.js'
@@ -39,6 +41,7 @@ export const pages = {
   ai: aiPage,
   backtop: backtopPage,
   badge: badgePage,
+  bangboo: bangbooPage,
   browser: browserPage,
   button: buttonPage,
   card: cardPage,
@@ -56,6 +59,7 @@ export const pages = {
   menu: menuPage,
   message: messagePage,
   modal: modalPage,
+  'now-loading': nowLoadingPage,
   nuxt: nuxtPage,
   pagination: paginationPage,
   pattern: patternPage,
@@ -80,7 +84,7 @@ export const nav = [
   { group: 'navigation', section: 'component', pages: ['menu', 'tabs', 'dropdown', 'pagination'] },
   { group: 'data-entry', section: 'component', pages: ['radio', 'checkbox', 'input', 'textarea', 'select', 'switch', 'slider', 'form'] },
   { group: 'data-display', section: 'component', pages: ['table', 'progress', 'badge', 'card', 'collapse'] },
-  { group: 'feedback', section: 'component', pages: ['tooltip', 'message', 'modal', 'confirm', 'drawer', 'wipe'] },
+  { group: 'feedback', section: 'component', pages: ['tooltip', 'message', 'modal', 'confirm', 'drawer', 'wipe', 'now-loading', 'bangboo'] },
   { group: 'other', section: 'component', pages: ['scrollbar', 'backtop', 'pattern', 'marquee'] }
 ]
 

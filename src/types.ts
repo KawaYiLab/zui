@@ -16,6 +16,7 @@ export interface ZenlessLocaleData {
     hidePassword: string
     close: string
     backtop: string
+    loading?: string
   }
 }
 

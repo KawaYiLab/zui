@@ -24,7 +24,8 @@ const locale: ZenlessLocale = {
       showPassword: 'パスワードを表示',
       hidePassword: 'パスワードを隠す',
       close: '閉じる',
-      backtop: 'トップへ戻る'
+      backtop: 'トップへ戻る',
+      loading: '読み込み中'
     }
   }
 }

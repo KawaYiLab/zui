@@ -75,6 +75,8 @@ export default {
       confirm: 'Confirm',
       drawer: 'Drawer',
       wipe: 'Wipe',
+      'now-loading': 'NowLoading',
+      bangboo: 'Bangboo',
       other: 'Other',
       scrollbar: 'Scrollbar',
       backtop: 'Backtop',
@@ -561,6 +563,18 @@ export default {
       title: 'Marquee',
       usage: 'Basic Usage',
       pause: 'Pause'
+    },
+    bangboo: {
+      title: 'Bangboo',
+      usage: 'Basic Usage',
+      size: 'Sizes',
+      color: 'On Light Backgrounds',
+      speed: 'Speeds'
+    },
+    'now-loading': {
+      title: 'NowLoading',
+      usage: 'Basic Usage',
+      text: 'Text Only'
     }
   },
   attribute: {
@@ -877,6 +891,19 @@ export default {
     marquee: {
       fixed: 'Cover the whole window behind the page (site background); by default it fills the nearest positioned parent',
       paused: 'Pause the scrolling bands, e.g. while a fullscreen dialog covers them'
+    },
+    bangboo: {
+      size: 'height; numbers are in px, 80px if omitted',
+      color: 'body color: white for dark backgrounds, black for light ones',
+      speed: 'speed multiplier, 1 (the in-game speed) if omitted',
+      label: 'text for screen readers, e.g. "Loading"; screen readers skip the image if omitted'
+    },
+    'now-loading': {
+      size: 'height; numbers are in px, 80px if omitted',
+      color: 'color of the text and the Bangboo: white for dark backgrounds, black for light ones',
+      bangboo: 'show the Bangboo; text only when false',
+      speed: 'animation speed multiplier, 1 (the in-game speed) if omitted',
+      label: 'text for screen readers; the locale\'s "Loading" if omitted'
     },
     'radio-button': {
       'v-model': `binding value,

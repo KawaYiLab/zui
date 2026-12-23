@@ -24,7 +24,8 @@ const locale: ZenlessLocale = {
       showPassword: 'Показать пароль',
       hidePassword: 'Скрыть пароль',
       close: 'Закрыть',
-      backtop: 'Наверх'
+      backtop: 'Наверх',
+      loading: 'Загрузка'
     }
   }
 }
