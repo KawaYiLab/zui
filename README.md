@@ -50,4 +50,6 @@ createApp(App).use(Zui, { isBold: true }).mount('#app')
 
 代码以 [MIT](./LICENSE) 许可发布，保留上游的版权声明。
 
+`z-fairy`（`packages/fairy/`）改编自 [Fairy-DSH](https://github.com/Chengzhibense/Fairy-DSH)，按 Apache License 2.0 许可使用，原作者的声明、改动说明和许可证全文见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。Fairy 是《绝区零》的角色，角色本身的权利不在这两份许可范围内。
+
 `packages/theme/assets/` 中的贴图取自《绝区零》客户端，`packages/theme/assets/fonts/impact.woff2` 为 Impact 字体的子集。它们的版权归各自的权利人所有，不在 MIT 许可范围内。

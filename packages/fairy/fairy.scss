@@ -1,0 +1,167 @@
+/*! 改编自 Fairy-DSH（Copyright 2026 Chengzhibense，Apache-2.0），见 THIRD_PARTY_NOTICES.md */
+
+@layer zui {
+  .z-fairy {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--z-fairy-size, 160px);
+    height: var(--z-fairy-size, 160px);
+    aspect-ratio: 1;
+    isolation: isolate;
+    vertical-align: middle;
+    user-select: none;
+    svg {
+      display: block;
+      overflow: visible;
+    }
+    &.is-interactive {
+      cursor: pointer;
+      @include touch-friendly;
+    }
+    &__main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+    }
+    &__pulse {
+      position: absolute;
+      top: -100%;
+      left: -100%;
+      width: 300%;
+      height: 300%;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+    &__halo {
+      position: absolute;
+      top: -43.75%;
+      left: -112.5%;
+      width: 325%;
+      height: 200%;
+      opacity: 0.85;
+      pointer-events: none;
+      mask-image: radial-gradient(circle at 50% 50%, transparent 18%, #000 24%, #000 32%, transparent 48%);
+    }
+
+    &__pulse-ring,
+    &__signal,
+    &__lashes,
+    &__sclera,
+    &__iris-outer,
+    &__iris,
+    &__pupil {
+      transform-origin: 80px 80px;
+    }
+    &__sclera,
+    &__iris-outer,
+    &__iris,
+    &__pupil {
+      animation: z_fairy_breathe 0.72s cubic-bezier(0.72, 0, 0.28, 1) infinite alternate;
+      will-change: transform;
+    }
+    &__sclera {
+      --from: 0.985;
+      --to: 0.91;
+    }
+    &__iris-outer {
+      --to: 0.9;
+      animation-delay: -0.045s;
+    }
+    &__iris {
+      --to: 0.87;
+      animation-delay: -0.09s;
+    }
+    &__pupil {
+      --to: 0.85;
+      animation-delay: -0.18s;
+    }
+    &__lashes {
+      animation: z_fairy_lashes 15s linear infinite;
+      will-change: transform;
+    }
+    &__pulse-ring {
+      animation: z_fairy_pulse 4s cubic-bezier(0.42, 0, 0.22, 1) infinite;
+      will-change: opacity, transform;
+    }
+
+    &__lid {
+      transform-origin: 80px 60px;
+    }
+    &--thinking &__lid {
+      transform: translateY(14.5px) scaleY(0.55);
+      animation:
+        z_fairy_thinking_in 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+        z_fairy_thinking 0.72s cubic-bezier(0.72, 0, 0.28, 1) 0.36s infinite alternate;
+    }
+    &--comforting &__lid {
+      transform: translateY(-3px);
+      animation:
+        z_fairy_comforting_in 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+        z_fairy_comforting 0.72s cubic-bezier(0.72, 0, 0.28, 1) 0.36s infinite alternate;
+    }
+
+    @include reduced-motion {
+      * {
+        animation: none !important;
+      }
+    }
+  }
+
+  @keyframes z_fairy_breathe {
+    from {
+      transform: scale(var(--from, 1));
+    }
+    to {
+      transform: scale(var(--to));
+    }
+  }
+  @keyframes z_fairy_lashes {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes z_fairy_pulse {
+    0% {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    5% {
+      opacity: 0.72;
+    }
+    12% {
+      opacity: 0.52;
+    }
+    19% {
+      opacity: 0.19;
+    }
+    25% {
+      opacity: 0.04;
+    }
+    27%, 100% {
+      opacity: 0;
+      transform: scale(2);
+    }
+  }
+  @keyframes z_fairy_thinking_in {
+    from {
+      transform: translateY(-24px) scaleY(0.3);
+    }
+  }
+  @keyframes z_fairy_thinking {
+    to {
+      transform: translateY(15.5px);
+    }
+  }
+  @keyframes z_fairy_comforting_in {
+    from {
+      transform: translateY(-20px);
+    }
+  }
+  @keyframes z_fairy_comforting {
+    to {
+      transform: translateY(3px);
+    }
+  }
+}

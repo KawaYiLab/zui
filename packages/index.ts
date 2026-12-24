@@ -48,6 +48,7 @@ import ZPattern from 'zui/pattern/index'
 import ZMarquee from 'zui/marquee/index'
 import ZBangboo from 'zui/bangboo/index'
 import ZNowLoading from 'zui/now-loading/index'
+import ZFairy from 'zui/fairy/index'
 import './index.css'
 
 const components = [
@@ -91,7 +92,8 @@ const components = [
   ZPattern,
   ZMarquee,
   ZBangboo,
-  ZNowLoading
+  ZNowLoading,
+  ZFairy
 ]
 
 const install = (app: App, opts: ZenlessInstallOptions = {}) => {
@@ -153,6 +155,7 @@ export { ZPattern }
 export { ZMarquee }
 export { ZBangboo }
 export { ZNowLoading }
+export { ZFairy }
 export default {
   install
 }
@@ -238,6 +241,8 @@ export type BangbooProps = ComponentPropsOf<typeof ZBangboo>
 export type BangbooInstance = InstanceType<typeof ZBangboo>
 export type NowLoadingProps = ComponentPropsOf<typeof ZNowLoading>
 export type NowLoadingInstance = InstanceType<typeof ZNowLoading>
+export type FairyProps = ComponentPropsOf<typeof ZFairy>
+export type FairyInstance = InstanceType<typeof ZFairy>
 
 declare module 'vue' {
   export interface GlobalComponents {
@@ -282,5 +287,6 @@ declare module 'vue' {
     ZMarquee: typeof ZMarquee
     ZBangboo: typeof ZBangboo
     ZNowLoading: typeof ZNowLoading
+    ZFairy: typeof ZFairy
   }
 }

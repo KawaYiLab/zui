@@ -2333,6 +2333,42 @@
       "events": [],
       "slots": [],
       "exposed": []
+    },
+    {
+      "name": "ZFairy",
+      "tag": "z-fairy",
+      "file": "packages/fairy/fairy.vue",
+      "props": [
+        {
+          "name": "state",
+          "type": "'normal' | 'thinking' | 'comforting'",
+          "values": [
+            "normal",
+            "thinking",
+            "comforting"
+          ],
+          "default": "'normal'"
+        },
+        {
+          "name": "size",
+          "type": "string | number"
+        },
+        {
+          "name": "simple",
+          "type": "boolean"
+        },
+        {
+          "name": "interactive",
+          "type": "boolean"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
     }
   ],
   "options": {

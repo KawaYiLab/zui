@@ -10,6 +10,7 @@ import collapsePage from './collapse.js'
 import confirmPage from './confirm.js'
 import drawerPage from './drawer.js'
 import dropdownPage from './dropdown.js'
+import fairyPage from './fairy.js'
 import formPage from './form.js'
 import gettingStartedPage from './getting-started.js'
 import iconPage from './icon.js'
@@ -50,6 +51,7 @@ export const pages = {
   confirm: confirmPage,
   drawer: drawerPage,
   dropdown: dropdownPage,
+  fairy: fairyPage,
   form: formPage,
   'getting-started': gettingStartedPage,
   icon: iconPage,
@@ -84,7 +86,7 @@ export const nav = [
   { group: 'navigation', section: 'component', pages: ['menu', 'tabs', 'dropdown', 'pagination'] },
   { group: 'data-entry', section: 'component', pages: ['radio', 'checkbox', 'input', 'textarea', 'select', 'switch', 'slider', 'form'] },
   { group: 'data-display', section: 'component', pages: ['table', 'progress', 'badge', 'card', 'collapse'] },
-  { group: 'feedback', section: 'component', pages: ['tooltip', 'message', 'modal', 'confirm', 'drawer', 'wipe', 'now-loading', 'bangboo'] },
+  { group: 'feedback', section: 'component', pages: ['tooltip', 'message', 'modal', 'confirm', 'drawer', 'wipe', 'now-loading', 'bangboo', 'fairy'] },
   { group: 'other', section: 'component', pages: ['scrollbar', 'backtop', 'pattern', 'marquee'] }
 ]
 

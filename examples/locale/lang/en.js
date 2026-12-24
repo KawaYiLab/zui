@@ -77,6 +77,7 @@ export default {
       wipe: 'Wipe',
       'now-loading': 'NowLoading',
       bangboo: 'Bangboo',
+      fairy: 'Fairy',
       other: 'Other',
       scrollbar: 'Scrollbar',
       backtop: 'Backtop',
@@ -575,6 +576,15 @@ export default {
       title: 'NowLoading',
       usage: 'Basic Usage',
       text: 'Text Only'
+    },
+    fairy: {
+      title: 'Fairy',
+      usage: 'Basic Usage',
+      state: 'Expressions',
+      switch: 'Switching Expressions',
+      size: 'Sizes',
+      simple: 'Simple Style',
+      interactive: 'Interactive'
     }
   },
   attribute: {
@@ -904,6 +914,13 @@ export default {
       bangboo: 'show the Bangboo; text only when false',
       speed: 'animation speed multiplier, 1 (the in-game speed) if omitted',
       label: 'text for screen readers; the locale\'s "Loading" if omitted'
+    },
+    fairy: {
+      state: 'expression: normal, thinking or comforting',
+      size: 'width and height; numbers are in px, 160px if omitted',
+      simple: 'simple style, for small sizes such as avatars',
+      interactive: 'glitch on hover or click',
+      label: 'text for screen readers, e.g. "Fairy is thinking"; screen readers skip the image if omitted'
     },
     'radio-button': {
       'v-model': `binding value,

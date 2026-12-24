@@ -77,6 +77,7 @@ export default {
       wipe: 'Wipe 扫屏转场',
       'now-loading': 'NowLoading 加载动画',
       bangboo: 'Bangboo 邦布',
+      fairy: 'Fairy',
       other: '其他组件',
       scrollbar: 'Scrollbar 滚动视图',
       backtop: 'Backtop 回到顶部',
@@ -580,6 +581,15 @@ export default {
       title: 'NowLoading 加载动画',
       usage: '基础用法',
       text: '单文字'
+    },
+    fairy: {
+      title: 'Fairy',
+      usage: '基础用法',
+      state: '表情',
+      switch: '切换表情',
+      size: '尺寸',
+      simple: '简洁样式',
+      interactive: '互动'
     }
   },
   attribute: {
@@ -910,6 +920,13 @@ export default {
       bangboo: '是否带邦布，false 时单文字',
       speed: '动画速度的倍数，不传时为 1（游戏里的速度）',
       label: '给读屏软件的文字，不传时用语言包里的“加载中”'
+    },
+    fairy: {
+      state: '表情：normal 普通，thinking 思考，comforting 安慰',
+      size: '宽高，数字按 px 计算，不传时为 160px',
+      simple: '简洁样式，适合头像这样的小尺寸',
+      interactive: '移动鼠标或点击画面抖动',
+      label: '给读屏软件的文字，如“Fairy 正在思考”；不传时读屏软件会跳过'
     },
     'radio-button': {
       'v-model': '绑定值，选中的 radio 的 value',

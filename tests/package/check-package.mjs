@@ -9,7 +9,7 @@ const errors = []
 
 const entries = [
   pkg.main, pkg.module, pkg.types, pkg.exports['.'].types, pkg.exports['.'].import, pkg.exports['./style.css'],
-  pkg['web-types'], 'AGENTS.md', 'docs/llms.txt', 'docs/components/button.md', 'docs/en/llms.txt'
+  pkg['web-types'], 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'AGENTS.md', 'docs/llms.txt', 'docs/components/button.md', 'docs/en/llms.txt'
 ]
 for (const entry of entries) {
   if (!existsSync(join(pkgDir, entry))) errors.push(`入口文件不存在：${entry}`)
